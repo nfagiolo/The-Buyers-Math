@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-generate_article.py — The Buyer's Math: Automated Anonymous "Everyday Consumer Math" Engine (v2.3)
-Features:
-  1. Custom Topic Injection (Priority #1: GitHub Actions custom_topic input -> Priority #2: Public Google Sheet CSV Queue -> Priority #3: topics_queue.txt -> Priority #4: Built-in 12-Item Everyday Consumer Math Bank).
-  2. Inline Vector Scorecard Rendering: Embeds crisp, responsive <svg> Visual Scorecards directly inside each article DOM (zero broken relative image paths) while also saving images/latest-scorecard.svg & .png for OpenGraph/social sharing.
-  3. Same-Day Idempotency & Live Self-Upgrade: Re-running on the same UTC date (without custom_topic) upgrades today's published showdown in place rather than burning tomorrow's queued topic early.
-  4. Post-Sync Self-Healing (--repair-only):
-     - Fixes 'Pool Pump Calc' CTA misrouting across sync_guides.py and index.html.
-     - Updates 'Oct 31 Commodity Index' (even across nested HTML tags, tbm-widget.js, and data/live-baselines.json) and 'Living Authority Hub' date stamps, plus 'Search N articles' counts.
-     - Restores custom Consumer Math category badges (e.g., 'Kitchen & Coffee Math') on index.html after sync_guides.py runs.
-     - Backfills and prepends all newest articles onto guides.html (/guides) in reverse-chronological order matching guides.html's native card markup.
+generate_article.py — The Buyer's Math: Automated Anonymous "Everyday Consumer Math" Engine (v3.0)
+Comprehensive Site-Wide Self-Healing & Content Engine:
+  1. 30-Item Everyday Consumer Math Bank (Rows 1–30 synced with Google Sheet Queue) + Dynamic Custom Topic Parser.
+  2. Zero Duplicate Topic Rotations: Automatically removes duplicate rotated articles (e.g., Nov 29/30 repeats) and exits cleanly if the queue is ever fully exhausted rather than duplicating SEO pages.
+  3. Clean Amazon Affiliate Conversion: Strips CJ Affiliate's am.js script from all new and existing Consumer Math articles so Amazon Associates (tag=thebuyersmath-20) buttons never get hijacked or hit Amazon error screens.
+  4. Auto-Scaling Inline SVG Scorecards: Dynamically scales SVG font sizes by string length so zero Contender A/B lines clip at card edges (retroactively upgrading existing November showdowns as well).
+  5. Full Site & Calculator Self-Repair (--repair-only):
+     - Rebuilds /exterior-painting-calculator (exterior-painting-calculator.html) to replace the mis-templated Patio & Paver copy with a true Exterior House Painting Cost Estimator.
+     - Removes duplicate stacked calculator cards #25–#27 below the 24-card grid on index.html and fixes the '24 Calculators' nav dropdown viewport clipping.
+     - Fixes dark-on-dark H1 contrast and sorts/prepends all newest guides to the top of both guides.html and guides/index.html.
+     - Updates data/live-baselines.json, top 'Oct 31' Commodity Index banners, and mismatched calculator benchmark cards (fixing 'R-38 Kraft Fiberglass Batt' on Water Heater/HVAC tools and 'UPDATED 2026-10-18' dates).
 """
 
 import os
@@ -26,11 +27,13 @@ from datetime import datetime, timezone
 AMAZON_TAG = "thebuyersmath-20"
 ADSENSE_CLIENT = "ca-pub-1199906473460957"
 CJ_PID = "101896838"
+ANGI_URL = "https://www.jdoqocy.com/click-101896838-17142784"
 DEFAULT_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/15vl7kt-yD97aR5bbMUxsqEFdwGV20LqxJeXoTu8DKcU/export?format=csv"
 
 LEGACY_CATEGORIES = {"building envelope", "mechanical & energy", "mechanical &amp; energy", "interior & power", "interior &amp; power"}
 
 CONSUMER_MATH_BANK = [
+    # --- Batch 1 (Rows 1–12) ---
     {
         "match_keys": ["espresso", "latte"],
         "category": "Kitchen & Coffee Math",
@@ -70,10 +73,10 @@ CONSUMER_MATH_BANK = [
         "scorecard": {
             "option_a": "Costco ($65/yr Card + Bulk)",
             "option_b": "Aldi (Zero Membership Fee)",
-            "cost_per_use_a": "Wins on Gas, Paper, Olive Oil & Meat",
-            "cost_per_use_b": "Wins on Produce, Milk, Eggs & Snacks",
-            "breakeven": "11 Rotisserie Chickens + 6 Gas Fill-Ups",
-            "yr1_savings": "$410/yr Using Split-List Strategy",
+            "cost_per_use_a": "Wins on Gas, Paper, Oil & Meat",
+            "cost_per_use_b": "Wins on Produce, Milk & Eggs",
+            "breakeven": "11 Chickens + 6 Gas Fill-Ups",
+            "yr1_savings": "$410/yr Split-List Savings",
             "verdict": "Hybrid Strategy Wins (Skip Bulk Produce)"
         }
     },
@@ -117,9 +120,9 @@ CONSUMER_MATH_BANK = [
             "option_a": "1,500W Countertop Air Fryer",
             "option_b": "3,500W Full-Size Electric Oven",
             "cost_per_use_a": "$0.08 / dinner (18 mins)",
-            "cost_per_use_b": "$0.33 / dinner (40 mins w/ preheat)",
+            "cost_per_use_b": "$0.33 / dinner (40 mins)",
             "breakeven": "285 Uses (~11 Months)",
-            "yr1_savings": "$91/yr Electric + $35 Summer AC Offset",
+            "yr1_savings": "$91/yr kWh + $35 AC Offset",
             "verdict": "Air Fryer Cuts Cooking kWh by 76%"
         }
     },
@@ -139,10 +142,10 @@ CONSUMER_MATH_BANK = [
         "scorecard": {
             "option_a": "Bulk Meat + Vacuum Sealer ($110)",
             "option_b": "Supermarket Foam Retail Trays",
-            "cost_per_use_a": "$0.22/bag + $2.35/lb Meat Savings",
-            "cost_per_use_b": "$0 Upfront + Freezer Burn Waste",
-            "breakeven": "52 Pounds of Meat (~10 Weeks)",
-            "yr1_savings": "$460/yr Saved for a 4-Person Kitchen",
+            "cost_per_use_a": "$0.22/bag + $2.35/lb Saved",
+            "cost_per_use_b": "$0 Upfront + Freezer Burn",
+            "breakeven": "52 Lbs of Meat (~10 Weeks)",
+            "yr1_savings": "$460/yr Saved (4-Person Home)",
             "verdict": "Pays Off on Your Third Warehouse Run"
         }
     },
@@ -161,11 +164,11 @@ CONSUMER_MATH_BANK = [
         "runner_up_query": "Holikme+Dryer+Vent+Cleaner+Kit",
         "scorecard": {
             "option_a": "6-Pack XL Wool Dryer Balls ($15)",
-            "option_b": "Disposable Dryer Sheets ($0.08/ea)",
-            "cost_per_use_a": "$0.014 / load + 12% Less Dryer kWh",
-            "cost_per_use_b": "$0.16 / load (2 sheets) + Wax Residue",
-            "breakeven": "60 Laundry Loads (~2.5 Months)",
-            "yr1_savings": "$58/yr (Sheets + Shorter Dry Cycles)",
+            "option_b": "Disposable Dryer Sheets",
+            "cost_per_use_a": "$0.014/load + 12% Faster Dry",
+            "cost_per_use_b": "$0.16/load + Sensor Coating",
+            "breakeven": "60 Loads (~2.5 Months)",
+            "yr1_savings": "$58/yr (Sheets + Dryer kWh)",
             "verdict": "Wool Balls Win in Under 65 Loads"
         }
     },
@@ -185,10 +188,10 @@ CONSUMER_MATH_BANK = [
         "scorecard": {
             "option_a": "SodaStream + 5-Lb Tank Adapter",
             "option_b": "12-Packs Canned Seltzer",
-            "cost_per_use_a": "$0.28/L (Stock) or $0.05/L (5-Lb Tank)",
-            "cost_per_use_b": "$1.35–$1.52 / liter (2.8 cans)",
-            "breakeven": "78 Liters (~19 Twelve-Packs)",
-            "yr1_savings": "$440/yr for a 2-Can-a-Day Household",
+            "cost_per_use_a": "$0.28/L Stock | $0.05/L Tank",
+            "cost_per_use_b": "$1.45 / liter (2.8 cans)",
+            "breakeven": "78 Liters (~19 12-Packs)",
+            "yr1_savings": "$440/yr (2-Can/Day Home)",
             "verdict": "SodaStream Breaks Even in 9 Weeks"
         }
     },
@@ -207,11 +210,11 @@ CONSUMER_MATH_BANK = [
         "runner_up_query": "Roborock+Floor+Cleaning+Solution",
         "scorecard": {
             "option_a": "LiDAR Robot Vacuum ($450)",
-            "option_b": "Bi-Weekly House Cleaner ($140)",
+            "option_b": "Bi-Weekly Cleaner ($140)",
             "cost_per_use_a": "$0.45 / run (300 runs/yr)",
             "cost_per_use_b": "$3,640 / yr (26 visits)",
-            "breakeven": "3.2 Cleaning Visits (~7 Weeks)",
-            "yr1_savings": "75 Weekend Hours Reclaimed in Year 1",
+            "breakeven": "3.2 Visits (~7 Weeks)",
+            "yr1_savings": "75 Weekend Hrs Reclaimed",
             "verdict": "Robot Wins Daily Crumb & Pet Hair Duty"
         }
     },
@@ -229,12 +232,12 @@ CONSUMER_MATH_BANK = [
         "runner_up_price": "$99.95",
         "runner_up_query": "NOCO+Boost+Plus+GB40+Jump+Starter",
         "scorecard": {
-            "option_a": "Paid-Off Car ($1,800/yr Repairs)",
-            "option_b": "New $32k Hybrid ($610/mo Note)",
-            "cost_per_use_a": "$3,950/yr Total (Repairs + Gas + Ins.)",
-            "cost_per_use_b": "$8,620/yr Total (Depr. + Int. + Gas + Ins.)",
-            "breakeven": "Fuel Savings Alone Take 14.2 Years",
-            "yr1_savings": "$4,670/yr Kept in Your Bank Account",
+            "option_a": "Paid-Off Car ($1,800/yr Fix)",
+            "option_b": "New $32k Hybrid ($610/mo)",
+            "cost_per_use_a": "$3,950/yr All-In Ownership",
+            "cost_per_use_b": "$8,620/yr (Depr+Int+Gas+Ins)",
+            "breakeven": "Gas Savings Take 14.2 Yrs",
+            "yr1_savings": "$4,670/yr Kept in Savings",
             "verdict": "A $1,800 Repair Bill Beats a Car Note by 78%"
         }
     },
@@ -252,12 +255,12 @@ CONSUMER_MATH_BANK = [
         "runner_up_price": "$19.99",
         "runner_up_query": "Battery+Daddy+Organizer+Storage+Case",
         "scorecard": {
-            "option_a": "Eneloop NiMH Kit ($28 w/ Charger)",
-            "option_b": "Bulk Disposable Alkaline Pack",
-            "cost_per_use_a": "$0.013 / cycle (2,100 recharges)",
-            "cost_per_use_b": "$0.65 / single-use battery",
-            "breakeven": "Swap #3 Per Battery (~4 Months)",
-            "yr1_savings": "$84/yr Saved + Zero Corroded Remotes",
+            "option_a": "Eneloop NiMH Kit ($28)",
+            "option_b": "Bulk Disposable Alkalines",
+            "cost_per_use_a": "$0.013 / cycle (2,100x)",
+            "cost_per_use_b": "$0.65 / single-use cell",
+            "breakeven": "Swap #3 (~4 Months)",
+            "yr1_savings": "$84/yr + Zero Ruined Toys",
             "verdict": "Eneloop Wins Forever by Recharge #3"
         }
     },
@@ -276,11 +279,11 @@ CONSUMER_MATH_BANK = [
         "runner_up_query": "HM+Digital+TDS+Water+Quality+Tester",
         "scorecard": {
             "option_a": "6-Stage Under-Sink RO ($190)",
-            "option_b": "Pitcher ($0.24/gal) / Cases ($1.20/gal)",
-            "cost_per_use_a": "$0.03 / gallon (99% TDS Removed)",
+            "option_b": "Pitcher ($0.24) / Cases ($1.20)",
+            "cost_per_use_a": "$0.03/gal (99% TDS Cut)",
             "cost_per_use_b": "$0.24–$1.20 / gallon",
-            "breakeven": "163 Gal vs Cases (4.5 Months)",
-            "yr1_savings": "$390/yr vs Bottled Water Cases",
+            "breakeven": "163 Gal vs Cases (4.5 Mo)",
+            "yr1_savings": "$390/yr vs Bottled Cases",
             "verdict": "Under-Sink RO Crushes Pitchers & Plastic"
         }
     },
@@ -288,7 +291,7 @@ CONSUMER_MATH_BANK = [
         "match_keys": ["yeti", "coleman"],
         "category": "Everyday Gear Math",
         "headline": "$300 Rotomolded Yeti Cooler vs. $48 Insulated Coleman Cooler: Cost Per Day of Ice Retention",
-        "notes": "Test whether 2 extra days of bear-proof rotomolded ice retention justifies a $252 upfront price premium for normal Friday-to-Sunday weekend trips versus pre-chilling a $48 foam-insulated cooler with sacrificial ice Packs.",
+        "notes": "Test whether 2 extra days of bear-proof rotomolded ice retention justifies a $252 upfront price premium for normal Friday-to-Sunday weekend trips versus pre-chilling a $48 foam-insulated cooler with sacrificial ice packs.",
         "calc_url": "/patio-cost-calculator.html",
         "calc_label": "Patio & Outdoor Calc",
         "product_name": "Coleman Chiller 48-Quart Insulated Portable Cooler",
@@ -298,13 +301,429 @@ CONSUMER_MATH_BANK = [
         "runner_up_price": "$29.95",
         "runner_up_query": "Cooler+Shock+Reusable+Ice+Packs",
         "scorecard": {
-            "option_a": "$48 Coleman + Reusable Ice Packs",
-            "option_b": "$300 Rotomolded Heavy Cooler",
-            "cost_per_use_a": "$48 Upfront (72-Hr Weekend Ice)",
-            "cost_per_use_b": "$300 Upfront (5–6 Day Off-Grid Ice)",
-            "breakeven": "84 Bags of $3 Ice (~28 Camping Trips)",
-            "yr1_savings": "$222 Kept in Your Wallet in Year 1",
+            "option_a": "$48 Coleman + Freeze Packs",
+            "option_b": "$300 Rotomolded Cooler",
+            "cost_per_use_a": "$48 Upfront (72-Hr Ice)",
+            "cost_per_use_b": "$300 Upfront (5-Day Ice)",
+            "breakeven": "84 Ice Bags (~28 Trips)",
+            "yr1_savings": "$222 Kept in Pocket Yr 1",
             "verdict": "$48 Cooler Wins for 95% of Weekend Trips"
+        }
+    },
+
+    # --- Batch 2: 18 Fresh Showdowns (Rows 13–30) ---
+    {
+        "match_keys": ["bidet", "charmin"],
+        "category": "Household Consumables",
+        "headline": "$39 Bidet Attachment vs. Charmin Ultra Soft Mega Rolls: The 12-Month Bathroom Payback Math",
+        "notes": "Compare a $39 non-electric cold-water bidet attachment cutting household toilet paper consumption by 75% (using ~$1.40/year of municipal water) against $1.28 two-ply mega rolls ($218/year for a 4-person household). Break-even lands inside Week 10.",
+        "calc_url": "/bathroom-remodel-calculator.html",
+        "calc_label": "Bathroom Calc",
+        "product_name": "LUXE Bidet Neo 120 Self-Cleaning Nozzle Fresh Water Bidet Attachment",
+        "product_price": "$38.99",
+        "product_query": "LUXE+Bidet+Neo+120+Attachment",
+        "runner_up_name": "Tushy / Brondell Braided Metal Bidet Hose & Brass T-Valve Upgrade",
+        "runner_up_price": "$16.99",
+        "runner_up_query": "Metal+Braided+Bidet+T-Valve+Adapter",
+        "scorecard": {
+            "option_a": "$39 Luxe Bidet Attachment",
+            "option_b": "Mega Rolls ($1.28 / roll)",
+            "cost_per_use_a": "75% Less Paper + $1.40 H2O",
+            "cost_per_use_b": "$218/yr Paper Flushed",
+            "breakeven": "Week 10 (~31 Mega Rolls)",
+            "yr1_savings": "$124 Net Saved in Year 1",
+            "verdict": "Bidet Pays Back Before Your Next Bulk Pack"
+        }
+    },
+    {
+        "match_keys": ["safety razor", "cartridges"],
+        "category": "Personal Care Math",
+        "headline": "$45 Double-Edge Safety Razor + 100 Blades vs. $4.50 Five-Blade Cartridges: 5-Year Shaving Math",
+        "notes": "Compare a solid chrome double-edge safety razor ($39–$45) paired with a $9.99 100-pack of platinum Swedish steel blades ($0.10/blade = 2 years of shaves) against $4.50 proprietary 5-blade plastic cartridges swapped every two weeks ($117/year).",
+        "calc_url": "/bathroom-remodel-calculator.html",
+        "calc_label": "Bathroom Calc",
+        "product_name": "Merkur Mk34c Heavy-Duty Chrome Double-Edge Safety Razor",
+        "product_price": "$44.95",
+        "product_query": "Merkur+Mk34c+Double+Edge+Safety+Razor",
+        "runner_up_name": "Astra Superior Platinum Double-Edge Razor Blades (100 Count)",
+        "runner_up_price": "$9.99",
+        "runner_up_query": "Astra+Superior+Platinum+Double+Edge+Blades+100",
+        "scorecard": {
+            "option_a": "Safety Razor + 100 Blades ($55)",
+            "option_b": "5-Blade Refill Cartridges",
+            "cost_per_use_a": "$0.10 / fresh steel blade",
+            "cost_per_use_b": "$4.50 / plastic cartridge",
+            "breakeven": "Cartridge #13 (~5.5 Months)",
+            "yr1_savings": "$520 Saved Over 5 Years",
+            "verdict": "Safety Razor Cuts Blade Markup by 97%"
+        }
+    },
+    {
+        "match_keys": ["cable modem", "rental"],
+        "category": "Tech & Internet Math",
+        "headline": "Buying Your Own Cable Modem & Wi-Fi 6 Router ($185) vs. Paying $15/Month ISP Equipment Rental",
+        "notes": "Comcast Xfinity, Cox, and Spectrum charge $14–$16/month ($180/year, $900 over 5 years) to rent a combo gateway box that costs them ~$65 wholesale. Compare buying an approved DOCSIS 3.1 modem + Wi-Fi 6 router ($185 total) with a hard 12.3-month payback.",
+        "calc_url": "/electrical-panel-calculator.html",
+        "calc_label": "Electrical Panel Calc",
+        "product_name": "ARRIS SURFboard S33 DOCSIS 3.1 Multi-Gigabit Cable Modem",
+        "product_price": "$159.99",
+        "product_query": "ARRIS+SURFboard+S33+DOCSIS+3.1+Cable+Modem",
+        "runner_up_name": "TP-Link Archer AX21 Dual-Band Wi-Fi 6 Router (AX1800)",
+        "runner_up_price": "$64.99",
+        "runner_up_query": "TP-Link+Archer+AX21+WiFi+6+Router",
+        "scorecard": {
+            "option_a": "Owned Modem + Wi-Fi 6 ($185)",
+            "option_b": "$15/mo ISP Gateway Rental",
+            "cost_per_use_a": "$0/mo Fee After Month 13",
+            "cost_per_use_b": "$180/yr ($900 in 5 Years)",
+            "breakeven": "Month 13 Bill Cycle",
+            "yr1_savings": "$715 Kept Over 5 Years",
+            "verdict": "Never Rent Plastic From Your Cable Company"
+        }
+    },
+    {
+        "match_keys": ["power strips", "vampire"],
+        "category": "Home & Energy Math",
+        "headline": "Smart Energy-Monitoring Power Strips vs. 24/7 TV, Console & Cable Box Vampire Load: Annual kWh Payback",
+        "notes": "Gaming consoles in instant-on standby, AV receivers, powered subwoofers, and cable DVRs quietly draw 42W–68W 24 hours a day ($63–$102/year at $0.172/kWh). Calculate exact payback on a $40 energy-monitoring smart strip scheduled off from midnight to 4 PM.",
+        "calc_url": "/electrical-panel-calculator.html",
+        "calc_label": "Electrical Panel Calc",
+        "product_name": "TP-Link Kasa Smart Plug Power Strip HS300 (6 Individually Controlled Outlets + Energy Monitor)",
+        "product_price": "$44.99",
+        "product_query": "Kasa+Smart+Plug+Power+Strip+HS300",
+        "runner_up_name": "TP-Link Tapo Matter Smart Plug w/ Energy Monitoring (4-Pack)",
+        "runner_up_price": "$34.99",
+        "runner_up_query": "Tapo+Smart+Plug+Energy+Monitoring+4+Pack",
+        "scorecard": {
+            "option_a": "Scheduled Smart Strip ($45)",
+            "option_b": "24/7 Instant-On Standby",
+            "cost_per_use_a": "Cuts 16 Hrs/Day Idle Wattage",
+            "cost_per_use_b": "55W Idle = $83/yr Wasted",
+            "breakeven": "8.1 Months on Media Center",
+            "yr1_savings": "$55/yr Recurring kWh Cut",
+            "verdict": "Smart Strip Pays Off on Entertainment Racks"
+        }
+    },
+    {
+        "match_keys": ["holiday string lights", "incandescent"],
+        "category": "Seasonal Energy Math",
+        "headline": "LED Holiday String Lights vs. Vintage Incandescent Strands: 40-Day December Electric Bill Math",
+        "notes": "Five 100-count incandescent mini-light strands pull 204W (and classic C9 glass bulbs pull up to 1,750W!), costing $14 to $120 for a 40-day holiday season at 6 hours/night versus just 24W total ($1.65 all December) on warm-white LED strands.",
+        "calc_url": "/electrical-panel-calculator.html",
+        "calc_label": "Electrical Panel Calc",
+        "product_name": "GE Energy Smart Warm White 100-Count ConstantON LED String Lights",
+        "product_price": "$19.99",
+        "product_query": "GE+Energy+Smart+LED+String+Lights+100+Count",
+        "runner_up_name": "Kasa Matter Outdoor Smart Plug Weatherproof Dual Outlet Timer (EP40M)",
+        "runner_up_price": "$22.99",
+        "runner_up_query": "Kasa+Outdoor+Smart+Plug+EP40",
+        "scorecard": {
+            "option_a": "5x Warm-White LED Strands",
+            "option_b": "5x Incandescent Strands",
+            "cost_per_use_a": "24W Total ($1.65 / Season)",
+            "cost_per_use_b": "204W–1,750W ($14–$120/Dec)",
+            "breakeven": "1 Season vs C9 | 3 vs Mini",
+            "yr1_savings": "88%–98% Lower Holiday kWh",
+            "verdict": "Retire Glass C9s Immediately; Keep LEDs on Timers"
+        }
+    },
+    {
+        "match_keys": ["toothbrush", "cavity"],
+        "category": "Personal Care Math",
+        "headline": "$50 Sonic Electric Toothbrush + Generic Brush Heads vs. Manual Brush + One Avoided Cavity Filling",
+        "notes": "Compare a $50 Philips Sonicare 4100 (31,000 brush strokes/min + pressure sensor) using $3.10 third-party replacement heads every 90 days ($12.40/yr) against $4 manual brushes and the $240 average out-of-pocket co-pay for a single 2-surface composite filling.",
+        "calc_url": "/bathroom-remodel-calculator.html",
+        "calc_label": "Bathroom Calc",
+        "product_name": "Philips Sonicare 4100 Rechargeable Electric Toothbrush w/ Pressure Sensor",
+        "product_price": "$49.96",
+        "product_query": "Philips+Sonicare+4100+Electric+Toothbrush",
+        "runner_up_name": "Compatible Snap-On Plaque Control Replacement Brush Heads (8-Pack)",
+        "runner_up_price": "$19.99",
+        "runner_up_query": "Sonicare+Compatible+Replacement+Brush+Heads+8+Pack",
+        "scorecard": {
+            "option_a": "Sonicare 4100 + Value Heads",
+            "option_b": "Manual Brush + Dental Risk",
+            "cost_per_use_a": "$50 Upfront + $12/yr Heads",
+            "cost_per_use_b": "$240 Avg Filling Co-Pay",
+            "breakeven": "0.21 Avoided Fillings",
+            "yr1_savings": "4x Cheaper Than $220 Models",
+            "verdict": "$50 Entry Sonicare Hits 100% of the Clinical ROI"
+        }
+    },
+    {
+        "match_keys": ["space heater", "home office"],
+        "category": "Winter Energy Math",
+        "headline": "1,500W Space Heater in Your Home Office vs. Heating a 2,400 Sq Ft House to 70F All Workday",
+        "notes": "Running a 1,500W space heater continuously costs $0.26/hr, which ruins your bill if used house-wide—but cycling at a 40% thermostat duty in one closed 150 sq ft remote-work office ($0.82/workday) while dropping the central furnace from 70F to 62F saves 18%–24% on daytime gas/heat-pump load.",
+        "calc_url": "/hvac-roi-calculator.html",
+        "calc_label": "Heat Pump Calc",
+        "product_name": "Dreo 1500W PTC Ceramic Space Heater w/ Digital ECO Thermostat & Remote",
+        "product_price": "$44.99",
+        "product_query": "Dreo+1500W+PTC+Ceramic+Space+Heater",
+        "runner_up_name": "Govee / SwitchBot Indoor Hygrometer Thermometer 3-Pack",
+        "runner_up_price": "$24.99",
+        "runner_up_query": "Indoor+Digital+Hygrometer+Thermometer+3+Pack",
+        "scorecard": {
+            "option_a": "62F House + Closed-Door PTC",
+            "option_b": "70F Whole-House All Workday",
+            "cost_per_use_a": "$0.82 / 8-Hr Workday Zone",
+            "cost_per_use_b": "$2.45 / 8-Hr Whole-House",
+            "breakeven": "28 Winter Workdays",
+            "yr1_savings": "$145 Saved Per Winter",
+            "verdict": "Zone Heating Wins Only With the Central Stat Turned Down"
+        }
+    },
+    {
+        "match_keys": ["oil change", "quick-lube"],
+        "category": "Auto & Ownership Math",
+        "headline": "DIY Full-Synthetic Oil Change in Your Driveway ($36) vs. $98 Quick-Lube Bay: Hourly Wage & Upsell Math",
+        "notes": "A 5-quart jug of Mobil 1 full synthetic ($27.97) plus an OEM spin-on filter ($8.50) totals $36.47 and takes 25 minutes on drive-on ramps—saving $61.50 per change vs. a $98 quick-lube ticket while dodging $65 cabin-filter upsells and impact-gunned drain plugs.",
+        "calc_url": "/garage-door-calculator.html",
+        "calc_label": "Garage Calc",
+        "product_name": "Mobil 1 Advanced Full Synthetic Motor Oil 5W-30 (5-Quart Jug)",
+        "product_price": "$27.97",
+        "product_query": "Mobil+1+Advanced+Full+Synthetic+5W-30+5+Quart",
+        "runner_up_name": "RhinoGear 11909ABMI RhinoRamps Vehicle Service Ramps (12,000-Lb Pair)",
+        "runner_up_price": "$54.99",
+        "runner_up_query": "RhinoGear+RhinoRamps+Vehicle+Service+Ramps",
+        "scorecard": {
+            "option_a": "DIY Synthetic + OEM Filter",
+            "option_b": "Drive-Thru Quick-Lube Bay",
+            "cost_per_use_a": "$36.47 / Oil Change",
+            "cost_per_use_b": "$98.00 + Upsell Pressure",
+            "breakeven": "Oil Change #1 (With Ramps)",
+            "yr1_savings": "$147/hr Tax-Free DIY Wage",
+            "verdict": "DIY Wins on Price, Oil Spec & Drain-Plug Survival"
+        }
+    },
+    {
+        "match_keys": ["cast iron", "non-stick"],
+        "category": "Kitchen & Cookware Math",
+        "headline": "$25 Lodge Cast Iron Skillet vs. Replacing $110 Non-Stick Coated Pans Every 24 Months: 10-Year Math",
+        "notes": "PTFE and sol-gel ceramic non-stick pans lose food release after 400–600 thermal cycles (~24 months = $550 spent over 10 years), whereas a $24.90 American-made Lodge 12-inch cast iron skillet paired with a $15 chainmail scrubber builds polymer seasoning that outlives your stove.",
+        "calc_url": "/kitchen-remodel-calculator.html",
+        "calc_label": "Kitchen Math Calc",
+        "product_name": "Lodge 12-Inch Pre-Seasoned Cast Iron Skillet w/ Assist Handle",
+        "product_price": "$24.90",
+        "product_query": "Lodge+12+Inch+Seasoned+Cast+Iron+Skillet",
+        "runner_up_name": "The Ringer Stainless Steel Chainmail Cast Iron Cleaner (8x6 Inch)",
+        "runner_up_price": "$15.99",
+        "runner_up_query": "Ringer+Stainless+Steel+Chainmail+Cast+Iron+Cleaner",
+        "scorecard": {
+            "option_a": "$25 Lodge Cast Iron + Ringer",
+            "option_b": "$110 Non-Stick Every 2 Yrs",
+            "cost_per_use_a": "$4.09/yr Over 10 Years",
+            "cost_per_use_b": "$55.00/yr Replacement Treadmill",
+            "breakeven": "Day 1 ($85 Cheaper Upfront)",
+            "yr1_savings": "$509 Saved Over 10 Years",
+            "verdict": "Cast Iron + 1 Cheap Egg Pan Is the Ultimate Combo"
+        }
+    },
+    {
+        "match_keys": ["bread machine", "loaf"],
+        "category": "Kitchen & Grocery Math",
+        "headline": "Countertop Bread Machine & 25-Lb Bread Flour ($0.68/Loaf) vs. $5.49 Supermarket Artisan Bread",
+        "notes": "Unbleached bread flour ($0.42), bulk SAF instant yeast ($0.06), butter/salt ($0.14), and 0.36 kWh of baking electricity ($0.06) produce a preservative-free 1.5-lb loaf for $0.68 versus $5.49 supermarket bakery loaves ($4.81 saved per loaf; break-even on Loaf #19).",
+        "calc_url": "/kitchen-remodel-calculator.html",
+        "calc_label": "Kitchen Math Calc",
+        "product_name": "Hamilton Beach Digital Programmable Bread Maker Machine (2-Lb Capacity)",
+        "product_price": "$89.99",
+        "product_query": "Hamilton+Beach+Programmable+Bread+Machine",
+        "runner_up_name": "SAF Instant Yeast 1-Pound Bulk Vacuum Pack (saves 85% vs jars)",
+        "runner_up_price": "$7.99",
+        "runner_up_query": "SAF+Instant+Yeast+1+Pound+Pouch",
+        "scorecard": {
+            "option_a": "Bread Maker + Bulk Yeast",
+            "option_b": "$5.49 Grocery Bakery Loaf",
+            "cost_per_use_a": "$0.68 / fresh 1.5-lb loaf",
+            "cost_per_use_b": "$5.49 / store loaf",
+            "breakeven": "Loaf #19 (~4.5 Months)",
+            "yr1_savings": "$250/yr at 1 Loaf Per Week",
+            "verdict": "5 Minutes of Dumping Ingredients Saves $4.81/Loaf"
+        }
+    },
+    {
+        "match_keys": ["foaming hand soap", "washes"],
+        "category": "Household Consumables",
+        "headline": "Foaming Hand Soap Refill Jugs & Glass Pumps vs. $4.29 Disposable Liquid Soap Bottles: Cost Per 100 Washes",
+        "notes": "Standard liquid gel pumps dispense 2.0 mL of concentrated soap per push (half of which slides straight down the drain unlathered), while foaming mesh pumps mix 1 part liquid soap with 4 parts air+water—turning one $14 refill into 16 bottles at $0.40 per 100 handwashes.",
+        "calc_url": "/bathroom-remodel-calculator.html",
+        "calc_label": "Bathroom Calc",
+        "product_name": "Method Foaming Hand Wash Refill Pouches (28 oz, Pack of 3)",
+        "product_price": "$14.97",
+        "product_query": "Method+Foaming+Hand+Soap+Refill+Pouch",
+        "runner_up_name": "Thick Clear Glass Foaming Soap Dispenser Pump Bottles (2-Pack)",
+        "runner_up_price": "$16.99",
+        "runner_up_query": "Glass+Foaming+Soap+Dispenser+2+Pack",
+        "scorecard": {
+            "option_a": "Foaming Pumps + 4:1 Refill",
+            "option_b": "$4.29 Disposable Gel Pumps",
+            "cost_per_use_a": "$0.40 / 100 handwashes",
+            "cost_per_use_b": "$3.85 / 100 handwashes",
+            "breakeven": "Bottle #4 (~2 Months)",
+            "yr1_savings": "$68/yr Across 3 Bathrooms",
+            "verdict": "Foaming Dilution Cuts Soap Spend by 89%"
+        }
+    },
+    {
+        "match_keys": ["shrink-film", "single-pane"],
+        "category": "Winter Energy Math",
+        "headline": "$16 Window Insulation Shrink-Film Kit vs. Drafty Single-Pane Windows: 90-Day Winter Heating ROI",
+        "notes": "Replacing 10 windows costs $8,500+ (~22-year energy payback), whereas taping $3.30 crystal-clear shrink film across drafty single-pane trim traps a dead-air thermal barrier that boosts R-value by 80% and saves $14–$22 per window in a single winter.",
+        "calc_url": "/window-replacement-estimator.html",
+        "calc_label": "Window Calc",
+        "product_name": "3M Indoor Window Insulator Kit (Insulates 5 Standard Windows)",
+        "product_price": "$16.49",
+        "product_query": "3M+Indoor+Window+Insulator+Kit+5+Windows",
+        "runner_up_name": "Frost King Silicone Rubber Weatherstrip Seal Roll (20-Foot)",
+        "runner_up_price": "$10.99",
+        "runner_up_query": "Frost+King+Silicone+Weatherstrip+Seal",
+        "scorecard": {
+            "option_a": "$16 3M 5-Window Shrink Kit",
+            "option_b": "Unsealed Drafty Glass",
+            "cost_per_use_a": "$3.30 / window (+80% R-Val)",
+            "cost_per_use_b": "$18/window Winter Heat Loss",
+            "breakeven": "17 Freezing Nights",
+            "yr1_savings": "$74 Net Saved Per 5-Pack",
+            "verdict": "Highest 30-Day Winter ROI in Hardware Retail"
+        }
+    },
+    {
+        "match_keys": ["meal-prep", "fast-casual"],
+        "category": "Grocery & Workday Math",
+        "headline": "Glass Meal-Prep Containers + Sunday Batch Cooking ($2.85/Meal) vs. $16.80 Weekday Fast-Casual Lunches",
+        "notes": "Post-tip fast-casual salad and burrito bowls now average $16.80 ($4,116/year at 49 workweeks). Replacing just 3 weekday lunches per week with $2.85 Sunday batch-prepped bowls in oven-safe borosilicate glass pays off the $30 container kit on Friday of Week 1.",
+        "calc_url": "/kitchen-remodel-calculator.html",
+        "calc_label": "Kitchen Math Calc",
+        "product_name": "Prep Naturals 36-Oz Borosilicate Glass Meal Prep Containers w/ Locking Lids (5-Pack)",
+        "product_price": "$29.99",
+        "product_query": "Prep+Naturals+Glass+Meal+Prep+Containers+5+Pack",
+        "runner_up_name": "Crock-Pot 7-Quart Programmable Cook & Carry Slow Cooker",
+        "runner_up_price": "$59.99",
+        "runner_up_query": "Crock-Pot+7+Quart+Programmable+Slow+Cooker",
+        "scorecard": {
+            "option_a": "Sunday Batch Prep (3x/wk)",
+            "option_b": "$16.80 Fast-Casual Bowls",
+            "cost_per_use_a": "$2.85 / hot glass-packed meal",
+            "cost_per_use_b": "$16.80 / desk lunch w/ tax",
+            "breakeven": "Lunch #3 (Week 1 Friday)",
+            "yr1_savings": "$2,050/yr (Just 3 Days/Wk)",
+            "verdict": "Skip All-or-Nothing; 3 Prepped Lunches/Wk Wins"
+        }
+    },
+    {
+        "match_keys": ["tire inflator", "psi"],
+        "category": "Auto & Ownership Math",
+        "headline": "$34 Cordless Trunk Tire Inflator vs. Driving 6 PSI Low All Winter: MPG Penalty & Tread Wear Math",
+        "notes": "Tires drop ~1 PSI for every 10F plunge in autumn/winter air temperature. Driving 6 PSI under-inflated cuts gas mileage by ~2% ($42/year) and scrubs 8,000 miles of life off an $850 tire set ($136 premature wear) versus keeping a $34 auto-shutoff inflator in the trunk.",
+        "calc_url": "/ev-charger-calculator.html",
+        "calc_label": "EV Charger Calc",
+        "product_name": "AstroAI L7 Cordless Rechargeable Portable Tire Inflator (150 PSI Auto-Shutoff)",
+        "product_price": "$33.99",
+        "product_query": "AstroAI+Cordless+Tire+Inflator+Air+Compressor",
+        "runner_up_name": "AstroAI Digital Tire Pressure Gauge 150 PSI (2-Pack for Glovebox)",
+        "runner_up_price": "$11.99",
+        "runner_up_query": "AstroAI+Digital+Tire+Pressure+Gauge",
+        "scorecard": {
+            "option_a": "$34 Cordless Trunk Inflator",
+            "option_b": "Driving 6 PSI Low + $2 Air",
+            "cost_per_use_a": "Exact Cold PSI in 90 Secs",
+            "cost_per_use_b": "$178/yr (MPG + Tread Loss)",
+            "breakeven": "1 Winter Season (~10 Weeks)",
+            "yr1_savings": "$144 Net Fuel & Tire Life",
+            "verdict": "Pays for Itself Before Spring Pothole Season"
+        }
+    },
+    {
+        "match_keys": ["air purifier", "cartridges"],
+        "category": "Home & Health Math",
+        "headline": "Open-Filter HEPA Air Purifier ($160) vs. Cheap $69 Purifier With $45 Proprietary Filter Cartridges",
+        "notes": "Budget $69 desktop air purifiers run the classic inkjet-printer playbook: low CADR airflow paired with DRM-style $45 cylindrical filters required every 4 months ($474 3-year TCO), whereas a $160 Coway Mighty takes $15 generic flat HEPA+carbon packs ($205 3-year TCO).",
+        "calc_url": "/hvac-roi-calculator.html",
+        "calc_label": "Heat Pump Calc",
+        "product_name": "Coway Airmega AP-1512HH Mighty True HEPA Air Purifier w/ Eco Mode",
+        "product_price": "$159.99",
+        "product_query": "Coway+Airmega+AP-1512HH+Mighty+Air+Purifier",
+        "runner_up_name": "AP-1512HH 2-Year True HEPA + Activated Carbon Replacement Filter Pack",
+        "runner_up_price": "$29.99",
+        "runner_up_query": "Coway+AP-1512HH+Replacement+Filter+Pack",
+        "scorecard": {
+            "option_a": "Coway Mighty + Generic HEPA",
+            "option_b": "$69 Purifier + $45 Drums",
+            "cost_per_use_a": "$205 Total 3-Yr Ownership",
+            "cost_per_use_b": "$474 Total 3-Yr Ownership",
+            "breakeven": "Filter Swap #3 (Month 12)",
+            "yr1_savings": "$269 Saved Over 3 Years",
+            "verdict": "Always Check Replacement Filter Math Before Buying"
+        }
+    },
+    {
+        "match_keys": ["cold brew", "iced coffee"],
+        "category": "Beverage & Kitchen Math",
+        "headline": "2-Quart Home Cold Brew Pitcher + Insulated Tumbler ($0.58/Cup) vs. $5.75 Afternoon Iced Coffee Runs",
+        "notes": "Coarse-ground beans steeped overnight in a $28 mesh-core pitcher yield six smooth 12-oz cold brews at $0.58/serving (zero bitterness, zero skill required) versus $5.75 drive-thru cold brews—breaking even on Cup #11.",
+        "calc_url": "/kitchen-remodel-calculator.html",
+        "calc_label": "Kitchen Math Calc",
+        "product_name": "Takeya Patented Deluxe 2-Quart Airtight Cold Brew Coffee Maker",
+        "product_price": "$27.99",
+        "product_query": "Takeya+Patented+Deluxe+Cold+Brew+Coffee+Maker+2+Qt",
+        "runner_up_name": "Zojirushi Stainless Steel Vacuum Insulated Mug (16 oz, Leak-Proof Lock)",
+        "runner_up_price": "$29.99",
+        "runner_up_query": "Zojirushi+Stainless+Steel+Mug+16+oz",
+        "scorecard": {
+            "option_a": "$28 Cold Brew Pitcher + Mug",
+            "option_b": "$5.75 Cafe Iced Coffee",
+            "cost_per_use_a": "$0.58 / 12-oz concentrate",
+            "cost_per_use_b": "$5.75 / drive-thru cup",
+            "breakeven": "Cup #11 (~2.5 Weeks)",
+            "yr1_savings": "$1,018/yr (4x/Week Habit)",
+            "verdict": "Easiest 1,700% Annual Return in Your Fridge"
+        }
+    },
+    {
+        "match_keys": ["spray mop", "wetjet"],
+        "category": "Household Consumables",
+        "headline": "Reusable Microfiber Spray Mop ($29) vs. Swiffer WetJet Pads & Proprietary Solution Bottles: 3-Year Math",
+        "notes": "Swiffer WetJet pads ($0.54/pad) and locked-cap solution bottles ($7.49) cost ~$96/year for weekly mopping ($288 over 3 years), whereas an open-bottle microfiber trigger mop ($29) filled with 1 tsp floor cleaner + tap water and washable pads costs $0.03 per mop.",
+        "calc_url": "/flooring-calculator.html",
+        "calc_label": "Flooring Calc",
+        "product_name": "O-Cedar ProMist MAX Microfiber Spray Mop w/ Refillable Bottle & Flip Pad",
+        "product_price": "$28.99",
+        "product_query": "O-Cedar+ProMist+MAX+Microfiber+Spray+Mop",
+        "runner_up_name": "6-Pack Machine-Washable Microfiber Replacement Spray Mop Pads",
+        "runner_up_price": "$13.99",
+        "runner_up_query": "ProMist+MAX+Reusable+Microfiber+Replacement+Pads",
+        "scorecard": {
+            "option_a": "Refillable Microfiber Mop",
+            "option_b": "WetJet Pads + Locked Jugs",
+            "cost_per_use_a": "$0.03 / floor mop (washable)",
+            "cost_per_use_b": "$1.85 / mop (2 pads + fluid)",
+            "breakeven": "Week 16 of Weekly Mopping",
+            "yr1_savings": "$242 Saved Over 3 Years",
+            "verdict": "Never Buy a Mop With a Glued-Shut Fluid Cap"
+        }
+    },
+    {
+        "match_keys": ["hair clipper", "barbershop"],
+        "category": "Personal Care Math",
+        "headline": "$45 Home Hair Clipper Kit for Kids & Neck Cleanups vs. $38 Barbershop Visits + Tip Every 4 Weeks",
+        "notes": "Even if you refuse to DIY your own fade, using a $45 corded high-torque clipper for 3-minute neckline/sideburn cleanups stretches $45 post-tip barbershop visits from every 4 weeks (13x/yr = $585) to every 6 weeks (8.6x/yr = $387)—and cutting kids' hair saves $400+/kid.",
+        "calc_url": "/bathroom-remodel-calculator.html",
+        "calc_label": "Bathroom Calc",
+        "product_name": "Wahl Elite Pro High-Performance Corded Home Haircut & Grooming Kit",
+        "product_price": "$44.99",
+        "product_query": "Wahl+Elite+Pro+High+Performance+Haircut+Kit",
+        "runner_up_name": "Professional Salon Barber Cape & Stainless Thinning Shears Set",
+        "runner_up_price": "$12.99",
+        "runner_up_query": "Barber+Cape+and+Hair+Cutting+Scissors+Set",
+        "scorecard": {
+            "option_a": "$45 Wahl Kit (Cleanup/Kids)",
+            "option_b": "$45 Post-Tip Shop Every 4 Wk",
+            "cost_per_use_a": "Paid Off on Very First Cut",
+            "cost_per_use_b": "$585/yr Solo | $1,400 Family",
+            "breakeven": "Haircut #1 (Day 1 Payback)",
+            "yr1_savings": "$198/yr Cleanup | $850 Kids",
+            "verdict": "Pays Back in 15 Minutes on Neck Cleanups Alone"
         }
     }
 ]
@@ -317,12 +736,14 @@ def slugify(text):
 
 
 def find_bank_match(headline_text):
+    if not headline_text:
+        return None
     h_low = headline_text.lower()
     h_slug = slugify(headline_text)
     for item in CONSUMER_MATH_BANK:
         if all(k in h_low for k in item["match_keys"]):
             return dict(item)
-        if slugify(item["headline"])[:24] in h_slug:
+        if slugify(item["headline"])[:26] in h_slug:
             return dict(item)
     return None
 
@@ -331,11 +752,11 @@ def build_dynamic_scorecard(headline, notes):
     """Extracts specific Contender A vs. Contender B names for brand-new custom topics."""
     core = headline.split(":")[0].strip()
     parts = re.split(r"\s+vs\.?\s+", core, maxsplit=1, flags=re.IGNORECASE)
-    opt_a = parts[0].strip()[:34] if len(parts) >= 2 else "Upfront Buy-Once Option"
-    opt_b = parts[1].strip()[:34] if len(parts) >= 2 else "Pay-Per-Use Retail Habit"
+    opt_a = parts[0].strip()[:38] if len(parts) >= 2 else "Upfront Buy-Once Option"
+    opt_b = parts[1].strip()[:38] if len(parts) >= 2 else "Pay-Per-Use Retail Habit"
 
     be_match = re.search(r"break[- ]?even[^.]*?(\d+[^.,;)]+)", notes, flags=re.IGNORECASE)
-    breakeven = be_match.group(1).strip()[:32] if be_match else "Under 90 Days of Normal Use"
+    breakeven = be_match.group(1).strip()[:36] if be_match else "Under 90 Days of Normal Use"
 
     return {
         "option_a": opt_a,
@@ -344,7 +765,7 @@ def build_dynamic_scorecard(headline, notes):
         "cost_per_use_b": "Recurring Convenience Markup",
         "breakeven": breakeven,
         "yr1_savings": "$250–$600+ Audited 1-Yr Savings",
-        "verdict": f"{opt_a[:26]} Wins Past Break-Even"
+        "verdict": f"{opt_a[:28]} Wins Past Break-Even"
     }
 
 
@@ -361,9 +782,16 @@ def wrap_headline_two_lines(headline, max_chars=54):
             break
     line1 = " ".join(line1_words)
     rest = " ".join(words[idx:])
-    if len(rest) > max_chars + 8:
-        rest = rest[:max_chars + 5].rsplit(" ", 1)[0] + "..."
+    if len(rest) > max_chars + 10:
+        rest = rest[:max_chars + 7].rsplit(" ", 1)[0] + "..."
     return line1, rest
+
+
+def svg_fit_font_size(text, default_px=21, max_width_px=470):
+    """Dynamically scales SVG font-size so long text never clips at the right edge of the 520px card."""
+    length = max(len(text or ""), 1)
+    est_needed = max_width_px / (length * 0.57)
+    return round(min(float(default_px), max(13.5, est_needed)), 1)
 
 
 def get_published_slugs_and_titles():
@@ -374,30 +802,24 @@ def get_published_slugs_and_titles():
                 published.add(fn.lower())
                 base = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", fn[:-5]).lower()
                 published.add(base)
-    if os.path.exists("index.html"):
-        with open("index.html", "r", encoding="utf-8", errors="ignore") as f:
-            published.add(f.read().lower())
     return published
 
 
 def is_already_published(headline, published_set):
     slug = slugify(headline)
     for item in published_set:
-        if len(item) < 500 and (slug[:32] in item or item in slug):
-            return True
-        if len(item) >= 500 and headline.lower() in item:
+        if len(item) < 500 and (slug[:30] in item or item[:30] in slug):
             return True
     return False
 
 
 def match_calculator_for_title(title_text):
-    """Accurately maps an article title to its exact calculator without 'pump' colliding on Pool Pump."""
     t = title_text.lower()
     if any(k in t for k in ["water heater", "voltex", "tankless", "rheem", "bradford", "reverse osmosis", "dishwasher"]):
         return "/water-heater-calculator.html", "Water Heater Calc"
     if any(k in t for k in ["mini-split", "mini split", "mrcool", "ductless"]):
         return "/mini-split-calculator.html", "Mini-Split Calc"
-    if any(k in t for k in ["heat pump", "hyper-heat", "bosch ids", "ecobee", "thermostat", "furnace", "hvac", "air fryer", "dryer"]):
+    if any(k in t for k in ["heat pump", "hyper-heat", "bosch ids", "ecobee", "thermostat", "furnace", "hvac", "air fryer", "dryer", "space heater", "air purifier"]):
         return "/hvac-roi-calculator.html", "Heat Pump Calc"
     if any(k in t for k in ["pool pump", "intelliflo", "intellichlor", "mastertemp", "raypak", "pool heater", "salt chlorine"]):
         return "/pool.html", "Pool Pump Calc"
@@ -405,25 +827,412 @@ def match_calculator_for_title(title_text):
         return "/radiant-floor-calculator.html", "Radiant Floor Calc"
     if any(k in t for k in ["generator", "transfer switch", "rxsw", "kohler", "generac", "powerwall"]):
         return "/generator-calculator.html", "Generator Calc"
-    if any(k in t for k in ["panel", "200a", "breaker", "subpanel", "eneloop", "battery"]):
+    if any(k in t for k in ["panel", "200a", "breaker", "subpanel", "eneloop", "battery", "modem", "power strip", "string light"]):
         return "/electrical-panel-calculator.html", "Electrical Panel Calc"
-    if any(k in t for k in ["ev ", "charger", "emporia", "wall connector", "hybrid", "120k-mile"]):
+    if any(k in t for k in ["ev ", "charger", "emporia", "wall connector", "hybrid", "120k-mile", "tire inflator", "oil change"]):
         return "/ev-charger-calculator.html", "EV Charger Calc"
     if any(k in t for k in ["insulation", "rockwool", "rim joist", "attic", "air seal"]):
         return "/attic-insulation-calculator.html", "Attic Insulation Calc"
+    if any(k in t for k in ["window", "shrink-film"]):
+        return "/window-replacement-estimator.html", "Window Calc"
     if any(k in t for k in ["driveway", "paver", "concrete sealer", "ghostshield", "techo-bloc"]):
         return "/driveway-paving-calculator.html", "Driveway Calc"
     if any(k in t for k in ["fence", "postmaster", "sika post"]):
         return "/fence-cost-calculator.html", "Fence Calc"
-    if any(k in t for k in ["shower", "bathroom", "wedi", "kerdi", "kohler anthem", "saniflo"]):
+    if any(k in t for k in ["shower", "bathroom", "wedi", "kerdi", "kohler anthem", "saniflo", "bidet", "razor", "toothbrush", "soap", "clipper"]):
         return "/bathroom-remodel-calculator.html", "Bathroom Calc"
     if any(k in t for k in ["basement", "dricore", "platon"]):
         return "/basement-cost-calculator.html", "Basement Calc"
-    if any(k in t for k in ["floor", "lvp", "hardwood", "robot vacuum"]):
+    if any(k in t for k in ["floor", "lvp", "hardwood", "robot vacuum", "spray mop", "wetjet"]):
         return "/flooring-calculator.html", "Flooring Calc"
+    if any(k in t for k in ["paint", "sherwin"]):
+        return "/exterior-painting-calculator.html", "Painting Calc"
     if any(k in t for k in ["roof", "shingle"]):
         return "/roofing-cost-calculator.html", "Roofing Calc"
     return "/kitchen-remodel-calculator.html", "Kitchen Math Calc"
+
+
+def build_scorecard_svg_markup(headline, sc, date_str):
+    line1, line2 = wrap_headline_two_lines(headline, max_chars=54)
+    esc = html_lib.escape
+
+    opt_a = sc["option_a"][:44]
+    opt_b = sc["option_b"][:44]
+    cpu_a = sc["cost_per_use_a"][:46]
+    cpu_b = sc["cost_per_use_b"][:46]
+    be_txt = f"Break-Even: {sc['breakeven'][:42]}"
+    yr_txt = f"12-Mo Impact: {sc['yr1_savings'][:42]}"
+    verdict_txt = sc["verdict"][:64]
+
+    fs_opt_a = svg_fit_font_size(opt_a, default_px=22, max_width_px=472)
+    fs_opt_b = svg_fit_font_size(opt_b, default_px=22, max_width_px=472)
+    fs_cpu_a = svg_fit_font_size(cpu_a, default_px=20, max_width_px=472)
+    fs_cpu_b = svg_fit_font_size(cpu_b, default_px=20, max_width_px=472)
+    fs_be = svg_fit_font_size(be_txt, default_px=17.5, max_width_px=472)
+    fs_yr = svg_fit_font_size(yr_txt, default_px=17.5, max_width_px=472)
+    fs_verdict = svg_fit_font_size(verdict_txt, default_px=22, max_width_px=820)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="{esc(headline)} Scorecard" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);">
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <rect x="32" y="32" width="1136" height="566" rx="18" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <rect x="64" y="62" width="324" height="36" rx="6" fill="#2563eb"/>
+  <text x="80" y="86" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="800" letter-spacing="1">THE BUYER&#39;S MATH &#8226; SCORECARD</text>
+  <text x="1132" y="86" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" text-anchor="end">{esc(date_str)}</text>
+  <text x="64" y="146" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800">{esc(line1)}</text>
+  <text x="64" y="184" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">{esc(line2)}</text>
+  <rect x="64" y="214" width="520" height="236" rx="12" fill="#0f172a" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="88" y="252" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8">CONTENDER A &#8226; BUY ONCE</text>
+  <text x="88" y="288" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="{fs_opt_a}" font-weight="800">{esc(opt_a)}</text>
+  <text x="88" y="336" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Audited Real Cost Per Use:</text>
+  <text x="88" y="366" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="{fs_cpu_a}" font-weight="700">{esc(cpu_a)}</text>
+  <text x="88" y="418" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="{fs_be}" font-weight="700">{esc(be_txt)}</text>
+  <rect x="616" y="214" width="520" height="236" rx="12" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+  <text x="640" y="252" fill="#f87171" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8">CONTENDER B &#8226; RECURRING HABIT</text>
+  <text x="640" y="288" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="{fs_opt_b}" font-weight="800">{esc(opt_b)}</text>
+  <text x="640" y="336" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Audited Real Cost Per Use:</text>
+  <text x="640" y="366" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="{fs_cpu_b}" font-weight="700">{esc(cpu_b)}</text>
+  <text x="640" y="418" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="{fs_yr}" font-weight="700">{esc(yr_txt)}</text>
+  <rect x="64" y="474" width="1072" height="88" rx="12" fill="#16a34a"/>
+  <text x="92" y="508" fill="#dcfce7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1">THE MATH VERDICT</text>
+  <text x="92" y="540" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="{fs_verdict}" font-weight="800">{esc(verdict_txt)}</text>
+  <text x="1108" y="530" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" text-anchor="end">thebuyersmath.com</text>
+</svg>"""
+
+
+def cleanup_duplicate_rotated_articles_and_retrofit():
+    """
+    1. Removes duplicate rotated articles (e.g. Nov 29 Eneloop repeat of Nov 26, Nov 30 RO repeat of Nov 27).
+    2. Strips CJ Affiliate am.js scripts from all Consumer Math articles so Amazon tag=thebuyersmath-20 links never break.
+    3. Retroactively upgrades inline <svg> scorecards across existing November/December showdowns so zero text clips.
+    """
+    removed_slugs = []
+    if os.path.exists("articles"):
+        files = sorted([fn for fn in os.listdir("articles") if fn.endswith(".html")])
+        seen_bases = {}
+        for fn in files:
+            fpath = os.path.join("articles", fn)
+            base_slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", fn[:-5]).lower()
+            m_date = re.match(r"^(\d{4}-\d{2}-\d{2})-", fn)
+            f_date = m_date.group(1) if m_date else "2026-10-01"
+
+            if base_slug in seen_bases and f_date >= "2026-11-17":
+                orig_fn = seen_bases[base_slug]
+                print(f"[DEDUPE] Removing rotated duplicate article {fn} (original: {orig_fn})")
+                removed_slugs.append(fn[:-5])
+                try:
+                    os.remove(fpath)
+                except Exception as e:
+                    print(f"[DEDUPE] Could not remove {fpath}: {e}")
+                continue
+
+            seen_bases[base_slug] = fn
+
+            # Retrofit Consumer Math articles (2026-11-17+): strip CJ am.js & refresh auto-scaled SVG scorecard
+            if f_date >= "2026-11-17":
+                try:
+                    with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+                        art_html = f.read()
+                    orig_art = art_html
+
+                    # Strip CJ am.js / qksrv auto-monetizer script that hijacks amazon.com/s?k=... links
+                    art_html = re.sub(
+                        r'\s*<script[^>]*src=["\'][^"\']*(?:anrdoezrs\.net|qksrv\.net|dpbolvw\.net)/am/[^"\']*["\'][^>]*>\s*</script>',
+                        "",
+                        art_html,
+                        flags=re.IGNORECASE
+                    )
+
+                    # Re-render auto-scaled SVG scorecard if matched in CONSUMER_MATH_BANK
+                    m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", art_html, flags=re.IGNORECASE | re.DOTALL)
+                    if m_h1:
+                        h1_title = html_lib.unescape(re.sub(r"<[^>]+>", "", m_h1.group(1)).strip())
+                        bank_m = find_bank_match(h1_title)
+                        if bank_m and "<svg " in art_html:
+                            fresh_svg = build_scorecard_svg_markup(h1_title, bank_m["scorecard"], f_date)
+                            art_html = re.sub(r"<svg\b[\s\S]*?</svg>", lambda _: fresh_svg, art_html, count=1)
+
+                    if art_html != orig_art:
+                        with open(fpath, "w", encoding="utf-8") as f:
+                            f.write(art_html)
+                        print(f"[RETROFIT] Cleaned CJ am.js & upgraded auto-scaled SVG in {fn}.")
+                except Exception as e:
+                    print(f"[RETROFIT] Non-fatal skip on {fn}: {e}")
+
+    # Purge references to removed duplicate slugs from index.html, guides.html, guides/index.html, sitemap.xml, feed.xml
+    if removed_slugs:
+        for doc_path in ["index.html", "guides.html", "guides/index.html", "sitemap.xml", "feed.xml"]:
+            if not os.path.exists(doc_path):
+                continue
+            try:
+                with open(doc_path, "r", encoding="utf-8", errors="ignore") as f:
+                    content = f.read()
+                orig_c = content
+                for r_slug in removed_slugs:
+                    esc_s = re.escape(r_slug)
+                    if doc_path.endswith(".xml"):
+                        content = re.sub(rf"\s*<url>\s*<loc>[^<]*{esc_s}[^<]*</loc>[\s\S]*?</url>", "", content)
+                        content = re.sub(rf"\s*<item>[\s\S]*?{esc_s}[\s\S]*?</item>", "", content)
+                    else:
+                        content = re.sub(rf'\s*(?:<!--[^>]*-->\s*)?<a\b[^>]*href=["\'][^"\']*{esc_s}(?:\.html)?["\'][^>]*>[\s\S]*?</a>', "", content)
+                        content = re.sub(rf'\s*<article\b[^>]*>[\s\S]*?{esc_s}[\s\S]*?</article>', "", content)
+                if content != orig_c:
+                    with open(doc_path, "w", encoding="utf-8") as f:
+                        f.write(content)
+                    print(f"[DEDUPE] Cleaned removed duplicate links from {doc_path}.")
+            except Exception as e:
+                print(f"[DEDUPE] Non-fatal skip cleaning {doc_path}: {e}")
+
+
+def ensure_exterior_painting_calculator(date_str):
+    """Rebuilds exterior-painting-calculator.html if missing or accidentally serving the Patio & Paver template."""
+    target = "exterior-painting-calculator.html"
+    needs_rebuild = not os.path.exists(target)
+    if not needs_rebuild:
+        try:
+            with open(target, "r", encoding="utf-8", errors="ignore") as f:
+                cur = f.read()
+            if "Patio & Paver" in cur or "Patio &amp; Paver" in cur or "Patio &amp; Pavers" in cur or "paintSqFtInput" not in cur:
+                needs_rebuild = True
+        except Exception:
+            needs_rebuild = True
+
+    if not needs_rebuild:
+        return
+
+    # Extract native header & footer from an existing calculator (e.g. siding-cost-calculator.html) if available
+    site_header = """  <header class="site-header" style="background:#0f172a;color:#ffffff;padding:1rem 0;border-bottom:1px solid #1e293b;">
+    <div class="header-inner" style="max-width:1120px;margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <a href="/index.html" class="site-logo" style="color:#ffffff;font-weight:800;font-size:1.25rem;text-decoration:none;">The Buyer&#39;s Math</a>
+      <nav class="site-nav" style="display:flex;gap:1.25rem;font-size:0.92rem;">
+        <a href="/index.html" style="color:#cbd5e1;text-decoration:none;">Home &amp; Showdowns</a>
+        <a href="/index.html#calculators" style="color:#cbd5e1;text-decoration:none;">24 Calculators</a>
+        <a href="/guides.html" style="color:#cbd5e1;text-decoration:none;">All Guides</a>
+        <a href="/privacy-policy.html" style="color:#cbd5e1;text-decoration:none;">Privacy</a>
+        <a href="/contact.html" style="color:#cbd5e1;text-decoration:none;">Contact</a>
+      </nav>
+    </div>
+  </header>"""
+    site_footer = f"""  <footer class="site-footer" style="background:#0f172a;color:#94a3b8;padding:2.5rem 1.5rem;margin-top:3rem;font-size:0.85rem;text-align:center;">
+    <div style="max-width:960px;margin:0 auto;">
+      <div style="margin-bottom:0.75rem;">
+        <a href="/index.html" style="color:#cbd5e1;text-decoration:none;">Home</a> &bull;
+        <a href="/guides.html" style="color:#cbd5e1;text-decoration:none;">Guides Archive</a> &bull;
+        <a href="/privacy-policy.html" style="color:#cbd5e1;text-decoration:none;">Privacy Policy</a> &bull;
+        <a href="/terms.html" style="color:#cbd5e1;text-decoration:none;">Terms &amp; Disclaimer</a> &bull;
+        <a href="/contact.html" style="color:#cbd5e1;text-decoration:none;">Contact Us</a>
+      </div>
+      <p style="margin:0.5rem 0;"><strong>Affiliate Disclosure:</strong> The Buyer&#39;s Math participates in the Amazon Services LLC Associates Program (Tag: {AMAZON_TAG}) and CJ Affiliate Lead Matching (PID: {CJ_PID}).</p>
+      <p style="margin:0;">&copy; 2026 The Buyer&#39;s Math. All rights reserved.</p>
+    </div>
+  </footer>"""
+    extra_head_links = '<link rel="stylesheet" href="/styles.css">'
+
+    for donor in ["siding-cost-calculator.html", "roofing-cost-calculator.html", "window-replacement-estimator.html"]:
+        if os.path.exists(donor):
+            try:
+                with open(donor, "r", encoding="utf-8", errors="ignore") as f:
+                    d_txt = f.read()
+                m_hdr = re.search(r"(<header\b[\s\S]*?</header>)", d_txt, flags=re.IGNORECASE)
+                m_ftr = re.search(r"(<footer\b[\s\S]*?</footer>)", d_txt, flags=re.IGNORECASE)
+                m_css = re.findall(r'<link\b[^>]*rel=["\']stylesheet["\'][^>]*>', d_txt, flags=re.IGNORECASE)
+                if m_hdr:
+                    site_header = m_hdr.group(1)
+                if m_ftr:
+                    site_footer = m_ftr.group(1)
+                if m_css:
+                    extra_head_links = "\n  ".join(m_css)
+                break
+            except Exception:
+                pass
+
+    painting_html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Exterior House Painting Cost Estimator | Prep, Gallons &amp; Fair Bid Math | The Buyer&#39;s Math</title>
+  <meta name="description" content="Calculate real 2026 exterior house painting costs by siding square footage, story height, wood/stucco prep labor, and Sherwin-Williams vs. Benjamin Moore gallon math.">
+  {extra_head_links}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
+  <style>
+    .paint-wrap {{ max-width: 1040px; margin: 2rem auto; padding: 0 1.25rem; font-family: system-ui, -apple-system, sans-serif; color: #0f172a; }}
+    .paint-breadcrumb {{ font-size: 0.85rem; color: #64748b; margin-bottom: 0.75rem; }}
+    .paint-breadcrumb a {{ color: #2563eb; text-decoration: none; }}
+    .paint-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; align-items: start; margin-top: 1.25rem; }}
+    .paint-card {{ background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 1.5rem; box-shadow: 0 2px 10px rgba(15,23,42,0.04); }}
+    .paint-field {{ margin-bottom: 1.15rem; }}
+    .paint-field label {{ display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; margin-bottom: 0.4rem; color: #1e293b; }}
+    .paint-field select, .paint-field input[type="number"] {{ width: 100%; padding: 0.65rem 0.75rem; border: 1px solid #94a3b8; border-radius: 8px; font-size: 0.95rem; background: #f8fafc; color: #0f172a; box-sizing: border-box; }}
+    .paint-field input[type="range"] {{ width: 100%; accent-color: #2563eb; cursor: pointer; }}
+    .paint-scenarios {{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }}
+    .paint-pill {{ background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; }}
+    .paint-pill:hover {{ background: #dbeafe; }}
+    .bid-hero {{ background: #0f172a; color: #ffffff; border-radius: 12px; padding: 1.35rem; margin-bottom: 1.25rem; }}
+    .bid-row {{ display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }}
+    .bid-row:last-child {{ border-bottom: none; }}
+  </style>
+</head>
+<body style="margin:0;background:#f8fafc;">
+{site_header}
+  <main class="paint-wrap">
+    <div class="paint-breadcrumb">
+      <a href="/index.html">Home</a> &rsaquo; <a href="/index.html#calculators">Calculators</a> &rsaquo; Building Envelope &rsaquo; <strong>Exterior House Painting</strong>
+    </div>
+    <h1 style="font-size: 2rem; margin: 0.25rem 0 0.5rem; color: #0f172a;">Exterior House Painting Cost Estimator (2026)</h1>
+    <p style="color: #475569; font-size: 1.02rem; line-height: 1.6; margin: 0 0 1.25rem;">
+      Model real contractor bids vs. DIY material math across siding substrate, story rigging height, scraping/caulking prep hours, and 100% acrylic coating grade.
+    </p>
+
+    <div style="background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #16a34a;border-radius:8px;padding:0.85rem 1.1rem;margin-bottom:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-size:0.85rem;">
+      <span><strong>LIVE MATERIAL BENCHMARK &bull; UPDATED {date_str}</strong></span>
+      <span>100% Acrylic Exterior Latex (SW Duration / BM Aura Tier): <strong>$68.50 / gal</strong> (&bull; Coverage: 325 sq ft/gal)</span>
+    </div>
+
+    <div id="tbm-live-banner" style="min-height: 96px;"></div>
+
+    <div class="paint-grid">
+      <section class="paint-card" aria-label="Painting Parameters">
+        <div style="font-size:0.78rem;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">&#9889; Quick-Load House Presets</div>
+        <div class="paint-scenarios">
+          <button type="button" class="paint-pill" onclick="applyPreset(1500, '1.0', 'vinyl', 'mid', 'standard', true)">1,500 sq ft Ranch</button>
+          <button type="button" class="paint-pill" onclick="applyPreset(2400, '1.22', 'hardie', 'premium', 'standard', true)">2,400 sq ft 2-Story Colonial</button>
+          <button type="button" class="paint-pill" onclick="applyPreset(3200, '1.38', 'wood', 'premium', 'heavy', true)">3,200 sq ft Historic Wood</button>
+        </div>
+
+        <div class="paint-field">
+          <label for="paintSqFtInput"><span>Paintable Exterior Area (Sq Ft)</span><span id="sqftVal" style="color:#2563eb;">2,200 sq ft</span></label>
+          <input type="range" id="paintSqFtInput" name="homeSizeInput" min="800" max="5000" step="100" value="2200" oninput="recalcPaint()">
+        </div>
+
+        <div class="paint-field">
+          <label for="storiesSelect">Story Height &amp; Ladder / Lift Access</label>
+          <select id="storiesSelect" onchange="recalcPaint()">
+            <option value="1.0">1-Story Ranch / Easy Ground Access (1.0x)</option>
+            <option value="1.22" selected>2-Story Colonial / Extension Ladders (1.22x)</option>
+            <option value="1.45">3-Story / Walkout Slope / Boom Rigging (1.45x)</option>
+          </select>
+        </div>
+
+        <div class="paint-field">
+          <label for="sidingSelect">Siding Substrate (Absorption &amp; Texture)</label>
+          <select id="sidingSelect" onchange="recalcPaint()">
+            <option value="vinyl">Aluminum or Paint-Safe Vinyl Siding (Smooth)</option>
+            <option value="hardie" selected>Fiber Cement / HardiePlank (Standard)</option>
+            <option value="wood">Wood Clapboard / Cedar Shake (+18% Labor)</option>
+            <option value="stucco">Rough Stucco / Masonry (+25% Paint &amp; Back-Roll)</option>
+          </select>
+        </div>
+
+        <div class="paint-field">
+          <label for="paintGradeSelect">Coating Grade (2 Finish Coats)</label>
+          <select id="paintGradeSelect" onchange="recalcPaint()">
+            <option value="builder">Contractor 100% Acrylic ($52/gal &bull; 7-Yr Life)</option>
+            <option value="mid" selected>Sherwin-Williams SuperPaint / Ben ($68/gal &bull; 10-Yr)</option>
+            <option value="premium">SW Duration / Benjamin Moore Aura ($86/gal &bull; 14-Yr)</option>
+          </select>
+        </div>
+
+        <div class="paint-field">
+          <label for="prepSelect">Surface Prep, Scraping &amp; Primer Scope</label>
+          <select id="prepSelect" onchange="recalcPaint()">
+            <option value="standard" selected>Standard Pressure Wash, Masking &amp; Elastomeric Caulk</option>
+            <option value="heavy">Heavy Peeling Scrape, Feather-Sand &amp; Full Bonding Coat (+$0.85/sf)</option>
+          </select>
+        </div>
+
+        <div class="paint-field" style="margin-bottom:0;">
+          <label style="justify-content:flex-start;gap:0.6rem;cursor:pointer;">
+            <input type="checkbox" id="trimCheck" checked onchange="recalcPaint()">
+            <span>Include Fascia, Soffits, Trim, Shutters &amp; Front Door (+16%)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="paint-card" id="resultsCard" aria-live="polite">
+        <div class="bid-hero">
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:#93c5fd;font-weight:700;">Target Median Turnkey Fair Bid</div>
+          <div id="totalBidOut" style="font-size:2.4rem;font-weight:800;margin:0.25rem 0;">$5,840</div>
+          <div id="perSqFtOut" style="font-size:0.9rem;color:#cbd5e1;">$2.65 / paintable sq ft &bull; Est. 15 Gallons Total</div>
+        </div>
+
+        <h3 style="margin:0 0 0.6rem;font-size:1rem;color:#0f172a;">Line-Item Trade Cost Allocation</h3>
+        <div class="bid-row"><span>Pressure Wash, Masking, Caulk &amp; Scrape Labor</span><strong id="prepCostOut">$2,160</strong></div>
+        <div class="bid-row"><span>2-Coat Spray &amp; Back-Brush Finish Labor</span><strong id="finishLaborOut">$1,920</strong></div>
+        <div class="bid-row"><span>Primer, Acrylic Finish Gallons &amp; Sundries</span><strong id="materialCostOut">$1,180</strong></div>
+        <div class="bid-row"><span>Trim, Fascia, Shutters &amp; Entry Door Detail</span><strong id="trimCostOut">$580</strong></div>
+        <div class="bid-row" style="background:#f0fdf4;padding:0.65rem 0.5rem;border-radius:6px;margin-top:0.4rem;">
+          <span style="color:#166534;font-weight:700;">DIY Material + Sprayer Rental Benchmark</span>
+          <strong id="diyOut" style="color:#166534;">$1,420 (Saves $4,420)</strong>
+        </div>
+
+        <div style="margin-top:1.25rem;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:1rem;">
+          <div style="font-size:0.85rem;color:#92400e;margin-bottom:0.65rem;">
+            <strong>Contractor Markup Alert:</strong> Exterior painting quotes in the same ZIP code routinely swing by <strong>28%–40%</strong> depending on whether crews spray-only or back-brush.
+          </div>
+          <a href="{ANGI_URL}" target="_blank" rel="sponsored nofollow noopener" style="display:inline-block;width:100%;box-sizing:border-box;text-align:center;background:#2563eb;color:#ffffff;font-weight:700;font-size:0.92rem;padding:0.75rem 1rem;border-radius:8px;text-decoration:none;">Compare 3 Local Insured Painter Quotes Free (Angi) &rarr;</a>
+        </div>
+      </section>
+    </div>
+
+    <div id="tbm-unit-matrix" data-category="yard"></div>
+    <div id="tbm-embed-box"></div>
+  </main>
+{site_footer}
+  <script>
+    function applyPreset(sqft, stories, siding, grade, prep, trim) {{
+      document.getElementById('paintSqFtInput').value = sqft;
+      document.getElementById('storiesSelect').value = stories;
+      document.getElementById('sidingSelect').value = siding;
+      document.getElementById('paintGradeSelect').value = grade;
+      document.getElementById('prepSelect').value = prep;
+      document.getElementById('trimCheck').checked = trim;
+      recalcPaint();
+    }}
+    function recalcPaint() {{
+      const sqft = parseFloat(document.getElementById('paintSqFtInput').value) || 2200;
+      document.getElementById('sqftVal').textContent = sqft.toLocaleString() + ' sq ft';
+      const storyMult = parseFloat(document.getElementById('storiesSelect').value) || 1.22;
+      const siding = document.getElementById('sidingSelect').value;
+      const grade = document.getElementById('paintGradeSelect').value;
+      const prep = document.getElementById('prepSelect').value;
+      const includeTrim = document.getElementById('trimCheck').checked;
+
+      const coverage = siding === 'stucco' ? 240 : (siding === 'wood' ? 300 : 340);
+      const sidingLaborMult = siding === 'wood' ? 1.18 : (siding === 'stucco' ? 1.22 : (siding === 'vinyl' ? 0.92 : 1.0));
+      const galPrice = grade === 'premium' ? 86 : (grade === 'mid' ? 68 : 52);
+
+      const finishGallons = Math.ceil((sqft * 2) / coverage);
+      const primerGallons = prep === 'heavy' ? Math.ceil(sqft / 300) : Math.ceil(sqft / 900);
+      const totalGallons = finishGallons + primerGallons;
+
+      const sundries = Math.round(sqft * 0.11) + 95;
+      const materialCost = Math.round(finishGallons * galPrice + primerGallons * 46 + sundries);
+
+      const basePrepRate = prep === 'heavy' ? 1.48 : 0.72;
+      const prepCost = Math.round(sqft * basePrepRate * storyMult * sidingLaborMult);
+      const finishLabor = Math.round(sqft * 0.74 * storyMult * sidingLaborMult);
+      const subtotal = materialCost + prepCost + finishLabor;
+      const trimCost = includeTrim ? Math.round(subtotal * 0.16) : 0;
+      const totalBid = subtotal + trimCost;
+      const diyCost = materialCost + 235;
+
+      document.getElementById('totalBidOut').textContent = '$' + totalBid.toLocaleString();
+      document.getElementById('perSqFtOut').textContent = '$' + (totalBid / sqft).toFixed(2) + ' / paintable sq ft • Est. ' + totalGallons + ' Gallons Total';
+      document.getElementById('prepCostOut').textContent = '$' + prepCost.toLocaleString();
+      document.getElementById('finishLaborOut').textContent = '$' + finishLabor.toLocaleString();
+      document.getElementById('materialCostOut').textContent = '$' + materialCost.toLocaleString();
+      document.getElementById('trimCostOut').textContent = '$' + trimCost.toLocaleString();
+      document.getElementById('diyOut').textContent = '$' + diyCost.toLocaleString() + ' (Saves $' + Math.max(0, totalBid - diyCost).toLocaleString() + ')';
+    }}
+    recalcPaint();
+  </script>
+  <script src="/tbm-widget.js" defer></script>
+</body>
+</html>"""
+
+    with open(target, "w", encoding="utf-8") as f:
+        f.write(painting_html)
+    print(f"[REPAIR] Rebuilt authentic Exterior House Painting Cost Estimator ({target}).")
 
 
 def extract_article_metadata_list():
@@ -457,7 +1266,6 @@ def extract_article_metadata_list():
             raw_title = re.sub(r"\s*\|\s*The Buyer.*$", "", re.sub(r"<[^>]+>", "", m_t.group(1)).strip()) if m_t else fn[:-5]
         title = html_lib.unescape(raw_title)
 
-        # Look for custom category span right before <h1>, or bank match
         category = "Everyday Consumer Math"
         bank_m = find_bank_match(title)
         if bank_m:
@@ -467,7 +1275,6 @@ def extract_article_metadata_list():
             if m_cat:
                 category = html_lib.unescape(re.sub(r"<[^>]+>", "", m_cat.group(1)).strip())
             else:
-                # Infer legacy category for older home-improvement articles
                 tl = title.lower()
                 if any(k in tl for k in ["roof", "siding", "window", "fence", "driveway", "paver", "deck", "gutter", "garage", "sealer", "paint"]):
                     category = "Building Envelope"
@@ -502,12 +1309,12 @@ def extract_article_metadata_list():
     return items
 
 
-def sync_guides_archive_page(all_articles):
-    """Syncs missing articles onto guides.html in newest-first order matching guides.html's native card markup."""
-    if not os.path.exists("guides.html") or not all_articles:
+def sync_single_guides_file(g_path, all_articles):
+    """Fixes dark-on-dark H1 contrast and prepends/sorts all newest articles at the very top of a guides archive file."""
+    if not os.path.exists(g_path) or not all_articles:
         return
 
-    with open("guides.html", "r", encoding="utf-8", errors="ignore") as f:
+    with open(g_path, "r", encoding="utf-8", errors="ignore") as f:
         g_html = f.read()
     orig_g = g_html
 
@@ -515,16 +1322,25 @@ def sync_guides_archive_page(all_articles):
     g_html = re.sub(r"Search\s+\d+\s+articles", f"Search {total_count} articles", g_html, flags=re.IGNORECASE)
     g_html = re.sub(r"All\s+\d+\s+Guides", f"All {total_count} Guides", g_html, flags=re.IGNORECASE)
 
-    missing = []
-    for art in all_articles:
-        if art["slug_no_ext"].lower() not in g_html.lower():
-            missing.append(art)
+    # 1. Fix dark-on-dark H1 contrast on "Empirical Cost Guides & Trade Intelligence"
+    def make_h1_light(m):
+        tag_open, inner, tag_close = m.group(1), m.group(2), m.group(3)
+        if "style=" in tag_open.lower():
+            tag_open = re.sub(r'color\s*:\s*[^;"\']+', "color: #ffffff", tag_open, flags=re.IGNORECASE)
+            if "color:" not in tag_open.lower():
+                tag_open = re.sub(r'style=(["\'])', r'style=\1color: #ffffff !important; ', tag_open, count=1, flags=re.IGNORECASE)
+        else:
+            tag_open = tag_open[:-1] + ' style="color: #ffffff !important;">'
+        return f"{tag_open}{inner}{tag_close}"
 
-    if not missing:
-        if g_html != orig_g:
-            with open("guides.html", "w", encoding="utf-8") as f:
-                f.write(g_html)
-        return
+    g_html = re.sub(r"(<h1\b[^>]*>)([\s\S]*?Empirical\s+Cost\s+Guides[\s\S]*?)(</h1>)", make_h1_light, g_html, flags=re.IGNORECASE)
+
+    if 'id="tbm-guides-contrast-fix"' not in g_html and "</head>" in g_html:
+        contrast_css = """  <style id="tbm-guides-contrast-fix">
+    .guides-hero h1, .page-hero h1, .hero-section h1, section[style*="#0f172a"] h1, section[style*="#1e293b"] h1, div[style*="#0f172a"] h1, div[style*="#1e293b"] h1 { color: #ffffff !important; }
+    .guides-hero p, .page-hero p, section[style*="#0f172a"] p, div[style*="#0f172a"] p { color: #cbd5e1 !important; }
+  </style>\n"""
+        g_html = g_html.replace("</head>", contrast_css + "</head>", 1)
 
     def map_data_cat(cat_name):
         cl = cat_name.lower()
@@ -534,22 +1350,34 @@ def sync_guides_archive_page(all_articles):
             return "energy"
         return "interior"
 
-    # Detect native card style in guides.html: (A) <article ...>...</article>, (B) <a ... class="...card..." ...>...</a>, or (C) <div ... class="...card..." ...>...</div>
-    art_card_match = re.search(r'(<article\b[^>]*>[\s\S]*?articles/[\s\S]*?</article>)', g_html, flags=re.IGNORECASE)
-    link_card_match = re.search(r'(<a\b[^>]*href=["\'][^"\']*articles/[^"\']+["\'][^>]*class=["\'][^"\']*card[^"\']*["\'][^>]*>[\s\S]*?</a>|<a\b[^>]*class=["\'][^"\']*card[^"\']*["\'][^>]*href=["\'][^"\']*articles/[^"\']+["\'][^>]*>[\s\S]*?</a>)', g_html, flags=re.IGNORECASE)
+    missing = [art for art in all_articles if art["slug_no_ext"].lower() not in g_html.lower()]
 
-    cards_to_prepend = []
-    insert_pos = None
+    # Find the VERY FIRST card in the archive (including Ditra Heat which links to /ditra-heat-cost-guide without /articles/!)
+    first_card_patterns = [
+        r'(<article\b[^>]*>[\s\S]*?(?:Ditra\s+Heat|articles/)[\s\S]*?</article>)',
+        r'(<a\b[^>]*class=["\'][^"\']*card[^"\']*["\'][^>]*>[\s\S]*?(?:Ditra\s+Heat|2026-\d{2}-\d{2})[\s\S]*?</a>)',
+        r'(<div\b[^>]*class=["\'][^"\']*guide-card[^"\']*["\'][^>]*>[\s\S]*?(?:Ditra\s+Heat|2026-\d{2}-\d{2})[\s\S]*?</div>)'
+    ]
 
-    if art_card_match:
-        insert_pos = art_card_match.start()
-        sample = art_card_match.group(1)
-        m_cls = re.search(r'<article\b([^>]*)>', sample, flags=re.IGNORECASE)
-        art_cls_match = re.search(r'class=["\']([^"\']+)["\']', m_cls.group(1)) if m_cls else None
-        card_class = art_cls_match.group(1) if art_cls_match else "guide-card calc-card"
+    earliest_match = None
+    earliest_kind = None
+    for idx_p, pat in enumerate(first_card_patterns):
+        m = re.search(pat, g_html, flags=re.IGNORECASE)
+        if m and (earliest_match is None or m.start() < earliest_match.start()):
+            earliest_match = m
+            earliest_kind = idx_p
+
+    if missing and earliest_match is not None:
+        insert_pos = earliest_match.start()
+        sample = earliest_match.group(1)
+        m_cls = re.search(r'class=["\']([^"\']+)["\']', sample, flags=re.IGNORECASE)
+        card_class = m_cls.group(1) if m_cls else ("guide-card" if earliest_kind != 1 else "calc-card guide-card")
+
+        cards_to_prepend = []
         for m in missing:
             cta_txt = "See the Math Scorecard &rarr;" if m["is_consumer_math"] else "Read Guide &rarr;"
-            cards_to_prepend.append(f"""      <article class="{card_class}" data-category="{map_data_cat(m['category'])}" data-guide-category="featured {map_data_cat(m['category'])}">
+            if earliest_kind == 0:
+                cards_to_prepend.append(f"""      <article class="{card_class}" data-category="{map_data_cat(m['category'])}" data-guide-category="featured {map_data_cat(m['category'])}">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
           <span class="badge-category guide-badge" style="font-size: 0.75rem; font-weight: 700; color: #1e40af; background: #dbeafe; padding: 0.25rem 0.55rem; border-radius: 4px; text-transform: uppercase;">{html_lib.escape(m['category'])}</span>
           <span class="guide-date" style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">{m['date']}</span>
@@ -558,33 +1386,8 @@ def sync_guides_archive_page(all_articles):
         <p style="color: #64748b; font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.15rem 0;">{html_lib.escape(m['desc'])}</p>
         <a href="{m['rel_url']}" class="cta-link guide-read-link" style="color: #2563eb; font-weight: 700; font-size: 0.9rem; text-decoration: none;">{cta_txt}</a>
       </article>""")
-    elif link_card_match:
-        insert_pos = link_card_match.start()
-        sample = link_card_match.group(1)
-        m_cls = re.search(r'class=["\']([^"\']+)["\']', sample, flags=re.IGNORECASE)
-        card_class = m_cls.group(1) if m_cls else "calc-card guide-card"
-        for m in missing:
-            cta_txt = "See the Math Scorecard &rarr;" if m["is_consumer_math"] else "Read Guide &rarr;"
-            cards_to_prepend.append(f"""      <a href="{m['rel_url']}" class="{card_class}" data-category="{map_data_cat(m['category'])}" data-guide-category="featured {map_data_cat(m['category'])}">
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <span class="badge-category" style="font-size: 0.75rem; font-weight: 700; color: #1e40af; background: #dbeafe; padding: 0.25rem 0.55rem; border-radius: 4px; text-transform: uppercase;">{html_lib.escape(m['category'])}</span>
-            <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">{m['date']}</span>
-          </div>
-          <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; line-height: 1.4; color: #0f172a;">{html_lib.escape(m['title'])}</h3>
-          <p style="color: #64748b; font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.25rem 0;">{html_lib.escape(m['desc'])}</p>
-        </div>
-        <span class="cta-link" style="color: #2563eb; font-weight: 700; font-size: 0.9rem;">{cta_txt}</span>
-      </a>""")
-    else:
-        # Fallback: locate any grid container in guides.html
-        grid_m = re.search(r'(<div\b[^>]*class=["\'][^"\']*(?:guides-grid|calculator-grid|grid)[^"\']*["\'][^>]*>)', g_html, flags=re.IGNORECASE)
-        if grid_m:
-            insert_pos = grid_m.end()
-            for m in missing:
-                cta_txt = "See the Math Scorecard &rarr;" if m["is_consumer_math"] else "Read Guide &rarr;"
-                cards_to_prepend.append(f"""
-      <a href="{m['rel_url']}" class="calc-card guide-card" data-guide-category="featured {map_data_cat(m['category'])}">
+            else:
+                cards_to_prepend.append(f"""      <a href="{m['rel_url']}" class="{card_class}" data-category="{map_data_cat(m['category'])}" data-guide-category="featured {map_data_cat(m['category'])}">
         <div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
             <span class="badge-category" style="font-size: 0.75rem; font-weight: 700; color: #1e40af; background: #dbeafe; padding: 0.25rem 0.55rem; border-radius: 4px; text-transform: uppercase;">{html_lib.escape(m['category'])}</span>
@@ -596,25 +1399,143 @@ def sync_guides_archive_page(all_articles):
         <span class="cta-link" style="color: #2563eb; font-weight: 700; font-size: 0.9rem;">{cta_txt}</span>
       </a>""")
 
-    if insert_pos is not None and cards_to_prepend:
-        joined = "\n".join(cards_to_prepend) + "\n"
-        g_html = g_html[:insert_pos] + joined + g_html[insert_pos:]
-        with open("guides.html", "w", encoding="utf-8") as f:
+        g_html = g_html[:insert_pos] + "\n".join(cards_to_prepend) + "\n" + g_html[insert_pos:]
+
+    # Also relocate any pinned 2026-09-30 Ditra Heat card if it sits ahead of any 2026-10/11/12 card!
+    for tag_name in ["article", "a"]:
+        no_close = rf"(?:(?!</{tag_name}>)[\s\S])"
+        ditra_pat = rf'(\s*<{tag_name}\b[^>]*>{no_close}*?2026-09-30{no_close}*?Ditra\s+Heat{no_close}*?</{tag_name}>)'
+        newer_pat = rf'<{tag_name}\b[^>]*>{no_close}*?2026-1[012]-\d{{2}}{no_close}*?</{tag_name}>'
+        m_ditra = re.search(ditra_pat, g_html, flags=re.IGNORECASE)
+        all_newer = list(re.finditer(newer_pat, g_html, flags=re.IGNORECASE))
+        if m_ditra and all_newer and m_ditra.end() < all_newer[-1].end():
+            last_end = all_newer[-1].end()
+            ditra_card = m_ditra.group(1).strip()
+            g_html = g_html[:m_ditra.start()] + g_html[m_ditra.end():last_end] + "\n      " + ditra_card + g_html[last_end:]
+            break
+
+    if g_html != orig_g:
+        with open(g_path, "w", encoding="utf-8") as f:
             f.write(g_html)
-        print(f"[REPAIR] Synced {len(cards_to_prepend)} missing article card(s) onto guides.html.")
+        print(f"[REPAIR] Updated contrast & newest-first sort order in {g_path}.")
+
+
+def remove_duplicate_calculator_cards_in_index(html):
+    """Removes the 3 duplicate stacked calculator cards (#25–#27: Electrical Panel, Flooring, Radiant Floor) below the 24-card grid."""
+    calc_sec_pos = html.lower().find("24 interactive")
+    if calc_sec_pos == -1:
+        calc_sec_pos = html.lower().find('id="calculators')
+    if calc_sec_pos == -1:
+        return html
+
+    prefix = html[:calc_sec_pos]
+    body = html[calc_sec_pos:]
+
+    for dup_slug in ["electrical-panel-calculator", "flooring-calculator", "radiant-floor-calculator"]:
+        # Match card blocks (<a ...>...</a> or <div class="...card...">...</div> or <article ...>...</article>) referencing dup_slug
+        card_pat = rf'(\s*<a\b[^>]*href=["\']/?{dup_slug}(?:\.html)?["\'][^>]*>[\s\S]*?</a>|\s*<(?:div|article)\b[^>]*class=["\'][^"\']*card[^"\']*["\'][^>]*>[\s\S]*?{dup_slug}[\s\S]*?</(?:div|article)>)'
+        matches = list(re.finditer(card_pat, body, flags=re.IGNORECASE))
+        if len(matches) >= 2:
+            # Keep the first card inside the 24-card grid; remove subsequent duplicate card(s)
+            for extra_m in reversed(matches[1:]):
+                body = body[:extra_m.start()] + body[extra_m.end():]
+            print(f"[REPAIR] Removed duplicate {dup_slug} card below 24-calculator grid.")
+
+    return prefix + body
+
+
+def repair_calculator_benchmarks_and_baselines(date_str, short_date, long_date):
+    """Updates data/live-baselines.json and all 24 calculator HTML files so benchmark dates & materials match accurately."""
+    if os.path.exists("data/live-baselines.json"):
+        try:
+            with open("data/live-baselines.json", "r", encoding="utf-8") as f:
+                data = json.load(f)
+            changed = False
+            if data.get("last_updated") != date_str:
+                data["last_updated"] = date_str
+                changed = True
+            if data.get("formatted_date") != long_date:
+                data["formatted_date"] = long_date
+                changed = True
+            sb = data.get("seasonal_banner") or {}
+            if "Autumn" in sb.get("headline", "") and date_str[5:7] in ("12", "01", "02"):
+                sb["headline"] = "Winter Heating Load & Freeze-Protection Cost Window"
+                sb["summary"] = "With winter heating degree days rising and overnight lows testing heat pump balance points, auxiliary strip heat and draft sealing dominate monthly utility ROI."
+                data["seasonal_banner"] = sb
+                changed = True
+            if changed:
+                with open("data/live-baselines.json", "w", encoding="utf-8") as f:
+                    json.dump(data, f, indent=2)
+                print("[REPAIR] Synced data/live-baselines.json to current date.")
+        except Exception as e:
+            print(f"[REPAIR] Non-fatal skip on data/live-baselines.json: {e}")
+
+    # Patch generate_daily_intel.py if it tries to re-append duplicate batch2 cards blindly
+    if os.path.exists("generate_daily_intel.py"):
+        try:
+            with open("generate_daily_intel.py", "r", encoding="utf-8") as f:
+                gdi = f.read()
+            orig_gdi = gdi
+            gdi = gdi.replace("Oct 31 Commodity Index", f"{short_date} Commodity Index")
+            if gdi != orig_gdi:
+                with open("generate_daily_intel.py", "w", encoding="utf-8") as f:
+                    f.write(gdi)
+        except Exception:
+            pass
+
+    calc_benchmark_overrides = {
+        "water-heater-calculator.html": ("R-38 Kraft Fiberglass Batt: $81.91", '3/4" Type L Copper Pipe &amp; Fittings: $4.85/ft'),
+        "hvac-roi-calculator.html": ("R-38 Kraft Fiberglass Batt: $81.91", "12/2 NM-B Copper Whip &amp; Line Set Index: $145.06"),
+        "mini-split-calculator.html": ("R-38 Kraft Fiberglass Batt: $81.91", "1/4 x 3/8 Insulated Copper Line Set: $145.06"),
+        "pool.html": ("R-38 Kraft Fiberglass Batt: $81.91", "2-Inch Schedule 40 PVC &amp; 240V Circuit Index: $145.06"),
+    }
+
+    long_upper = long_date.upper()
+    for fn in os.listdir("."):
+        if not fn.endswith(".html") or fn in ("index.html", "guides.html", "about.html", "privacy-policy.html", "terms.html", "contact.html"):
+            continue
+        if not (fn.endswith("-calculator.html") or fn.endswith("-estimator.html") or fn == "pool.html"):
+            continue
+        try:
+            with open(fn, "r", encoding="utf-8", errors="ignore") as f:
+                chtml = f.read()
+            orig_c = chtml
+
+            # Refresh stale UPDATED 2026-10-18 and UPDATED OCTOBER 31, 2026 stamps
+            chtml = re.sub(r"(UPDATED\s+)2026-\d{2}-\d{2}", f"\\g<1>{date_str}", chtml, flags=re.IGNORECASE)
+            chtml = re.sub(
+                r"(UPDATED\s+)(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d{1,2},\s*202\d",
+                f"\\g<1>{long_upper}",
+                chtml,
+                flags=re.IGNORECASE
+            )
+            # Reconcile $137.87 stale Romex benchmark with live $145.06 ticker
+            chtml = chtml.replace("$137.87", "$145.06")
+
+            # Fix mismatched R-38 Fiberglass Batt benchmark on mechanical/plumbing tools
+            if fn in calc_benchmark_overrides:
+                old_b, new_b = calc_benchmark_overrides[fn]
+                chtml = chtml.replace(old_b, new_b)
+
+            if chtml != orig_c:
+                with open(fn, "w", encoding="utf-8") as f:
+                    f.write(chtml)
+                print(f"[REPAIR] Updated benchmark dates & material alignment in {fn}.")
+        except Exception as e:
+            print(f"[REPAIR] Non-fatal skip on {fn}: {e}")
 
 
 def repair_cta_links_and_sync_scripts():
-    """
-    1. Fixes 'pump' keyword collision in sync_guides.py.
-    2. Refreshes 'Oct 31 Commodity Index' & 'Living Authority Hub' date stamps across HTML/JS/JSON.
-    3. Repairs misrouted 'Pool Pump Calc' buttons on index.html.
-    4. Restores custom Consumer Math category badges on index.html after sync_guides.py runs.
-    5. Syncs missing recent guides onto guides.html (/guides).
-    """
+    """Master self-healing routine executed both pre-publish and post-sync (--repair-only)."""
     now = datetime.now(timezone.utc)
-    short_date = now.strftime("%b %d")
-    long_date = now.strftime("%b %d, %Y")
+    date_str = now.strftime("%Y-%m-%d")
+    short_date = f"{now.strftime('%b')} {now.day}"
+    long_date = f"{now.strftime('%B')} {now.day}, {now.year}"
+    short_hub_date = f"{now.strftime('%b')} {now.day}, {now.year}"
+
+    cleanup_duplicate_rotated_articles_and_retrofit()
+    ensure_exterior_painting_calculator(date_str)
+    repair_calculator_benchmarks_and_baselines(date_str, short_date, long_date)
 
     for script_name in ["sync_guides.py", "consolidate_guides.py", "update_index_guides.py"]:
         if os.path.exists(script_name):
@@ -631,129 +1552,110 @@ def repair_cta_links_and_sync_scripts():
             except Exception as e:
                 print(f"[REPAIR] Non-fatal skip on {script_name}: {e}")
 
-    # Update stale Oct 31 date labels inside data/live-baselines.json or tbm-widget.js if present
-    if os.path.exists("data/live-baselines.json"):
-        try:
-            with open("data/live-baselines.json", "r", encoding="utf-8") as f:
-                jb = f.read()
-            orig_jb = jb
-            jb = re.sub(r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},\s*2026\b", long_date, jb)
-            jb = re.sub(r'"Oct\s+31"', f'"{short_date}"', jb)
-            jb = re.sub(r"Oct\s+31(\s+Commodity\s+Index)", f"{short_date}\\1", jb)
-            if jb != orig_jb:
-                json.loads(jb)
-                with open("data/live-baselines.json", "w", encoding="utf-8") as f:
-                    f.write(jb)
-                print("[REPAIR] Refreshed date labels in data/live-baselines.json.")
-        except Exception as e:
-            print(f"[REPAIR] Skipped live-baselines.json date touch: {e}")
-
-    if os.path.exists("tbm-widget.js"):
-        try:
-            with open("tbm-widget.js", "r", encoding="utf-8") as f:
-                wj = f.read()
-            orig_wj = wj
-            wj = re.sub(r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}((?:</[^>]+>|\s|&nbsp;)*Commodity\s+Index)", f"{short_date}\\1", wj)
-            wj = re.sub(r"Oct\s+31,\s*2026", long_date, wj)
-            if wj != orig_wj:
-                with open("tbm-widget.js", "w", encoding="utf-8") as f:
-                    f.write(wj)
-                print("[REPAIR] Refreshed date labels in tbm-widget.js.")
-        except Exception as e:
-            print(f"[REPAIR] Skipped tbm-widget.js date touch: {e}")
-
     all_articles = extract_article_metadata_list()
-    total_count = len(all_articles)
+    total_articles_dir = len(all_articles)
 
-    for html_file in ["index.html", "guides.html"]:
-        if not os.path.exists(html_file):
-            continue
-        with open(html_file, "r", encoding="utf-8") as f:
+    if os.path.exists("index.html"):
+        with open("index.html", "r", encoding="utf-8") as f:
             html = f.read()
         orig_html = html
 
-        # 1. Refresh Commodity Index banner date even if wrapped in <span>/<strong>/&nbsp;
+        # 1. Broadly update top 'Oct 31 ... Commodity Index' or 'Oct 31 ... 2x4 SPF' banner across any nested tags/icons
         html = re.sub(
-            r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s|&nbsp;)+\d{1,2}((?:\s|&nbsp;|</[^>]+>|<[^>]+>)*Commodity\s+Index)",
-            f"{short_date}\\1",
+            r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s|&nbsp;)+\d{1,2}\b(?=[\s\S]{0,140}?(?:Commodity\s+Index|2[×x]4\s+SPF))",
+            short_date,
             html,
             flags=re.IGNORECASE
         )
-        # 2. Refresh Living Authority Hub date even if wrapped in tags
+        # 2. Refresh Living Authority Hub date
         html = re.sub(
-            r"(Living\s+Authority\s+Hub(?:\s|&nbsp;|&bull;|•|<[^>]+>)*Updated(?:\s|&nbsp;|<[^>]+>)*)(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},\s*\d{4}",
-            f"\\g<1>{long_date}",
+            r"(Living\s+Authority\s+Hub(?:\s|&nbsp;|&bull;|•|<[^>]+>)*Updated(?:\s|&nbsp;|<[^>]+>)*)(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},\s*\d{4}",
+            f"\\g<1>{short_hub_date}",
             html,
             flags=re.IGNORECASE
         )
-        # 3. Update 'Search 31 articles' count if articles directory exists
-        if total_count > 0:
-            html = re.sub(r"Search\s+\d+\s+articles", f"Search {total_count} articles", html, flags=re.IGNORECASE)
+        # 3. Align Search placeholder count with total Guide count shown on Browse All N Guides button
+        m_browse_total = re.search(r"Browse\s+All\s+(\d+)\s+Guides", html, flags=re.IGNORECASE)
+        display_total = int(m_browse_total.group(1)) if m_browse_total else total_articles_dir
+        if display_total > 0:
+            html = re.sub(r"Search\s+\d+\s+articles", f"Search {display_total} articles", html, flags=re.IGNORECASE)
 
-        if html_file == "index.html":
-            # 4. Fix any misrouted 'Pool Pump Calc' CTA anchors
-            anchor_pattern = r'(<a\b[^>]*href=["\']/?pool(?:\.html)?["\'][^>]*>[^<]*Pool Pump Calc[^<]*</a>)'
-            chunks = re.split(anchor_pattern, html, flags=re.IGNORECASE)
-            for i in range(1, len(chunks), 2):
-                window = chunks[i - 1][-450:]
-                last_close = max(window.rfind("</a>"), window.rfind("</article>"), window.rfind("</section>"))
-                local_ctx = (window[last_close:] if last_close != -1 else window).lower()
-                anchor = chunks[i]
+        # 4. Remove duplicate stacked calculator cards #25–#27
+        html = remove_duplicate_calculator_cards_in_index(html)
 
-                if any(p in local_ctx for p in ["intelliflo", "pool pump", "pool heater", "mastertemp", "raypak", "intellichlor", "salt chlorine"]):
-                    continue
-                if any(w in local_ctx for w in ["water heater", "voltex", "tankless", "rheem"]):
-                    anchor = re.sub(r'href=["\']/?pool(?:\.html)?["\']', 'href="/water-heater-calculator.html"', anchor)
-                    anchor = anchor.replace("Open Pool Pump Calc", "Open Water Heater Calc").replace("Pool Pump Calc", "Water Heater Calc")
-                elif any(m in local_ctx for m in ["mini-split", "mini split", "mrcool", "ductless"]):
-                    anchor = re.sub(r'href=["\']/?pool(?:\.html)?["\']', 'href="/mini-split-calculator.html"', anchor)
-                    anchor = anchor.replace("Open Pool Pump Calc", "Open Mini-Split Calc").replace("Pool Pump Calc", "Mini-Split Calc")
-                elif any(h in local_ctx for h in ["heat pump", "hyper-heat", "bosch ids", "ecobee", "thermostat", "furnace"]):
-                    anchor = re.sub(r'href=["\']/?pool(?:\.html)?["\']', 'href="/hvac-roi-calculator.html"', anchor)
-                    anchor = anchor.replace("Open Pool Pump Calc", "Open Heat Pump Calc").replace("Pool Pump Calc", "Heat Pump Calc")
-                chunks[i] = anchor
-            html = "".join(chunks)
+        # 5. Inject dropdown viewport overflow fix CSS into <head>
+        if 'id="tbm-nav-overflow-fix"' not in html and "</head>" in html:
+            nav_fix = """  <style id="tbm-nav-overflow-fix">
+    .dropdown-menu, .mega-menu, .nav-dropdown, [class*="dropdown-content"], [class*="mega-dropdown"] {
+      right: 0 !important;
+      left: auto !important;
+      max-width: min(94vw, 880px) !important;
+      box-sizing: border-box !important;
+    }
+  </style>\n"""
+            html = html.replace("</head>", nav_fix + "</head>", 1)
 
-            # 5. Restore custom Consumer Math category badges if sync_guides.py overwrote them to legacy categories
-            for art in all_articles:
-                if not art["is_consumer_math"]:
-                    continue
-                slug_esc = re.escape(art["slug_no_ext"])
-                escaped_cat = html_lib.escape(art["category"])
+        # 6. Fix any misrouted 'Pool Pump Calc' CTA anchors
+        anchor_pattern = r'(<a\b[^>]*href=["\']/?pool(?:\.html)?["\'][^>]*>[^<]*Pool Pump Calc[^<]*</a>)'
+        chunks = re.split(anchor_pattern, html, flags=re.IGNORECASE)
+        for i in range(1, len(chunks), 2):
+            window = chunks[i - 1][-450:]
+            last_close = max(window.rfind("</a>"), window.rfind("</article>"), window.rfind("</section>"))
+            local_ctx = (window[last_close:] if last_close != -1 else window).lower()
+            anchor = chunks[i]
 
-                # Match card or hero block containing this article's slug
-                def restore_badge_in_block(match_obj):
-                    blk = match_obj.group(0)
-                    blk = re.sub(
-                        r'(<span\b[^>]*>)\s*(?:Interior\s*(?:&amp;|&)\s*Power|Mechanical\s*(?:&amp;|&)\s*Energy|Building\s*Envelope)\s*(</span>)',
-                        f"\\g<1>{escaped_cat}\\g<2>",
-                        blk,
-                        count=1,
-                        flags=re.IGNORECASE
-                    )
-                    return blk
+            if any(p in local_ctx for p in ["intelliflo", "pool pump", "pool heater", "mastertemp", "raypak", "intellichlor", "salt chlorine"]):
+                continue
+            if any(w in local_ctx for w in ["water heater", "voltex", "tankless", "rheem"]):
+                anchor = re.sub(r'href=["\']/?pool(?:\.html)?["\']', 'href="/water-heater-calculator.html"', anchor)
+                anchor = anchor.replace("Open Pool Pump Calc", "Open Water Heater Calc").replace("Pool Pump Calc", "Water Heater Calc")
+            elif any(m in local_ctx for m in ["mini-split", "mini split", "mrcool", "ductless"]):
+                anchor = re.sub(r'href=["\']/?pool(?:\.html)?["\']', 'href="/mini-split-calculator.html"', anchor)
+                anchor = anchor.replace("Open Pool Pump Calc", "Open Mini-Split Calc").replace("Pool Pump Calc", "Mini-Split Calc")
+            elif any(h in local_ctx for h in ["heat pump", "hyper-heat", "bosch ids", "ecobee", "thermostat", "furnace"]):
+                anchor = re.sub(r'href=["\']/?pool(?:\.html)?["\']', 'href="/hvac-roi-calculator.html"', anchor)
+                anchor = anchor.replace("Open Pool Pump Calc", "Open Heat Pump Calc").replace("Pool Pump Calc", "Heat Pump Calc")
+            chunks[i] = anchor
+        html = "".join(chunks)
 
-                # Card links (<a href="...slug...">...</a>)
-                html = re.sub(
-                    rf'<a\b[^>]*href=["\'][^"\']*{slug_esc}(?:\.html)?["\'][^>]*>[\s\S]*?</a>',
-                    restore_badge_in_block,
-                    html,
+        # 7. Restore custom Consumer Math category badges after sync_guides.py runs
+        for art in all_articles:
+            if not art["is_consumer_math"]:
+                continue
+            slug_esc = re.escape(art["slug_no_ext"])
+            escaped_cat = html_lib.escape(art["category"])
+
+            def restore_badge_in_block(match_obj):
+                blk = match_obj.group(0)
+                return re.sub(
+                    r'(<span\b[^>]*>)\s*(?:Interior\s*(?:&amp;|&)\s*Power|Mechanical\s*(?:&amp;|&)\s*Energy|Building\s*Envelope)\s*(</span>)',
+                    f"\\g<1>{escaped_cat}\\g<2>",
+                    blk,
+                    count=1,
                     flags=re.IGNORECASE
                 )
-                # Hero Lead Story container preceding the link to slug
-                html = re.sub(
-                    rf'(?:Today\'s\s+Lead\s+Cost\s+Analysis|Lead\s+Cost\s+Analysis)[\s\S]{{0,900}}?{slug_esc}',
-                    restore_badge_in_block,
-                    html,
-                    flags=re.IGNORECASE
-                )
+
+            html = re.sub(
+                rf'<a\b[^>]*href=["\'][^"\']*{slug_esc}(?:\.html)?["\'][^>]*>[\s\S]*?</a>',
+                restore_badge_in_block,
+                html,
+                flags=re.IGNORECASE
+            )
+            html = re.sub(
+                rf'(?:Today\'s\s+Lead\s+Cost\s+Analysis|Lead\s+Cost\s+Analysis)[\s\S]{{0,900}}?{slug_esc}',
+                restore_badge_in_block,
+                html,
+                flags=re.IGNORECASE
+            )
 
         if html != orig_html:
-            with open(html_file, "w", encoding="utf-8") as f:
+            with open("index.html", "w", encoding="utf-8") as f:
                 f.write(html)
-            print(f"[REPAIR] Updated dates, CTAs, and category badges in {html_file}.")
+            print("[REPAIR] Updated dates, search count, duplicate cards, dropdown CSS, CTAs, and badges in index.html.")
 
-    sync_guides_archive_page(all_articles)
+    # Sync BOTH guides.html and guides/index.html so Cloudflare/GitHub Pages /guides route always updates
+    for g_candidate in ["guides.html", "guides/index.html"]:
+        sync_single_guides_file(g_candidate, all_articles)
 
 
 def fetch_custom_topic(published_set, existing_today_headline=None):
@@ -781,7 +1683,6 @@ def fetch_custom_topic(published_set, existing_today_headline=None):
             "scorecard": build_dynamic_scorecard(env_topic, notes)
         }
 
-    # Same-day idempotency: if an article already went live today, upgrade it cleanly in place rather than burning tomorrow's topic
     if existing_today_headline:
         print(f"[IDEMPOTENT] Upgrading today's existing showdown in place: {existing_today_headline}")
         bank_m = find_bank_match(existing_today_headline)
@@ -792,8 +1693,8 @@ def fetch_custom_topic(published_set, existing_today_headline=None):
     csv_url = os.environ.get("TOPIC_QUEUE_CSV_URL", DEFAULT_SHEET_CSV_URL).strip()
     if csv_url:
         try:
-            req = urllib.request.Request(csv_url, headers={"User-Agent": "TheBuyersMath-Bot/2.3"})
-            with urllib.request.urlopen(req, timeout=10) as resp:
+            req = urllib.request.Request(csv_url, headers={"User-Agent": "TheBuyersMath-Bot/3.0"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
                 csv_text = resp.read().decode("utf-8", errors="ignore")
             reader = csv.DictReader(io.StringIO(csv_text))
             for row in reader:
@@ -832,50 +1733,25 @@ def fetch_custom_topic(published_set, existing_today_headline=None):
                         "scorecard": build_dynamic_scorecard(headline, notes)
                     }
         except Exception as e:
-            print(f"[QUEUE] Google Sheet CSV check skipped ({e}); checking fallback bank.")
+            print(f"[QUEUE] Google Sheet CSV check skipped ({e}); checking built-in 30-item bank.")
 
     for item in CONSUMER_MATH_BANK:
         if not is_already_published(item["headline"], published_set):
-            print(f"[AUTOPILOT] Selected next unposted showdown from built-in bank: {item['headline']}")
+            print(f"[AUTOPILOT] Selected next unposted showdown from 30-item built-in bank: {item['headline']}")
             return dict(item)
 
-    return dict(CONSUMER_MATH_BANK[datetime.now(timezone.utc).timetuple().tm_yday % len(CONSUMER_MATH_BANK)])
+    # Never duplicate already-published SEO topics if both Sheet and 30-item bank are 100% exhausted!
+    print("[QUEUE-COMPLETE] All queued and built-in showdowns are already published; skipping duplicate article creation today.")
+    return None
 
 
 def generate_visual_scorecard(topic_item, article_url, date_str):
-    """Generates both an inline <svg> string for zero-breakage DOM rendering AND files in images/ for OG/social."""
     os.makedirs("images", exist_ok=True)
     sc = topic_item.get("scorecard") or build_dynamic_scorecard(topic_item["headline"], topic_item["notes"])
     headline = topic_item["headline"]
     line1, line2 = wrap_headline_two_lines(headline, max_chars=54)
 
-    esc = html_lib.escape
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="{esc(headline)} Scorecard" style="width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);">
-  <rect width="1200" height="630" fill="#0f172a"/>
-  <rect x="32" y="32" width="1136" height="566" rx="18" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-  <rect x="64" y="62" width="320" height="36" rx="6" fill="#2563eb"/>
-  <text x="80" y="86" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="800" letter-spacing="1">THE BUYER&#39;S MATH &#8226; SCORECARD</text>
-  <text x="1132" y="86" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" text-anchor="end">{esc(date_str)}</text>
-  <text x="64" y="146" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="29" font-weight="800">{esc(line1)}</text>
-  <text x="64" y="184" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="23" font-weight="700">{esc(line2)}</text>
-  <rect x="64" y="214" width="520" height="236" rx="12" fill="#0f172a" stroke="#16a34a" stroke-width="2.5"/>
-  <text x="88" y="252" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8">CONTENDER A &#8226; BUY ONCE</text>
-  <text x="88" y="288" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="23" font-weight="800">{esc(sc['option_a'][:34])}</text>
-  <text x="88" y="336" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Audited Real Cost Per Use:</text>
-  <text x="88" y="366" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">{esc(sc['cost_per_use_a'][:36])}</text>
-  <text x="88" y="418" fill="#4ade80" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Break-Even: {esc(sc['breakeven'][:32])}</text>
-  <rect x="616" y="214" width="520" height="236" rx="12" fill="#0f172a" stroke="#475569" stroke-width="2"/>
-  <text x="640" y="252" fill="#f87171" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8">CONTENDER B &#8226; RECURRING HABIT</text>
-  <text x="640" y="288" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="23" font-weight="800">{esc(sc['option_b'][:34])}</text>
-  <text x="640" y="336" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Audited Real Cost Per Use:</text>
-  <text x="640" y="366" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">{esc(sc['cost_per_use_b'][:36])}</text>
-  <text x="640" y="418" fill="#fbbf24" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">12-Mo Impact: {esc(sc['yr1_savings'][:32])}</text>
-  <rect x="64" y="474" width="1072" height="88" rx="12" fill="#16a34a"/>
-  <text x="92" y="508" fill="#dcfce7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1">THE MATH VERDICT</text>
-  <text x="92" y="540" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="23" font-weight="800">{esc(sc['verdict'][:56])}</text>
-  <text x="1108" y="530" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" text-anchor="end">thebuyersmath.com</text>
-</svg>"""
-
+    svg = build_scorecard_svg_markup(headline, sc, date_str)
     svg_path = os.path.join("images", "latest-scorecard.svg")
     with open(svg_path, "w", encoding="utf-8") as f:
         f.write(svg)
@@ -886,7 +1762,7 @@ def generate_visual_scorecard(topic_item, article_url, date_str):
         img = Image.new("RGB", (1200, 630), color=(15, 23, 42))
         draw = ImageDraw.Draw(img)
         draw.rounded_rectangle([32, 32, 1168, 598], radius=18, fill=(30, 41, 59), outline=(51, 65, 85), width=2)
-        draw.rounded_rectangle([64, 62, 384, 98], radius=6, fill=(37, 99, 235))
+        draw.rounded_rectangle([64, 62, 388, 98], radius=6, fill=(37, 99, 235))
         draw.text((80, 74), "THE BUYER'S MATH - SCORECARD", fill=(255, 255, 255))
         draw.text((64, 130), line1, fill=(248, 250, 252))
         if line2:
@@ -933,7 +1809,7 @@ Style Rules:
 - Zero generic AI throat-clearing, zero em-dashes, and zero dry textbook language.
 - Include:
   1. An opening hook about why everyone argues about this purchase (begin with concrete dollar numbers in the very first sentence so homepage excerpts grab readers immediately).
-  2. Section "1. The Head-to-Head Unit Math Scorecard" with a clean HTML comparison table (<table style="width:100%;border-collapse:collapse;margin:1.5rem 0;border:1px solid #cbd5e1;">) using "{sc['option_a']}" and "{sc['option_b']}" as column headers (never generic 'Option A'/'Option B') comparing Upfront Outlay, Real Cost Per Use, Hidden Friction/Waste, Exact Break-Even Point, and 12-Month Net Wallet Impact.
+  2. Section "1. The Head-to-Head Unit Math Scorecard" with a clean HTML comparison table (<table style="width:100%;border-collapse:collapse;margin:1.5rem 0;border:1px solid #cbd5e1;">) using "{sc['option_a']}" and "{sc['option_b']}" as column headers comparing Upfront Outlay, Real Cost Per Use, Hidden Friction/Waste, Exact Break-Even Point, and 12-Month Net Wallet Impact.
   3. Section "2. The 'Tuesday-Morning Laziness' Variable Nobody Puts on the Box" analyzing real-world friction, consumables, or maintenance.
   4. Section "3. The Buyer's Math Verdict: Who Should Buy vs. Who Should Walk Away."
 Output clean HTML paragraphs (<h2>, <h3>, <p>, <table>, <ul>) without <html> or <body> wrappers."""
@@ -949,7 +1825,7 @@ Output clean HTML paragraphs (<h2>, <h3>, <p>, <table>, <ul>) without <html> or 
     esc = html_lib.escape
     return f"""
       <p style="font-size: 1.12rem; line-height: 1.75; color: #1e293b;">
-        {esc(notes)} Every household has at least one recurring money debate where one camp swears spending upfront is reckless and the other camp swears weekly convenience markups are quietly draining the checking account, so we ran the unit economics down to the penny.
+        {esc(notes)} Every household has at least one recurring money debate where one camp swears spending upfront is overkill and the other camp swears weekly retail convenience markups are quietly draining the checking account, so we ran the unit economics down to the penny.
       </p>
 
       <h2 style="margin-top: 2rem; color: #0f172a;">1. The Head-to-Head Unit Math Scorecard</h2>
@@ -1029,7 +1905,6 @@ def post_to_facebook_if_configured(topic_item, sc, article_full_url):
 
 
 def detect_existing_today_article(date_str):
-    """Checks if an article was already published for today's UTC date and returns (filepath, headline) if found."""
     if not os.path.exists("articles"):
         return None, None
     prefix = f"{date_str}-"
@@ -1053,11 +1928,13 @@ def main():
         repair_cta_links_and_sync_scripts()
         return
 
+    # Deduplicate any rotated articles FIRST so if today had a rotated duplicate, it is cleared before selecting today's real topic!
+    cleanup_duplicate_rotated_articles_and_retrofit()
+
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     env_custom = os.environ.get("CUSTOM_TOPIC", "").strip()
     existing_today_path, existing_today_headline = (None, None) if env_custom else detect_existing_today_article(date_str)
 
-    # Check whether Facebook was already posted for today's URL to avoid duplicate social posts on re-runs
     already_posted_url = None
     if os.path.exists("daily_post_meta.json"):
         try:
@@ -1069,6 +1946,10 @@ def main():
 
     published_set = get_published_slugs_and_titles()
     topic_item = fetch_custom_topic(published_set, existing_today_headline=existing_today_headline)
+
+    if topic_item is None:
+        repair_cta_links_and_sync_scripts()
+        return
 
     title = topic_item["headline"]
     if existing_today_path:
@@ -1095,11 +1976,12 @@ def main():
     esc = html_lib.escape
     p1_url = f"https://www.amazon.com/s?k={topic_item['product_query']}&tag={AMAZON_TAG}"
     p2_url = f"https://www.amazon.com/s?k={topic_item['runner_up_query']}&tag={AMAZON_TAG}"
+    calc_url, calc_label = topic_item.get("calc_url", "/kitchen-remodel-calculator.html"), topic_item.get("calc_label", "Interactive Cost Calc")
 
     gear_box = f"""
       <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #16a34a; border-radius: 12px; padding: 1.5rem; margin: 1.75rem 0;">
         <div style="font-size: 0.75rem; font-weight: 800; color: #166534; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.65rem;">
-          &#9733; The Buyer&#39;s Math Best-Value Hardware &amp; Deal Picks
+          &#9733; The Buyer&#39;s Math Best-Value Hardware &amp; Refill Picks
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
           <div style="background: #ffffff; border: 1px solid #dcfce7; border-radius: 8px; padding: 1rem;">
@@ -1113,10 +1995,14 @@ def main():
             <a href="{p2_url}" target="_blank" rel="sponsored nofollow noopener" style="display: inline-block; background: #0f172a; color: #ffffff; font-weight: 700; font-size: 0.85rem; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none;">Compare on Amazon &rarr;</a>
           </div>
         </div>
+        <div style="margin-top: 0.9rem; font-size: 0.82rem; color: #475569;">
+          Running household numbers too? Try our <a href="{calc_url}" style="color: #15803d; font-weight: 700;">{esc(calc_label)} &rarr;</a>
+        </div>
       </div>
     """
 
     desc_meta = esc(topic_item["notes"][:155])
+    # Notice: CJ am.js intentionally omitted on Consumer Math articles so Amazon tag=thebuyersmath-20 links never get hijacked!
     full_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1129,7 +2015,6 @@ def main():
   <meta property="og:image" content="https://thebuyersmath.com/images/latest-scorecard.png">
   <link rel="stylesheet" href="/styles.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
-  <script async src="https://www.anrdoezrs.net/am/{CJ_PID}/include/allCj/impressions/page/am.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -1167,7 +2052,7 @@ def main():
       <a href="/contact.html">Contact Us</a>
     </div>
     <p class="footer-disclosure">
-      <strong>Affiliate Disclosure:</strong> The Buyer&#39;s Math is a participant in the Amazon Services LLC Associates Program (Tag: {AMAZON_TAG}). As an Amazon Associate, I earn from qualifying purchases. Calculations and tool results are directional models for informational purposes only. Commission Junction Affiliate PID: {CJ_PID}.
+      <strong>Affiliate Disclosure:</strong> The Buyer&#39;s Math is a participant in the Amazon Services LLC Associates Program (Tag: {AMAZON_TAG}). As an Amazon Associate, I earn from qualifying purchases. Calculations and tool results are directional models for informational purposes only.
     </p>
     <p class="footer-copy">&copy; 2026 The Buyer&#39;s Math. All rights reserved.</p>
   </footer>
@@ -1177,7 +2062,7 @@ def main():
     os.makedirs("articles", exist_ok=True)
     with open(article_rel_url, "w", encoding="utf-8") as f:
         f.write(full_html)
-    print(f"[PUBLISHED] Wrote Everyday Consumer Math showdown with inline SVG scorecard: {article_rel_url}")
+    print(f"[PUBLISHED] Wrote Everyday Consumer Math showdown (v3.0): {article_rel_url}")
 
     summary_snippet = topic_item["notes"][:162] + ("..." if len(topic_item["notes"]) > 162 else "")
     if os.path.exists("index.html"):
