@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-01",
-  "headline": "$39 Bidet Attachment vs. Charmin Ultra Soft Mega Rolls: The 12-Month Bathroom Payback Math",
-  "category": "Household Consumables",
-  "url": "https://thebuyersmath.com/articles/2026-12-01-39-bidet-attachment-vs-charmin-ultra-soft-mega-rolls-the-12-month-bathro.html",
+  "date": "2026-12-02",
+  "headline": "$45 Double-Edge Safety Razor + 100 Blades vs. $4.50 Five-Blade Cartridges: 5-Year Shaving Math",
+  "category": "Personal Care Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-02-45-double-edge-safety-razor-100-blades-vs-450-five-blade-cartridges-5-ye.html",
   "scorecard": {
-    "option_a": "$39 Luxe Bidet Attachment",
-    "option_b": "Mega Rolls ($1.28 / roll)",
-    "cost_per_use_a": "75% Less Paper + $1.40 H2O",
-    "cost_per_use_b": "$218/yr Paper Flushed",
-    "breakeven": "Week 10 (~31 Mega Rolls)",
-    "yr1_savings": "$124 Net Saved in Year 1",
-    "verdict": "Bidet Pays Back Before Your Next Bulk Pack"
+    "option_a": "Safety Razor + 100 Blades ($55)",
+    "option_b": "5-Blade Refill Cartridges",
+    "cost_per_use_a": "$0.10 / fresh steel blade",
+    "cost_per_use_b": "$4.50 / plastic cartridge",
+    "breakeven": "Cartridge #13 (~5.5 Months)",
+    "yr1_savings": "$520 Saved Over 5 Years",
+    "verdict": "Safety Razor Cuts Blade Markup by 97%"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
