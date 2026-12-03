@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-02",
-  "headline": "$45 Double-Edge Safety Razor + 100 Blades vs. $4.50 Five-Blade Cartridges: 5-Year Shaving Math",
-  "category": "Personal Care Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-02-45-double-edge-safety-razor-100-blades-vs-450-five-blade-cartridges-5-ye.html",
+  "date": "2026-12-03",
+  "headline": "Buying Your Own Cable Modem & Wi-Fi 6 Router ($185) vs. Paying $15/Month ISP Equipment Rental",
+  "category": "Tech & Internet Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-03-buying-your-own-cable-modem-wi-fi-6-router-185-vs-paying-15month-isp-equ.html",
   "scorecard": {
-    "option_a": "Safety Razor + 100 Blades ($55)",
-    "option_b": "5-Blade Refill Cartridges",
-    "cost_per_use_a": "$0.10 / fresh steel blade",
-    "cost_per_use_b": "$4.50 / plastic cartridge",
-    "breakeven": "Cartridge #13 (~5.5 Months)",
-    "yr1_savings": "$520 Saved Over 5 Years",
-    "verdict": "Safety Razor Cuts Blade Markup by 97%"
+    "option_a": "Owned Modem + Wi-Fi 6 ($185)",
+    "option_b": "$15/mo ISP Gateway Rental",
+    "cost_per_use_a": "$0/mo Fee After Month 13",
+    "cost_per_use_b": "$180/yr ($900 in 5 Years)",
+    "breakeven": "Month 13 Bill Cycle",
+    "yr1_savings": "$715 Kept Over 5 Years",
+    "verdict": "Never Rent Plastic From Your Cable Company"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
