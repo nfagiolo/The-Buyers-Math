@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-03",
-  "headline": "Buying Your Own Cable Modem & Wi-Fi 6 Router ($185) vs. Paying $15/Month ISP Equipment Rental",
-  "category": "Tech & Internet Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-03-buying-your-own-cable-modem-wi-fi-6-router-185-vs-paying-15month-isp-equ.html",
+  "date": "2026-12-04",
+  "headline": "Smart Energy-Monitoring Power Strips vs. 24/7 TV, Console & Cable Box Vampire Load: Annual kWh Payback",
+  "category": "Home & Energy Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-04-smart-energy-monitoring-power-strips-vs-247-tv-console-cable-box-vampire.html",
   "scorecard": {
-    "option_a": "Owned Modem + Wi-Fi 6 ($185)",
-    "option_b": "$15/mo ISP Gateway Rental",
-    "cost_per_use_a": "$0/mo Fee After Month 13",
-    "cost_per_use_b": "$180/yr ($900 in 5 Years)",
-    "breakeven": "Month 13 Bill Cycle",
-    "yr1_savings": "$715 Kept Over 5 Years",
-    "verdict": "Never Rent Plastic From Your Cable Company"
+    "option_a": "Scheduled Smart Strip ($45)",
+    "option_b": "24/7 Instant-On Standby",
+    "cost_per_use_a": "Cuts 16 Hrs/Day Idle Wattage",
+    "cost_per_use_b": "55W Idle = $83/yr Wasted",
+    "breakeven": "8.1 Months on Media Center",
+    "yr1_savings": "$55/yr Recurring kWh Cut",
+    "verdict": "Smart Strip Pays Off on Entertainment Racks"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
