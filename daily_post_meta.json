@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-04",
-  "headline": "Smart Energy-Monitoring Power Strips vs. 24/7 TV, Console & Cable Box Vampire Load: Annual kWh Payback",
-  "category": "Home & Energy Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-04-smart-energy-monitoring-power-strips-vs-247-tv-console-cable-box-vampire.html",
+  "date": "2026-12-05",
+  "headline": "LED Holiday String Lights vs. Vintage Incandescent Strands: 40-Day December Electric Bill Math",
+  "category": "Seasonal Energy Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-05-led-holiday-string-lights-vs-vintage-incandescent-strands-40-day-decembe.html",
   "scorecard": {
-    "option_a": "Scheduled Smart Strip ($45)",
-    "option_b": "24/7 Instant-On Standby",
-    "cost_per_use_a": "Cuts 16 Hrs/Day Idle Wattage",
-    "cost_per_use_b": "55W Idle = $83/yr Wasted",
-    "breakeven": "8.1 Months on Media Center",
-    "yr1_savings": "$55/yr Recurring kWh Cut",
-    "verdict": "Smart Strip Pays Off on Entertainment Racks"
+    "option_a": "5x Warm-White LED Strands",
+    "option_b": "5x Incandescent Strands",
+    "cost_per_use_a": "24W Total ($1.65 / Season)",
+    "cost_per_use_b": "204W\u20131,750W ($14\u2013$120/Dec)",
+    "breakeven": "1 Season vs C9 | 3 vs Mini",
+    "yr1_savings": "88%\u201398% Lower Holiday kWh",
+    "verdict": "Retire Glass C9s Immediately; Keep LEDs on Timers"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
