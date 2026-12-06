@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-05",
-  "headline": "LED Holiday String Lights vs. Vintage Incandescent Strands: 40-Day December Electric Bill Math",
-  "category": "Seasonal Energy Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-05-led-holiday-string-lights-vs-vintage-incandescent-strands-40-day-decembe.html",
+  "date": "2026-12-06",
+  "headline": "$50 Sonic Electric Toothbrush + Generic Brush Heads vs. Manual Brush + One Avoided Cavity Filling",
+  "category": "Personal Care Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-06-50-sonic-electric-toothbrush-generic-brush-heads-vs-manual-brush-one-avo.html",
   "scorecard": {
-    "option_a": "5x Warm-White LED Strands",
-    "option_b": "5x Incandescent Strands",
-    "cost_per_use_a": "24W Total ($1.65 / Season)",
-    "cost_per_use_b": "204W\u20131,750W ($14\u2013$120/Dec)",
-    "breakeven": "1 Season vs C9 | 3 vs Mini",
-    "yr1_savings": "88%\u201398% Lower Holiday kWh",
-    "verdict": "Retire Glass C9s Immediately; Keep LEDs on Timers"
+    "option_a": "Sonicare 4100 + Value Heads",
+    "option_b": "Manual Brush + Dental Risk",
+    "cost_per_use_a": "$50 Upfront + $12/yr Heads",
+    "cost_per_use_b": "$240 Avg Filling Co-Pay",
+    "breakeven": "0.21 Avoided Fillings",
+    "yr1_savings": "4x Cheaper Than $220 Models",
+    "verdict": "$50 Entry Sonicare Hits 100% of the Clinical ROI"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
