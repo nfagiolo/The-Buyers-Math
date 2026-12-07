@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-06",
-  "headline": "$50 Sonic Electric Toothbrush + Generic Brush Heads vs. Manual Brush + One Avoided Cavity Filling",
-  "category": "Personal Care Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-06-50-sonic-electric-toothbrush-generic-brush-heads-vs-manual-brush-one-avo.html",
+  "date": "2026-12-07",
+  "headline": "1,500W Space Heater in Your Home Office vs. Heating a 2,400 Sq Ft House to 70F All Workday",
+  "category": "Winter Energy Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-07-1500w-space-heater-in-your-home-office-vs-heating-a-2400-sq-ft-house-to.html",
   "scorecard": {
-    "option_a": "Sonicare 4100 + Value Heads",
-    "option_b": "Manual Brush + Dental Risk",
-    "cost_per_use_a": "$50 Upfront + $12/yr Heads",
-    "cost_per_use_b": "$240 Avg Filling Co-Pay",
-    "breakeven": "0.21 Avoided Fillings",
-    "yr1_savings": "4x Cheaper Than $220 Models",
-    "verdict": "$50 Entry Sonicare Hits 100% of the Clinical ROI"
+    "option_a": "62F House + Closed-Door PTC",
+    "option_b": "70F Whole-House All Workday",
+    "cost_per_use_a": "$0.82 / 8-Hr Workday Zone",
+    "cost_per_use_b": "$2.45 / 8-Hr Whole-House",
+    "breakeven": "28 Winter Workdays",
+    "yr1_savings": "$145 Saved Per Winter",
+    "verdict": "Zone Heating Wins Only With the Central Stat Turned Down"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
