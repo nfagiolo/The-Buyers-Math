@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-07",
-  "headline": "1,500W Space Heater in Your Home Office vs. Heating a 2,400 Sq Ft House to 70F All Workday",
-  "category": "Winter Energy Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-07-1500w-space-heater-in-your-home-office-vs-heating-a-2400-sq-ft-house-to.html",
+  "date": "2026-12-08",
+  "headline": "DIY Full-Synthetic Oil Change in Your Driveway ($36) vs. $98 Quick-Lube Bay: Hourly Wage & Upsell Math",
+  "category": "Auto & Ownership Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-08-diy-full-synthetic-oil-change-in-your-driveway-36-vs-98-quick-lube-bay-h.html",
   "scorecard": {
-    "option_a": "62F House + Closed-Door PTC",
-    "option_b": "70F Whole-House All Workday",
-    "cost_per_use_a": "$0.82 / 8-Hr Workday Zone",
-    "cost_per_use_b": "$2.45 / 8-Hr Whole-House",
-    "breakeven": "28 Winter Workdays",
-    "yr1_savings": "$145 Saved Per Winter",
-    "verdict": "Zone Heating Wins Only With the Central Stat Turned Down"
+    "option_a": "DIY Synthetic + OEM Filter",
+    "option_b": "Drive-Thru Quick-Lube Bay",
+    "cost_per_use_a": "$36.47 / Oil Change",
+    "cost_per_use_b": "$98.00 + Upsell Pressure",
+    "breakeven": "Oil Change #1 (With Ramps)",
+    "yr1_savings": "$147/hr Tax-Free DIY Wage",
+    "verdict": "DIY Wins on Price, Oil Spec & Drain-Plug Survival"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
