@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-10",
-  "headline": "$25 Lodge Cast Iron Skillet vs. Replacing $110 Non-Stick Coated Pans Every 24 Months: 10-Year Math",
-  "category": "Kitchen & Cookware Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-10-25-lodge-cast-iron-skillet-vs-replacing-110-non-stick-coated-pans-every.html",
+  "date": "2026-12-11",
+  "headline": "Countertop Bread Machine & 25-Lb Bread Flour ($0.68/Loaf) vs. $5.49 Supermarket Artisan Bread",
+  "category": "Kitchen & Grocery Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-11-countertop-bread-machine-25-lb-bread-flour-068loaf-vs-549-supermarket-ar.html",
   "scorecard": {
-    "option_a": "$25 Lodge Cast Iron + Ringer",
-    "option_b": "$110 Non-Stick Every 2 Yrs",
-    "cost_per_use_a": "$4.09/yr Over 10 Years",
-    "cost_per_use_b": "$55.00/yr Replacement Treadmill",
-    "breakeven": "Day 1 ($85 Cheaper Upfront)",
-    "yr1_savings": "$509 Saved Over 10 Years",
-    "verdict": "Cast Iron + 1 Cheap Egg Pan Is the Ultimate Combo"
+    "option_a": "Bread Maker + Bulk Yeast",
+    "option_b": "$5.49 Grocery Bakery Loaf",
+    "cost_per_use_a": "$0.68 / fresh 1.5-lb loaf",
+    "cost_per_use_b": "$5.49 / store loaf",
+    "breakeven": "Loaf #19 (~4.5 Months)",
+    "yr1_savings": "$250/yr at 1 Loaf Per Week",
+    "verdict": "5 Minutes of Dumping Ingredients Saves $4.81/Loaf"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
