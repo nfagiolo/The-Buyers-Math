@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-11",
-  "headline": "Countertop Bread Machine & 25-Lb Bread Flour ($0.68/Loaf) vs. $5.49 Supermarket Artisan Bread",
-  "category": "Kitchen & Grocery Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-11-countertop-bread-machine-25-lb-bread-flour-068loaf-vs-549-supermarket-ar.html",
+  "date": "2026-12-12",
+  "headline": "Foaming Hand Soap Refill Jugs & Glass Pumps vs. $4.29 Disposable Liquid Soap Bottles: Cost Per 100 Washes",
+  "category": "Household Consumables",
+  "url": "https://thebuyersmath.com/articles/2026-12-12-foaming-hand-soap-refill-jugs-glass-pumps-vs-429-disposable-liquid-soap.html",
   "scorecard": {
-    "option_a": "Bread Maker + Bulk Yeast",
-    "option_b": "$5.49 Grocery Bakery Loaf",
-    "cost_per_use_a": "$0.68 / fresh 1.5-lb loaf",
-    "cost_per_use_b": "$5.49 / store loaf",
-    "breakeven": "Loaf #19 (~4.5 Months)",
-    "yr1_savings": "$250/yr at 1 Loaf Per Week",
-    "verdict": "5 Minutes of Dumping Ingredients Saves $4.81/Loaf"
+    "option_a": "Foaming Pumps + 4:1 Refill",
+    "option_b": "$4.29 Disposable Gel Pumps",
+    "cost_per_use_a": "$0.40 / 100 handwashes",
+    "cost_per_use_b": "$3.85 / 100 handwashes",
+    "breakeven": "Bottle #4 (~2 Months)",
+    "yr1_savings": "$68/yr Across 3 Bathrooms",
+    "verdict": "Foaming Dilution Cuts Soap Spend by 89%"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
