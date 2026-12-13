@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-12",
-  "headline": "Foaming Hand Soap Refill Jugs & Glass Pumps vs. $4.29 Disposable Liquid Soap Bottles: Cost Per 100 Washes",
-  "category": "Household Consumables",
-  "url": "https://thebuyersmath.com/articles/2026-12-12-foaming-hand-soap-refill-jugs-glass-pumps-vs-429-disposable-liquid-soap.html",
+  "date": "2026-12-13",
+  "headline": "$16 Window Insulation Shrink-Film Kit vs. Drafty Single-Pane Windows: 90-Day Winter Heating ROI",
+  "category": "Winter Energy Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-13-16-window-insulation-shrink-film-kit-vs-drafty-single-pane-windows-90-da.html",
   "scorecard": {
-    "option_a": "Foaming Pumps + 4:1 Refill",
-    "option_b": "$4.29 Disposable Gel Pumps",
-    "cost_per_use_a": "$0.40 / 100 handwashes",
-    "cost_per_use_b": "$3.85 / 100 handwashes",
-    "breakeven": "Bottle #4 (~2 Months)",
-    "yr1_savings": "$68/yr Across 3 Bathrooms",
-    "verdict": "Foaming Dilution Cuts Soap Spend by 89%"
+    "option_a": "$16 3M 5-Window Shrink Kit",
+    "option_b": "Unsealed Drafty Glass",
+    "cost_per_use_a": "$3.30 / window (+80% R-Val)",
+    "cost_per_use_b": "$18/window Winter Heat Loss",
+    "breakeven": "17 Freezing Nights",
+    "yr1_savings": "$74 Net Saved Per 5-Pack",
+    "verdict": "Highest 30-Day Winter ROI in Hardware Retail"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
