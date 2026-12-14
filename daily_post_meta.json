@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-13",
-  "headline": "$16 Window Insulation Shrink-Film Kit vs. Drafty Single-Pane Windows: 90-Day Winter Heating ROI",
-  "category": "Winter Energy Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-13-16-window-insulation-shrink-film-kit-vs-drafty-single-pane-windows-90-da.html",
+  "date": "2026-12-14",
+  "headline": "Glass Meal-Prep Containers + Sunday Batch Cooking ($2.85/Meal) vs. $16.80 Weekday Fast-Casual Lunches",
+  "category": "Grocery & Workday Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-14-glass-meal-prep-containers-sunday-batch-cooking-285meal-vs-1680-weekday.html",
   "scorecard": {
-    "option_a": "$16 3M 5-Window Shrink Kit",
-    "option_b": "Unsealed Drafty Glass",
-    "cost_per_use_a": "$3.30 / window (+80% R-Val)",
-    "cost_per_use_b": "$18/window Winter Heat Loss",
-    "breakeven": "17 Freezing Nights",
-    "yr1_savings": "$74 Net Saved Per 5-Pack",
-    "verdict": "Highest 30-Day Winter ROI in Hardware Retail"
+    "option_a": "Sunday Batch Prep (3x/wk)",
+    "option_b": "$16.80 Fast-Casual Bowls",
+    "cost_per_use_a": "$2.85 / hot glass-packed meal",
+    "cost_per_use_b": "$16.80 / desk lunch w/ tax",
+    "breakeven": "Lunch #3 (Week 1 Friday)",
+    "yr1_savings": "$2,050/yr (Just 3 Days/Wk)",
+    "verdict": "Skip All-or-Nothing; 3 Prepped Lunches/Wk Wins"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
