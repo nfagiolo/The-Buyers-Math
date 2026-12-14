@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-generate_article.py — The Buyer's Math: Automated Anonymous "Everyday Consumer Math" Engine (v3.0)
+generate_article.py — The Buyer's Math: Automated Anonymous "Everyday Consumer Math" Engine (v3.1)
 Comprehensive Site-Wide Self-Healing & Content Engine:
-  1. 30-Item Everyday Consumer Math Bank (Rows 1–30 synced with Google Sheet Queue) + Dynamic Custom Topic Parser.
+  1. 60-Item Everyday Consumer Math Bank (Rows 1–60 synced with Google Sheet Queue) + Dynamic Custom Topic Parser.
   2. Zero Duplicate Topic Rotations: Automatically removes duplicate rotated articles (e.g., Nov 29/30 repeats) and exits cleanly if the queue is ever fully exhausted rather than duplicating SEO pages.
   3. Clean Amazon Affiliate Conversion: Strips CJ Affiliate's am.js script from all new and existing Consumer Math articles so Amazon Associates (tag=thebuyersmath-20) buttons never get hijacked or hit Amazon error screens.
   4. Auto-Scaling Inline SVG Scorecards: Dynamically scales SVG font sizes by string length so zero Contender A/B lines clip at card edges (retroactively upgrading existing November showdowns as well).
   5. Full Site & Calculator Self-Repair (--repair-only):
      - Rebuilds /exterior-painting-calculator (exterior-painting-calculator.html) to replace the mis-templated Patio & Paver copy with a true Exterior House Painting Cost Estimator.
      - Removes duplicate stacked calculator cards #25–#27 below the 24-card grid on index.html and fixes the '24 Calculators' nav dropdown viewport clipping.
-     - Fixes dark-on-dark H1 contrast and sorts/prepends all newest guides to the top of both guides.html and guides/index.html.
+     - Fixes dark-on-dark H1 AND dark-on-dark archive card title/body contrast across guides.html and guides/index.html, sorts newest-first, and auto-rebuilds full canonical sitemap.xml + robots.txt for Google Search Console indexing.
      - Updates data/live-baselines.json, top 'Oct 31' Commodity Index banners, and mismatched calculator benchmark cards (fixing 'R-38 Kraft Fiberglass Batt' on Water Heater/HVAC tools and 'UPDATED 2026-10-18' dates).
 """
 
@@ -725,6 +725,697 @@ CONSUMER_MATH_BANK = [
             "yr1_savings": "$198/yr Cleanup | $850 Kids",
             "verdict": "Pays Back in 15 Minutes on Neck Cleanups Alone"
         }
+    },
+    # --- Batch 3 (Rows 31–60: Winter/Spring Everyday Consumer Math Expansion) ---,
+    {
+        "match_keys": ['cabin air filter', 'dealership'],
+        "category": 'Auto & Ownership Math',
+        "headline": '$18 DIY Engine & Cabin Air Filter Swap vs. $135 Dealership Service Add-On: 5-Minute Hourly Wage Math',
+        "notes": 'OEM-grade engine ($11) and activated-carbon cabin ($7) air filters snap into place in 5 minutes with zero tools, versus paying $135 as a 30,000-mile dealership service add-on ($117 saved = $1,404/hr effective after-tax wage).',
+        "calc_url": '/ev-charger-calculator.html',
+        "calc_label": 'EV & Auto Calc',
+        "product_name": 'EPAuto Activated Carbon Cabin Air Filter',
+        "product_price": '$10.87',
+        "product_query": 'EPAuto+Cabin+Air+Filter+Activated+Carbon',
+        "runner_up_name": 'FRAM Extra Guard Rigid Panel Engine Air Filter',
+        "runner_up_price": '$11.97',
+        "runner_up_query": 'FRAM+Extra+Guard+Engine+Air+Filter',
+        "scorecard": {
+            "option_a": 'DIY Engine + Cabin Filters ($18)',
+            "option_b": 'Dealer Service Add-On ($135)',
+            "cost_per_use_a": '$18 total (5 mins, zero tools)',
+            "cost_per_use_b": '$135 ($117 labor markup)',
+            "breakeven": 'Immediate (Swap #1)',
+            "yr1_savings": '$117 Saved in 5 Minutes',
+            "verdict": 'Easiest $1,404/Hr Tax-Free Wage in Car Care'
+        }
+    },
+    {
+        "match_keys": ['instant pot', 'dried beans'],
+        "category": 'Kitchen & Grocery Math',
+        "headline": '$85 Instant Pot Pressure Cooker + Dried Beans & Bone-In Cuts vs. Canned Beans & Pre-Cooked Entrees',
+        "notes": 'One pound of dried black or pinto beans ($1.49) yields six 15-oz cans worth of cooked beans with zero overnight soaking, versus $8.34 for 6 grocery cans—plus turning $2.99/lb chuck or pork shoulder into 8 tender meals in 45 minutes.',
+        "calc_url": '/kitchen-remodel-calculator.html',
+        "calc_label": 'Kitchen Math Calc',
+        "product_name": 'Instant Pot Duo 7-in-1 Electric Pressure Cooker (6-Quart)',
+        "product_price": '$84.99',
+        "product_query": 'Instant+Pot+Duo+7+in+1+Electric+Pressure+Cooker+6+Quart',
+        "runner_up_name": 'OXO Good Grips Silicone Pressure Cooker Bakeware Sling',
+        "runner_up_price": '$14.95',
+        "runner_up_query": 'OXO+Good+Grips+Silicone+Pressure+Cooker+Sling',
+        "scorecard": {
+            "option_a": 'Instant Pot + Dried Bulk ($85)',
+            "option_b": 'Canned Beans & Braised Trays',
+            "cost_per_use_a": '$0.25 / can equiv + $0.06 kWh',
+            "cost_per_use_b": '$1.39 / can + $8.99/lb entrees',
+            "breakeven": '14 Batch Cooks (~7 Weeks)',
+            "yr1_savings": '$390/yr Grocery Meat & Pantry',
+            "verdict": 'Pressure Cooking Pays Off Before Month 2'
+        }
+    },
+    {
+        "match_keys": ['door sweep', 'weatherstripping'],
+        "category": 'Winter Energy Math',
+        "headline": '$12 Silicone Door Sweep & EPDM Weatherstripping vs. A 1/8-Inch Exterior Door Gap: Winter Heating Loss Math',
+        "notes": 'A 1/8-inch daylight gap beneath a 36-inch exterior door equals a 4.5-square-inch hole in your wall leaking 80+ CFM of heated air ($45-$75 per winter). A $12 silicone sweep plus $9 EPDM jamb roll seals the leak in 15 minutes.',
+        "calc_url": '/attic-insulation-calculator.html',
+        "calc_label": 'Attic Insulation Calc',
+        "product_name": 'MAXTID Heavy-Duty Silicone Under-Door Draft Stopper Sweep',
+        "product_price": '$11.99',
+        "product_query": 'MAXTID+Under+Door+Draft+Stopper+Insulator',
+        "runner_up_name": 'Frost King D-Section EPDM Cellular Rubber Weatherseal Tape (17 ft)',
+        "runner_up_price": '$8.98',
+        "runner_up_query": 'Frost+King+EPDM+Rubber+Weatherseal+Tape',
+        "scorecard": {
+            "option_a": '$21 Sweep + EPDM Jamb Seal',
+            "option_b": 'Unsealed 1/8-In Door Gap',
+            "cost_per_use_a": '5-Yr Seal ($4.20/winter)',
+            "cost_per_use_b": '$45-$75/winter Heat Loss',
+            "breakeven": '24 Cold Winter Days',
+            "yr1_savings": '$54 Net Saved First Winter',
+            "verdict": 'Highest-ROI 15 Minutes in Winterization'
+        }
+    },
+    {
+        "match_keys": ['monochrome laser', 'inkjet'],
+        "category": 'Tech & Printer Math',
+        "headline": '$130 Brother Monochrome Laser Printer vs. $59 Inkjet Printer With $48 Ink Cartridges: 5-Year Page Cost',
+        "notes": 'Occasional home printing is fatal for liquid inkjets, which burn 30%-45% of their $48 cartridges flushing dried printheads ($0.22/page effective cost), whereas dry laser toner never clogs and prints 2,600 crisp pages at $0.015/page.',
+        "calc_url": '/electrical-panel-calculator.html',
+        "calc_label": 'Electrical Panel Calc',
+        "product_name": 'Brother HL-L2460DW Wireless Compact Duplex Monochrome Laser Printer',
+        "product_price": '$129.99',
+        "product_query": 'Brother+HL-L2460DW+Wireless+Compact+Monochrome+Laser+Printer',
+        "runner_up_name": 'Brother TN830XL High-Yield Black Toner Cartridge (3,000 Pages)',
+        "runner_up_price": '$61.99',
+        "runner_up_query": 'Brother+TN830XL+High+Yield+Black+Toner',
+        "scorecard": {
+            "option_a": 'Monochrome Laser ($130)',
+            "option_b": '$59 Inkjet + $48 Ink Packs',
+            "cost_per_use_a": '$0.015-$0.02 / page (0 clogs)',
+            "cost_per_use_b": '$0.22 / page w/ head cleanings',
+            "breakeven": 'Ink Refill #2 (~360 Pages)',
+            "yr1_savings": '$285 Saved Over 5 Years',
+            "verdict": 'Dry Toner Crushes Clogged Inkjets Forever'
+        }
+    },
+    {
+        "match_keys": ['swedish dishcloths', 'paper towel'],
+        "category": 'Household Consumables',
+        "headline": 'Swedish Dishcloths & Bar Mop Towels ($16) vs. $28 Bulk Paper Towel Packs: 12-Month Kitchen Spill Math',
+        "notes": 'A family burning 2.5 paper towel rolls per week spends $145/year wiping water and counter crumbs with single-use virgin pulp. Ten washable cellulose Swedish dishcloths ($16) cut paper towel consumption by 80%, leaving paper strictly for bacon grease and pet messes.',
+        "calc_url": '/kitchen-remodel-calculator.html',
+        "calc_label": 'Kitchen Math Calc',
+        "product_name": 'Swedish Wholesale Cellulose Sponge Dishcloths (10-Pack, Reusable)',
+        "product_price": '$15.95',
+        "product_query": 'Swedish+Wholesale+Swedish+Dishcloths+10+Pack',
+        "runner_up_name": 'Utopia Towels 100% Ring-Spun Cotton Bar Mop Towels (24-Pack)',
+        "runner_up_price": '$19.99',
+        "runner_up_query": 'Utopia+Towels+Cotton+Bar+Mop+24+Pack',
+        "scorecard": {
+            "option_a": '10-Pk Swedish Dishcloths ($16)',
+            "option_b": '2.5 Paper Towel Rolls / Week',
+            "cost_per_use_a": '200 washes/cloth ($0.008/wipe)',
+            "cost_per_use_b": '$1.12 / roll ($145/year)',
+            "breakeven": 'Week 6 (14 Saved Rolls)',
+            "yr1_savings": '$100/yr Net Pulp Savings',
+            "verdict": 'Keep 1 Roll for Grease; Cloth Everything Else'
+        }
+    },
+    {
+        "match_keys": ['watersense', 'showerhead'],
+        "category": 'Home & Water Math',
+        "headline": '$24 WaterSense 1.75 GPM High-Pressure Showerhead vs. Standard 2.5 GPM Head: Annual Hot Water & Gas Payback',
+        "notes": 'Dropping flow by 0.75 GPM across three 10-minute daily showers saves 8,212 gallons of water per year—cutting both municipal water/sewer charges ($95/yr) and the gas or electricity required to heat 5,700 gallons of hot water ($110/yr).',
+        "calc_url": '/water-heater-calculator.html',
+        "calc_label": 'Water Heater Calc',
+        "product_name": 'High Sierra All-Metal High-Efficiency Low-Flow Showerhead',
+        "product_price": '$39.95',
+        "product_query": 'High+Sierra+Showerheads+1.5+GPM+High+Efficiency+Metal+Showerhead',
+        "runner_up_name": 'Niagara Earth Spa 1.75 GPM High-Pressure Fixed Showerhead',
+        "runner_up_price": '$14.99',
+        "runner_up_query": 'Niagara+Earth+1.75+GPM+Showerhead',
+        "scorecard": {
+            "option_a": '1.75 GPM Nozzle Head ($24)',
+            "option_b": 'Standard 2.5 GPM Showerhead',
+            "cost_per_use_a": '17.5 gal / 10-min hot shower',
+            "cost_per_use_b": '25.0 gal / 10-min hot shower',
+            "breakeven": '43 Days (3-Person Home)',
+            "yr1_savings": '$205/yr (Water + Tank Energy)',
+            "verdict": 'Pays Back 8x in Year 1 With Zero Cold Showers'
+        }
+    },
+    {
+        "match_keys": ['lithium jump starter', 'tow truck'],
+        "category": 'Auto & Battery Math',
+        "headline": '$75 Portable Lithium Jump Starter in Your Glovebox vs. One Tow Truck Call or $110 Roadside Plan',
+        "notes": 'Cold winter mornings expose weak 12V starter batteries at the worst moment. A 1000A lithium jump box ($75, holds charge 9+ months) starts a dead V6/V8 in 90 seconds versus waiting 75 minutes for a $125 out-of-pocket jump call or $110/yr club renewal.',
+        "calc_url": '/ev-charger-calculator.html',
+        "calc_label": 'EV & Auto Calc',
+        "product_name": 'NOCO Boost Plus GB40 1000A UltraSafe Car Battery Jump Starter',
+        "product_price": '$99.95',
+        "product_query": 'NOCO+Boost+Plus+GB40+1000A+UltraSafe+Car+Battery+Jump+Starter',
+        "runner_up_name": 'AstroAI S8 1500A Compact Lithium Car Battery Jump Starter Pack',
+        "runner_up_price": '$49.99',
+        "runner_up_query": 'AstroAI+S8+1500A+Car+Battery+Jump+Starter',
+        "scorecard": {
+            "option_a": 'Glovebox Lithium Jump Box',
+            "option_b": 'Out-of-Pocket Tow / Roadside',
+            "cost_per_use_a": '$15/yr (5-yr pack life)',
+            "cost_per_use_b": '$125 single jump | $110/yr club',
+            "breakeven": 'Dead Battery #1 (90 Seconds)',
+            "yr1_savings": '$50+ Money + 75 Mins Saved',
+            "verdict": 'Mandatory Winter Trunk Insurance Under $80'
+        }
+    },
+    {
+        "match_keys": ['burr grinder', 'k-cup'],
+        "category": 'Kitchen & Coffee Math',
+        "headline": 'Whole-Bean Specialty Coffee + $99 Conical Burr Grinder vs. K-Cup Pods: Cost Per Gram of Actual Coffee',
+        "notes": 'Single-serve K-Cups hold just 9 to 10 grams of stale pre-ground coffee at $0.72 per pod ($32.65/lb equivalent!). Grinding 18 grams of fresh $14/lb whole-bean specialty coffee at home delivers double the coffee grounds for $0.55 per cup.',
+        "calc_url": '/kitchen-remodel-calculator.html',
+        "calc_label": 'Kitchen Math Calc',
+        "product_name": 'Baratza Encore Conical Burr Coffee Grinder (40 Grind Settings)',
+        "product_price": '$149.95',
+        "product_query": 'Baratza+Encore+Conical+Burr+Coffee+Grinder',
+        "runner_up_name": 'OXO Brew Compact Conical Burr Coffee Grinder',
+        "runner_up_price": '$99.95',
+        "runner_up_query": 'OXO+Brew+Conical+Burr+Coffee+Grinder',
+        "scorecard": {
+            "option_a": 'Whole Beans + Burr Grinder',
+            "option_b": 'Brand-Name K-Cup Pods',
+            "cost_per_use_a": '$0.55 / 18g cup ($14/lb)',
+            "cost_per_use_b": '$0.72 / thin 10g pod ($32.65/lb)',
+            "breakeven": '9.5 Months (At 2x Coffee Strength)',
+            "yr1_savings": '$124/yr (2-Cup/Day Household)',
+            "verdict": 'Stop Paying $32/Lb for Plastic-Wrapped Dust'
+        }
+    },
+    {
+        "match_keys": ['drying rack', 'spandex'],
+        "category": 'Home & Laundry Math',
+        "headline": 'Indoor Folding Drying Rack for Athletic Wear & Denim ($38) vs. Electric Dryer Heat + Spandex Replacement',
+        "notes": 'High tumble-dryer heat breaks down elastane/spandex fibers in $68 leggings and golf polos in ~40 wash cycles while pulling 3.2 kWh per load ($0.55). Air-drying two athletic/denim loads a week saves $57/yr in electricity plus $200+ in ruined clothes.',
+        "calc_url": '/hvac-roi-calculator.html',
+        "calc_label": 'Heat Pump Calc',
+        "product_name": 'Whitmor Spacious Collapsible Gullwing Clothes Drying Rack',
+        "product_price": '$37.99',
+        "product_query": 'Whitmor+Spacious+Collapsible+Clothes+Drying+Rack',
+        "runner_up_name": 'Amazon Basics Foldable Steel Gullwing Laundry Drying Rack',
+        "runner_up_price": '$28.49',
+        "runner_up_query": 'Amazon+Basics+Foldable+Laundry+Drying+Rack',
+        "scorecard": {
+            "option_a": '$38 Gullwing Air-Dry Rack',
+            "option_b": '3.2 kWh Electric Dryer Heat',
+            "cost_per_use_a": '$0.00 / load + 2.5x garment life',
+            "cost_per_use_b": '$0.55 kWh + cooked elastic',
+            "breakeven": '1 Saved Pair of Leggings/Jeans',
+            "yr1_savings": '$257/yr (kWh + Clothing Life)',
+            "verdict": 'Dryer Lint Screens Are Literally Shredded Money'
+        }
+    },
+    {
+        "match_keys": ['adjustable dumbbells', 'gym membership'],
+        "category": 'Fitness & Subscription Math',
+        "headline": '$320 Adjustable Dumbbells + Foldable Bench at Home vs. $59/Month Commercial Gym Membership: 2-Year Cost Per Workout',
+        "notes": 'A $59/month gym membership plus $49 annual maintenance fee and 22 minutes of round-trip driving costs $1,514 and 114 commute hours over 24 months. A 5-to-52.5 lb adjustable dumbbell set + bench ($420 total) breaks even in Month 7.',
+        "calc_url": '/basement-cost-calculator.html',
+        "calc_label": 'Basement Calc',
+        "product_name": 'Bowflex SelectTech 552 Adjustable Dumbbells',
+        "product_price": '$379.00',
+        "product_query": 'Bowflex+SelectTech+552+Adjustable+Dumbbells',
+        "runner_up_name": 'FLYBIRD Adjustable Weight Bench Foldable Workout Bench (800 Lb)',
+        "runner_up_price": '$119.99',
+        "runner_up_query": 'FLYBIRD+Adjustable+Foldable+Weight+Bench',
+        "scorecard": {
+            "option_a": 'Home Dumbbells + Bench ($420)',
+            "option_b": '$59/Mo Gym + Annual Fee',
+            "cost_per_use_a": '$1.35 / workout (2-yr, 3x/wk)',
+            "cost_per_use_b": '$4.85 / workout + 22m drive',
+            "breakeven": 'Month 7 (Zero Commute Excuse)',
+            "yr1_savings": '$1,094 Saved Over 24 Months',
+            "verdict": 'Zero Drive Time Beats Unused Gym Keytags'
+        }
+    },
+    {
+        "match_keys": ['meat thermometer', 'ribeyes'],
+        "category": 'Kitchen & Produce Math',
+        "headline": '$18 Instant-Read Digital Meat Thermometer vs. Overcooked $16/Lb Ribeyes & Dry Chicken Breast: Dinner Waste Math',
+        "notes": 'Guessing doneness by poking steaks or slicing open chicken breasts wastes just two $34 steak or roast dinners per year to blow past the cost of a 1-second waterproof thermocouple probe ($18) that nails 132F medium-rare every time.',
+        "calc_url": '/kitchen-remodel-calculator.html',
+        "calc_label": 'Kitchen Math Calc',
+        "product_name": 'ThermoPro TP19H Waterproof Ultra-Fast Ambidextrous Meat Thermometer',
+        "product_price": '$18.99',
+        "product_query": 'ThermoPro+TP19H+Waterproof+Digital+Meat+Thermometer',
+        "runner_up_name": 'ThermoPro TP20 Wireless Dual-Probe BBQ & Smoker Meat Thermometer',
+        "runner_up_price": '$47.99',
+        "runner_up_query": 'ThermoPro+TP20+Wireless+Meat+Thermometer',
+        "scorecard": {
+            "option_a": '1-Sec Digital Probe ($19)',
+            "option_b": 'Eyeballing $16/Lb Cuts',
+            "cost_per_use_a": 'Exact 132F Steak / 160F Bird',
+            "cost_per_use_b": '1 ruined roast = $34+ lost',
+            "breakeven": 'First Grill Night (1 Ribeye)',
+            "yr1_savings": '$90+/yr Avoided Overcooked Meat',
+            "verdict": 'Best $19 Insurance Policy in Any Kitchen'
+        }
+    },
+    {
+        "match_keys": ['condenser coil', 'refrigerator'],
+        "category": 'Home & Maintenance Math',
+        "headline": '$28 Refrigerator Condenser Coil Brush & 15-Minute Vacuum vs. 12% Dust-Clogged Compressor Energy Penalty',
+        "notes": 'Pet hair and kitchen dust coat under-fridge condenser coils like a fleece blanket, forcing compressors to run 12%-18% longer ($25-$40/yr extra electricity) and triggering premature $450 sealed-system burnouts.',
+        "calc_url": '/kitchen-remodel-calculator.html',
+        "calc_label": 'Kitchen Math Calc',
+        "product_name": 'Holikme 30-Inch Flexible Refrigerator Condenser Coil Cleaning Brush',
+        "product_price": '$9.99',
+        "product_query": 'Holikme+Refrigerator+Coil+Cleaning+Brush+Long+Flexible',
+        "runner_up_name": 'Refrigerator & Freezer Digital Wireless Min/Max Alarm Thermometer',
+        "runner_up_price": '$16.99',
+        "runner_up_query": 'Digital+Refrigerator+Freezer+Alarm+Thermometer',
+        "scorecard": {
+            "option_a": '$10 Coil Brush (15 Mins/Yr)',
+            "option_b": 'Dust-Choked Fridge Coils',
+            "cost_per_use_a": 'Restores factory heat rejection',
+            "cost_per_use_b": '+15% kWh + early relay/comp fail',
+            "breakeven": '4 Months of Fridge Runtime',
+            "yr1_savings": '$32/yr kWh + +4 Yrs Fridge Life',
+            "verdict": 'Vacuuming Under the Fridge Pays $120/Hr'
+        }
+    },
+    {
+        "match_keys": ['mvno', 'carrier phone'],
+        "category": 'Tech & Mobile Math',
+        "headline": 'Buying an Unlocked $799 Phone Outright + $25/Mo MVNO Plan vs. "Free" Carrier Phone on a $90/Mo Unlimited Contract',
+        "notes": "Big-three carriers advertise 'Free $800 Phone On Us' via 36 monthly bill credits—provided you stay locked into an $85-$95/month postpaid line ($3,240 over 3 years). Buying unlocked ($799) + a $25/mo MVNO plan on the exact same towers totals $1,699.",
+        "calc_url": '/electrical-panel-calculator.html',
+        "calc_label": 'Electrical Panel Calc',
+        "product_name": 'Anker Nano II 65W GaN II Compact Fast USB-C Phone & Laptop Charger',
+        "product_price": '$29.99',
+        "product_query": 'Anker+Nano+II+65W+USB+C+Charger+Block',
+        "runner_up_name": 'Spigen Tough Armor MagFit Drop-Tested Phone Case',
+        "runner_up_price": '$24.99',
+        "runner_up_query": 'Spigen+Tough+Armor+Phone+Case',
+        "scorecard": {
+            "option_a": '$799 Cash Phone + $25/Mo MVNO',
+            "option_b": '"Free" Phone + $90/Mo Postpaid',
+            "cost_per_use_a": '$1,699 Total Over 36 Months',
+            "cost_per_use_b": '$3,240 Total Over 36 Months',
+            "breakeven": 'Month 13 of 36-Mo Cycle',
+            "yr1_savings": '$1,541 Saved Per Line (3 Yrs)',
+            "verdict": 'That "Free" Carrier Phone Costs You $1,541'
+        }
+    },
+    {
+        "match_keys": ['silicone travel bottles', 'travel-size'],
+        "category": 'Personal Care Math',
+        "headline": 'Refillable Silicone Travel Bottles + Full-Size Shampoo ($11) vs. $3.49 Drugstore Travel-Size Miniatures: Per-Ounce Markup',
+        "notes": "Drugstore travel-size bins charge $3.49 for 3-oz shampoo and lotion bottles ($1.16/oz)—a 540% unit-price markup over the exact same brand's $0.18/oz pump bottle at home. A leakproof 3-oz silicone bottle pack ($11) pays off on Trip #2.",
+        "calc_url": '/bathroom-remodel-calculator.html',
+        "calc_label": 'Bathroom Calc',
+        "product_name": 'humangear GoToob+ 3-Pack BPA-Free Leakproof Silicone Travel Bottles (3.4 oz)',
+        "product_price": '$26.95',
+        "product_query": 'humangear+GoToob+3+Pack+Silicone+Travel+Bottles',
+        "runner_up_name": 'TSA-Approved Leakproof Silicone 3-Oz Travel Bottles Set (4-Pack w/ Bag)',
+        "runner_up_price": '$10.99',
+        "runner_up_query": 'TSA+Approved+Silicone+Travel+Bottles+4+Pack',
+        "scorecard": {
+            "option_a": '4-Pk Refillable Bottles ($11)',
+            "option_b": 'Drugstore 3-Oz Travel Minis',
+            "cost_per_use_a": '$0.18 / oz (home bulk pump)',
+            "cost_per_use_b": '$1.16 / oz (540% mini markup)',
+            "breakeven": 'Weekend Carry-On Trip #2',
+            "yr1_savings": '$46/yr (4 Family Trips)',
+            "verdict": 'Never Pay $18/Pint for Travel-Bin Shampoo'
+        }
+    },
+    {
+        "match_keys": ['anode rod', 'tank replacement'],
+        "category": 'Home & Plumbing Math',
+        "headline": '$19 Water Heater Anode Rod & Annual Drain Flush vs. Premature $1,850 Tank Replacement at Year 7',
+        "notes": "Every tank water heater relies on a $19 sacrificial magnesium or aluminum anode rod that corrodes so the steel tank doesn't. Once the rod dissolves around Year 5, hot water attacks the tank weld—triggering an $1,850 emergency plumber swap.",
+        "calc_url": '/water-heater-calculator.html',
+        "calc_label": 'Water Heater Calc',
+        "product_name": 'Camco 42-Inch Segmented Magnesium Water Heater Anode Rod (Flexible)',
+        "product_price": '$28.49',
+        "product_query": 'Camco+11533+Magnesium+Anode+Rod+Water+Heater',
+        "runner_up_name": '1-1/16 Inch Deep 6-Point Anode Rod Impact Socket (1/2-In Drive)',
+        "runner_up_price": '$11.99',
+        "runner_up_query": '1-1/16+Inch+Water+Heater+Anode+Rod+Socket',
+        "scorecard": {
+            "option_a": '$28 Segmented Anode @ Yr 5',
+            "option_b": 'Run Tank Unserviced to Rust-Out',
+            "cost_per_use_a": '14-16 Yr Tank Lifespan',
+            "cost_per_use_b": '$1,850 Swap at Year 7-8',
+            "breakeven": '1 Extra Month of Tank Life',
+            "yr1_savings": '$900+ Deferred Capital Outlay',
+            "verdict": 'Single Highest-Leverage $28 Part in Plumbing'
+        }
+    },
+    {
+        "match_keys": ['pizza dough', 'delivery pizza'],
+        "category": 'Grocery & Baking Math',
+        "headline": 'Homemade Cast-Iron / Baking Steel Pizza Dough ($2.15/Pie) vs. $34 Friday Delivery Pizza + Tip & Service Fees',
+        "notes": 'Between delivery fees, menu markups, tax, and tip, two medium Friday-night delivery pizzas routinely hit $34-$42. No-knead 72-hour fridge dough ($0.65 flour + $0.40 crushed tomatoes + $1.10 whole-milk mozzarella) on a $38 cast-iron pan costs $2.15/pie.',
+        "calc_url": '/kitchen-remodel-calculator.html',
+        "calc_label": 'Kitchen Math Calc',
+        "product_name": 'Lodge 15-Inch Seasoned Cast Iron Baking & Pizza Pan',
+        "product_price": '$39.90',
+        "product_query": 'Lodge+15+Inch+Seasoned+Cast+Iron+Baking+Pizza+Pan',
+        "runner_up_name": 'King Arthur Unbleached 00 Neapolitan-Style Pizza Flour (3 Lb)',
+        "runner_up_price": '$8.99',
+        "runner_up_query": 'King+Arthur+00+Pizza+Flour',
+        "scorecard": {
+            "option_a": 'Cast-Iron Pan + 2 Pies ($4.30)',
+            "option_b": 'Friday 2-Pie Delivery ($36)',
+            "cost_per_use_a": '$2.15 / bubbling 14-in pie',
+            "cost_per_use_b": '$18.00 / lukewarm boxed pie',
+            "breakeven": 'Friday Pizza Night #2',
+            "yr1_savings": '$1,520/yr (Even 2x/Month = $760)',
+            "verdict": 'Crispier Crust & $31 Saved Every Friday Night'
+        }
+    },
+    {
+        "match_keys": ['wiper blade', 'hydrophobic'],
+        "category": 'Auto & Windshield Math',
+        "headline": '$12 Silicone Wiper Blade Refills & Hydrophobic Glass Treatment vs. $64 Retail Beam Blades Every Year',
+        "notes": 'Auto-parts chains charge $32 per natural-rubber beam wiper ($64/pair) that UV-cracks and streaks every 12 months. Silicone wiper rubber + hydrophobic glass sealant ($9) beads highway rain at 45+ MPH and lasts 3 full years without chattering.',
+        "calc_url": '/ev-charger-calculator.html',
+        "calc_label": 'EV & Auto Calc',
+        "product_name": 'PIAA Super Silicone UV-Resistant Windshield Wiper Blade',
+        "product_price": '$29.95',
+        "product_query": 'PIAA+Super+Silicone+Wiper+Blade',
+        "runner_up_name": 'Rain-X Original Glass Water Repellent Windshield Treatment (16 oz)',
+        "runner_up_price": '$8.97',
+        "runner_up_query": 'Rain-X+Original+Glass+Water+Repellent+16+oz',
+        "scorecard": {
+            "option_a": 'Silicone Blades / Rubber Inserts',
+            "option_b": '$64/Pair Annual EPDM Blades',
+            "cost_per_use_a": '3-Yr UV-Proof Silicone Life',
+            "cost_per_use_b": '$192 Over 3 Years (3 Pairs)',
+            "breakeven": 'Year 2 Spring Rainstorm',
+            "yr1_savings": '$120 Saved Over 36 Months',
+            "verdict": 'Silicone + Rain-X Outlasts 3 Retail Sets'
+        }
+    },
+    {
+        "match_keys": ['motion sensor', 'lights left on'],
+        "category": 'Home & Lighting Math',
+        "headline": "Occupancy Motion Sensor Wall Switches ($18) in Kids' Rooms, Garage & Pantry vs. Lights Left On 6 Hours/Day",
+        "notes": 'Garage 4-tube shop fixtures (80W-160W), basement stairs, and pantry lights left burning 6+ hours a day burn 175-350 kWh/year ($30-$60 per switch). An $18 vacancy/occupancy wall switch shuts lights off automatically after 5 empty minutes.',
+        "calc_url": '/electrical-panel-calculator.html',
+        "calc_label": 'Electrical Panel Calc',
+        "product_name": 'Lutron Maestro Occupancy/Vacancy Motion Sensor Light Switch (No Neutral Req)',
+        "product_price": '$21.97',
+        "product_query": 'Lutron+Maestro+Motion+Sensor+Light+Switch+Indoor',
+        "runner_up_name": 'TOPGREENER PIR Motion Sensor Wall Light Switch (2-Pack)',
+        "runner_up_price": '$23.99',
+        "runner_up_query": 'TOPGREENER+Motion+Sensor+Light+Switch+2+Pack',
+        "scorecard": {
+            "option_a": '$22 Motion Switch (Garage/Hall)',
+            "option_b": '120W Garage Fixture Left On 6h',
+            "cost_per_use_a": 'Auto-off after 5 idle mins',
+            "cost_per_use_b": '262 kWh/yr ($45/yr per room)',
+            "breakeven": '5.8 Months on Garage Lights',
+            "yr1_savings": '$90+/yr Across 3 High-Waste Zones',
+            "verdict": 'Cheaper Than Nagging Everyone to Flip Switches'
+        }
+    },
+    {
+        "match_keys": ['white vinegar', 'glass cleaners'],
+        "category": 'Household Consumables',
+        "headline": 'Concentrated White Vinegar + Dish Soap Spray ($0.14/Bottle) vs. $5.29 Brand-Name Bathroom & Glass Cleaners',
+        "notes": 'Name-brand trigger spray cleaners are 94% shipped municipal water plus 5% solvent in single-use plastic ($5.29 per 28 oz). Refilling an amber glass trigger bottle with diluted cleaning vinegar + 3 drops surfactant cleans glass and tile for $0.14.',
+        "calc_url": '/bathroom-remodel-calculator.html',
+        "calc_label": 'Bathroom Calc',
+        "product_name": "Sally's Organics 16-Oz Amber Glass Heavy-Duty Trigger Spray Bottles (2-Pack)",
+        "product_price": '$14.99',
+        "product_query": 'Sallys+Organics+Amber+Glass+Spray+Bottles+2+Pack+16oz',
+        "runner_up_name": ' Harris 30% Concentrated Cleaning Vinegar Gallon (Dilutes 6:1)',
+        "runner_up_price": '$19.99',
+        "runner_up_query": '30+Percent+Concentrated+Cleaning+Vinegar+Gallon',
+        "scorecard": {
+            "option_a": 'Glass Bottle + Diluted Mix',
+            "option_b": '$5.29 Supermarket Trigger Sprays',
+            "cost_per_use_a": '$0.14 / 16-oz refill',
+            "cost_per_use_b": '$5.29 / bottle (94% water)',
+            "breakeven": 'Refill Bottle #3 (~Month 2)',
+            "yr1_savings": '$72/yr Household Spray Budget',
+            "verdict": 'Stop Paying $5.29 to Ship Tap Water Home'
+        }
+    },
+    {
+        "match_keys": ['boot dryer', 'winter boots'],
+        "category": 'Winter & Footwear Math',
+        "headline": '$24 Convection Boot Dryer + Beeswax Waterproofing vs. Replacing $160 Salt-Cracked Winter Boots Every 2 Seasons',
+        "notes": "Damp sweat trapped inside insulated work boots, hockey skates, and kids' snow boots rots stitching and delaminates insoles while road salt cracks dry leather. Overnight silent 36W convection drying ($0.05/night) doubles $160 boot lifespan.",
+        "calc_url": '/flooring-calculator.html',
+        "calc_label": 'Flooring Calc',
+        "product_name": 'PEET Original 2-Shoe Silent Thermal Convection Shoe & Boot Dryer',
+        "product_price": '$49.99',
+        "product_query": 'PEET+Original+2+Shoe+Electric+Shoe+and+Boot+Dryer',
+        "runner_up_name": "Obenauf's Heavy Duty LP Natural Beeswax Leather Preservative (8 oz)",
+        "runner_up_price": '$17.95',
+        "runner_up_query": 'Obenaufs+Heavy+Duty+LP+Leather+Preservative',
+        "scorecard": {
+            "option_a": 'Convection Dryer + Beeswax',
+            "option_b": 'Wet Salt-Cracked Boots @ Yr 2',
+            "cost_per_use_a": '$0.05 kWh/night | 5+ yr boots',
+            "cost_per_use_b": '$160 replacement every 2 winters',
+            "breakeven": '1 Saved Pair of Boots/Cleats',
+            "yr1_savings": '$80/yr Footwear Amortization',
+            "verdict": 'Warm Dry Boots Every 6 AM & Double Gear Life'
+        }
+    },
+    {
+        "match_keys": ['hdtv ota antenna', 'live-tv'],
+        "category": 'Tech & Streaming Math',
+        "headline": '$45 Indoor/Attic HDTV OTA Antenna vs. $82/Month Live-TV Streaming Bundle Just for Local NFL & Network Channels',
+        "notes": 'Most households paying $82.99/month ($996/yr) for YouTube TV or Hulu + Live TV watch four local broadcast networks (CBS, FOX, NBC, ABC) 80%+ of the time—all broadcast free in uncompressed 1080i/4K ATSC over the air via a $45 antenna.',
+        "calc_url": '/electrical-panel-calculator.html',
+        "calc_label": 'Electrical Panel Calc',
+        "product_name": 'Mohu Leaf Amplified Indoor Paper-Thin HDTV Antenna (60-Mile Range)',
+        "product_price": '$49.99',
+        "product_query": 'Mohu+Leaf+50+Amplified+Indoor+HDTV+Antenna',
+        "runner_up_name": 'GE Pro Attic Mount Outdoor/Attic Directional Yagi HDTV Antenna',
+        "runner_up_price": '$39.97',
+        "runner_up_query": 'GE+Pro+Attic+Mount+HDTV+Antenna',
+        "scorecard": {
+            "option_a": '$45 Attic/Window OTA Antenna',
+            "option_b": '$82.99/Mo Live-TV Bundle',
+            "cost_per_use_a": '$0/mo uncompressed HD locals',
+            "cost_per_use_b": '$996 / year ($4,980 / 5 yrs)',
+            "breakeven": 'Day 17 of Month 1',
+            "yr1_savings": '$951 Saved in Year 1 Alone',
+            "verdict": 'Biggest 17-Day Payback in Home Entertainment'
+        }
+    },
+    {
+        "match_keys": ['airtight pantry', 'spoilage'],
+        "category": 'Kitchen & Storage Math',
+        "headline": 'Airtight Pantry & Produce Containers ($39 Set) vs. Stale Chips & Spoiled Berries: Annual Food Spoilage Math',
+        "notes": 'USDA waste audits show the average 4-person household tosses $1,500/year in slimy greens, moldy berries, and half-stale cereal/cracker boxes. Silicone-latched containers stretch produce and dry goods 5-14 extra days—needing just $0.75/wk rescued food to break even.',
+        "calc_url": '/kitchen-remodel-calculator.html',
+        "calc_label": 'Kitchen Math Calc',
+        "product_name": 'Rubbermaid Brilliance BPA-Free Airtight Pantry & Produce Storage Set',
+        "product_price": '$39.99',
+        "product_query": 'Rubbermaid+Brilliance+Pantry+Airtight+Food+Storage+Set',
+        "runner_up_name": 'Rubbermaid FreshWorks Produce Saver Vent-Lid Containers (3-Pack)',
+        "runner_up_price": '$32.99',
+        "runner_up_query": 'Rubbermaid+FreshWorks+Produce+Saver+Containers',
+        "scorecard": {
+            "option_a": '$40 Silicone-Latch Storage Set',
+            "option_b": 'Rolled Bags & Clamshell Mold',
+            "cost_per_use_a": '+5-10 days berry/cereal life',
+            "cost_per_use_b": '$6-$18/wk tossed pantry/produce',
+            "breakeven": '7 Weekly Grocery Runs',
+            "yr1_savings": '$280/yr Rescued Groceries',
+            "verdict": 'Pays Back Fast If You Toss Even 1 Berry Tub/Wk'
+        }
+    },
+    {
+        "match_keys": ['merv 8', 'merv 13'],
+        "category": 'Home & HVAC Math',
+        "headline": 'Buying MERV 8 Pleated HVAC Filters in 6-Packs ($6.50/Filter) vs. $24 Hardware-Store MERV 13 Singles',
+        "notes": 'Stuffing a dense 1-inch MERV 13 allergen filter ($24 single at retail) into a standard residential return grille spikes static pressure, raises ECM blower wattage 8%-14%, and risks frozen AC coils—while 6-pack MERV 8 filters cost $6.50 and breathe freely.',
+        "calc_url": '/hvac-roi-calculator.html',
+        "calc_label": 'Heat Pump Calc',
+        "product_name": 'Filterbuy Pleated MERV 8 HVAC Furnace & AC Air Filters (6-Pack)',
+        "product_price": '$38.99',
+        "product_query": 'Filterbuy+MERV+8+Air+Filter+6+Pack',
+        "runner_up_name": 'Filtrete 1-Inch MERV 8 Dust & Pollen Pleated HVAC Air Filters (6-Pack)',
+        "runner_up_price": '$41.99',
+        "runner_up_query": 'Filtrete+MERV+8+Air+Filter+6+Pack',
+        "scorecard": {
+            "option_a": '6-Pack MERV 8 Pleated ($6.50)',
+            "option_b": 'Retail Single 1-In MERV 13 ($24)',
+            "cost_per_use_a": '$26/yr + low blower static drop',
+            "cost_per_use_b": '$96/yr + +10% blower kWh drag',
+            "breakeven": 'Immediate (Filter Swap #1)',
+            "yr1_savings": '$92/yr (Filters + Blower kWh)',
+            "verdict": 'Let Your Furnace Breathe; Leave HEPA to Room Units'
+        }
+    },
+    {
+        "match_keys": ['travel mug', 'commuter drip'],
+        "category": 'Everyday Gear & Workday Math',
+        "headline": '$32 Vacuum Insulated Travel Mug + Home Drip Coffee ($0.28) vs. Two $3.45 Commuter Drip Refills Per Workday',
+        "notes": "Skipping $6.50 lattes doesn't save you if you still swipe $3.45 twice a day for plain gas-station or cafe drip coffee ($6.90/day = $1,656/yr). A vacuum-locked Zojirushi mug keeps home-brewed coffee ($0.28) piping hot at 155F+ past 2 PM.",
+        "calc_url": '/kitchen-remodel-calculator.html',
+        "calc_label": 'Kitchen Math Calc',
+        "product_name": 'Zojirushi Stainless Steel Flip-Lock Vacuum Travel Mug (16 oz)',
+        "product_price": '$31.99',
+        "product_query": 'Zojirushi+Stainless+Steel+Mug+16+Ounce',
+        "runner_up_name": 'Stanley Classic Trigger-Action Vacuum Travel Mug (16 oz)',
+        "runner_up_price": '$25.00',
+        "runner_up_query": 'Stanley+Classic+Trigger+Action+Travel+Mug+16+oz',
+        "scorecard": {
+            "option_a": '$32 Zojirushi + Home Drip',
+            "option_b": '2x $3.45 Commuter Drip Stops',
+            "cost_per_use_a": '$0.28 / workday (hot 8+ hrs)',
+            "cost_per_use_b": '$6.90 / workday ($1,656/yr)',
+            "breakeven": 'Friday of Week 1 (Day 5)',
+            "yr1_savings": '$1,556 Net Saved in Year 1',
+            "verdict": '5-Day Payback & Better Coffee at 2 PM'
+        }
+    },
+    {
+        "match_keys": ['pump sprayer', 'pest control'],
+        "category": 'Home & Pest Math',
+        "headline": '$34 1-Gallon Pump Sprayer + Perimeter Concentrate vs. $540/Year Quarterly Pest Control Service Contract',
+        "notes": 'Quarterly pest contracts bill $45/month ($540/year) for a tech to walk your exterior foundation for 12 minutes with a 1-gallon fan sprayer. The exact same professional micro-encapsulated perimeter concentrate ($34) makes 40 quarterly treatments ($0.85/spray).',
+        "calc_url": '/exterior-painting-calculator.html',
+        "calc_label": 'Exterior Calc',
+        "product_name": 'Chapin 20000 1-Gallon Lawn, Garden & Home Perimeter Pump Sprayer',
+        "product_price": '$18.99',
+        "product_query": 'Chapin+20000+1+Gallon+Lawn+and+Garden+Pump+Sprayer',
+        "runner_up_name": 'Syngenta Demand CS Professional Micro-Encapsulated Insecticide (8 oz)',
+        "runner_up_price": '$35.95',
+        "runner_up_query": 'Demand+CS+Insecticide+Concentrate+8+oz',
+        "scorecard": {
+            "option_a": 'Sprayer + Pro Concentrate ($55)',
+            "option_b": '$135 Quarterly Pest Contract',
+            "cost_per_use_a": '$0.90 / quarterly spray (12m)',
+            "cost_per_use_b": '$135 / visit ($540/year)',
+            "breakeven": 'Quarter #1 (Saves $80 Day 1)',
+            "yr1_savings": '$485 Net Saved in Year 1',
+            "verdict": 'Same Exact Molecule for 98% Less Per Year'
+        }
+    },
+    {
+        "match_keys": ['oxygen bleach', 'berry stains'],
+        "category": 'Laundry & Stain Math',
+        "headline": "$9 Oxygen Bleach + Enzyme Bar Pre-Treat Soak vs. Tossing $85 Kids' & Work Clothes Over Set-In Grease & Berry Stains",
+        "notes": 'Chlorine bleach yellows synthetics and eats cotton stitching, leading families to demote or trash $200+/year in stained toddler shirts, athletic jerseys, and work polos. A warm 4-hour sodium percarbonate + enzyme bar soak ($0.18) lifts 90% of organic stains.',
+        "calc_url": '/water-heater-calculator.html',
+        "calc_label": 'Water Heater Calc',
+        "product_name": 'OxiClean Versatile Oxygen Stain Remover Powder (5-Lb Tub)',
+        "product_price": '$12.48',
+        "product_query": 'OxiClean+Versatile+Stain+Remover+Powder+5+Lb',
+        "runner_up_name": 'Fels-Naptha Heavy-Duty Laundry Bar & Pre-Treat Stain Remover (3-Pack)',
+        "runner_up_price": '$6.49',
+        "runner_up_query": 'Fels+Naptha+Laundry+Bar+Soap+3+Pack',
+        "scorecard": {
+            "option_a": 'OxiClean + Enzyme Bar ($19)',
+            "option_b": 'Replacing Stained Polos & Kids Tees',
+            "cost_per_use_a": '$0.18 / overnight bucket soak',
+            "cost_per_use_b": '$18-$45 per ruined shirt',
+            "breakeven": 'Rescued Shirt #1',
+            "yr1_savings": '$180+/yr Rescued Wardrobe',
+            "verdict": 'Rescues 9 Out of 10 "Ruined" Shirts for 18 Cents'
+        }
+    },
+    {
+        "match_keys": ['wattage', 'electricity hogs'],
+        "category": 'Home & Electrical Math',
+        "headline": '$14 Plug-In Wattage & kWh Meter: Auditing Your 5 Biggest Secret Home Electricity Hogs in One Weekend',
+        "notes": 'Homeowners obsess over 9W LED bulbs while a bad gasket on a 2008 garage refrigerator quietly pulls 1,100 kWh/year ($190), a stuck basement dehumidifier pulls $220/year, and an old cable DVR burns $48/year asleep.',
+        "calc_url": '/electrical-panel-calculator.html',
+        "calc_label": 'Electrical Panel Calc',
+        "product_name": 'P3 P4400 Kill A Watt Plug-In Electricity & kWh Usage Monitor',
+        "product_price": '$28.99',
+        "product_query": 'P3+P4400+Kill+A+Watt+Electricity+Usage+Monitor',
+        "runner_up_name": 'Suraielec Watt Meter Plug-In Backlit Power & Cost Analyzer',
+        "runner_up_price": '$14.99',
+        "runner_up_query": 'Plug+In+Watt+Meter+Power+Consumption+Monitor',
+        "scorecard": {
+            "option_a": '$15 Plug-In kWh Watt Meter',
+            "option_b": 'Blind Utility Bill Guessing',
+            "cost_per_use_a": 'Finds exact $/mo per outlet',
+            "cost_per_use_b": '$180-$360/yr hidden appliance leak',
+            "breakeven": '1 Unplugged Vampire Appliance',
+            "yr1_savings": '$165+ Avg Weekend Audit Find',
+            "verdict": 'Every Home Needs One 48-Hour Outlet Audit'
+        }
+    },
+    {
+        "match_keys": ['two-bucket', 'tunnel car wash'],
+        "category": 'Auto & Detailing Math',
+        "headline": '$38 Two-Bucket Microfiber Car Wash Kit + Ceramic Spray Sealant vs. $22/Month Automatic Tunnel Car Wash Plan',
+        "notes": 'Unlimited automatic car-wash memberships ($22-$32/month = $264-$384/yr) slap dirty nylon brushes from the muddy truck ahead of you across your clearcoat. A $38 microfiber grit-guard kit + SiO2 ceramic spray sealant beads dirt for 6 months at $0.75/wash.',
+        "calc_url": '/driveway-paving-calculator.html',
+        "calc_label": 'Driveway Calc',
+        "product_name": 'Chemical Guys 16-Piece Arsenal Builder Microfiber & Grit Guard Car Wash Kit',
+        "product_price": '$49.99',
+        "product_query": 'Chemical+Guys+HOL148+16-Piece+Arsenal+Builder+Car+Wash+Kit',
+        "runner_up_name": 'Turtle Wax Hybrid Solutions Ceramic Spray Coating Sealant (16 oz)',
+        "runner_up_price": '$14.97',
+        "runner_up_query": 'Turtle+Wax+Hybrid+Solutions+Ceramic+Spray+Coating',
+        "scorecard": {
+            "option_a": 'DIY Grit-Guard + SiO2 Spray',
+            "option_b": '$22/Mo Unlimited Tunnel Club',
+            "cost_per_use_a": '$0.75 / wash + swirl-free paint',
+            "cost_per_use_b": '$264/yr + swirled clearcoat',
+            "breakeven": 'Month 2 of Cancelled Plan',
+            "yr1_savings": '$208/yr + Higher Trade-In Paint',
+            "verdict": 'Ceramic Spray Cuts Wash Time to 20 Minutes'
+        }
+    },
+    {
+        "match_keys": ['fibrox', 'knife block'],
+        "category": 'Kitchen & Knife Math',
+        "headline": "One $45 Fibrox 8-Inch Chef's Knife + $28 Whetstone vs. $220 Dull Stamped Knife Block Replaced Every 5 Years",
+        "notes": "Countertop 15-piece knife blocks charge $220 for 11 redundant filler blades in soft stainless steel that go dull in 6 months. Commercial restaurant kitchens use one $45 Swiss high-carbon 8-inch chef's knife + a $28 dual-grit whetstone for 20+ years.",
+        "calc_url": '/kitchen-remodel-calculator.html',
+        "calc_label": 'Kitchen Math Calc',
+        "product_name": "Victorinox Fibrox Pro 8-Inch High-Carbon Chef's Knife",
+        "product_price": '$44.95',
+        "product_query": 'Victorinox+Fibrox+Pro+Chefs+Knife+8+Inch',
+        "runner_up_name": 'SHAPTON / King 1000/6000 Grit Combination Japanese Water Whetstone',
+        "runner_up_price": '$27.99',
+        "runner_up_query": 'King+KW65+1000+6000+Grit+Combination+Whetstone',
+        "scorecard": {
+            "option_a": '$45 Pro Chef Knife + Whetstone',
+            "option_b": '$220 Countertop 15-Pc Block',
+            "cost_per_use_a": '$3.65/yr (20-yr razor edge)',
+            "cost_per_use_b": '$44/yr (dull in 6 months)',
+            "breakeven": 'Day 1 ($147 Saved Upfront)',
+            "yr1_savings": '$147 Instant + Faster Prep',
+            "verdict": 'Buy 1 Great Blade Instead of 14 Mediocre Ones'
+        }
+    },
+    {
+        "match_keys": ['sealed lithium', 'smoke'],
+        "category": 'Home & Safety Math',
+        "headline": '10-Year Sealed Lithium Smoke/CO Detectors ($34) vs. 9V Battery Alarms That Chirp at 2 AM: 10-Year Battery Math',
+        "notes": 'Code mandates replacing all smoke sensors every 10 years regardless of battery type. Feeding six traditional alarms a fresh $2.50 9V battery twice a year costs $300 in batteries alone over a decade—exceeding sealed 10-year lithium units with zero 2 AM chirps.',
+        "calc_url": '/electrical-panel-calculator.html',
+        "calc_label": 'Electrical Panel Calc',
+        "product_name": 'Kidde 10-Year Sealed Lithium Battery Smoke & Carbon Monoxide Detector',
+        "product_price": '$34.97',
+        "product_query": 'Kidde+10+Year+Sealed+Lithium+Battery+Smoke+and+Carbon+Monoxide+Detector',
+        "runner_up_name": 'First Alert 10-Year Sealed Battery Photoelectric Slim Smoke Alarm',
+        "runner_up_price": '$24.98',
+        "runner_up_query": 'First+Alert+10+Year+Sealed+Battery+Smoke+Alarm',
+        "scorecard": {
+            "option_a": '10-Yr Sealed Lithium Alarms',
+            "option_b": '9V Alarms + 120 Battery Swaps',
+            "cost_per_use_a": '$2.50-$3.49 / yr (0 swaps)',
+            "cost_per_use_b": '$15 unit + $50 in 9V batteries',
+            "breakeven": 'Year 4 (Plus Zero 2 AM Chirps)',
+            "yr1_savings": '$180 Saved Across 6 Alarms/10Yr',
+            "verdict": 'Cheaper Over 10 Years & Never Chirps at 2 AM'
+        }
     }
 ]
 
@@ -1335,12 +2026,65 @@ def sync_single_guides_file(g_path, all_articles):
 
     g_html = re.sub(r"(<h1\b[^>]*>)([\s\S]*?Empirical\s+Cost\s+Guides[\s\S]*?)(</h1>)", make_h1_light, g_html, flags=re.IGNORECASE)
 
-    if 'id="tbm-guides-contrast-fix"' not in g_html and "</head>" in g_html:
-        contrast_css = """  <style id="tbm-guides-contrast-fix">
+    # Remove legacy v1 style block if present so v2 card-title contrast rules take effect cleanly
+    g_html = re.sub(r'\s*<style id="tbm-guides-contrast-fix">[\s\S]*?</style>\s*', "\n", g_html, flags=re.IGNORECASE)
+    if 'id="tbm-guides-contrast-fix-v2"' not in g_html and "</head>" in g_html:
+        contrast_css = """  <style id="tbm-guides-contrast-fix-v2">
     .guides-hero h1, .page-hero h1, .hero-section h1, section[style*="#0f172a"] h1, section[style*="#1e293b"] h1, div[style*="#0f172a"] h1, div[style*="#1e293b"] h1 { color: #ffffff !important; }
     .guides-hero p, .page-hero p, section[style*="#0f172a"] p, div[style*="#0f172a"] p { color: #cbd5e1 !important; }
+    .guide-card:not([style*="background: #fff"]):not([style*="background:#fff"]) h2,
+    .guide-card:not([style*="background: #fff"]):not([style*="background:#fff"]) h2 a,
+    .guide-card:not([style*="background: #fff"]):not([style*="background:#fff"]) h3,
+    .guide-card:not([style*="background: #fff"]):not([style*="background:#fff"]) h3 a,
+    .calc-card.guide-card:not([style*="background: #fff"]):not([style*="background:#fff"]) h3,
+    article[data-guide-category]:not([style*="background: #fff"]):not([style*="background:#fff"]) h2,
+    article[data-guide-category]:not([style*="background: #fff"]):not([style*="background:#fff"]) h2 a {
+      color: #f8fafc !important;
+    }
+    .guide-card:not([style*="background: #fff"]):not([style*="background:#fff"]) p,
+    .calc-card.guide-card:not([style*="background: #fff"]):not([style*="background:#fff"]) p,
+    article[data-guide-category]:not([style*="background: #fff"]):not([style*="background:#fff"]) p {
+      color: #cbd5e1 !important;
+    }
+    .guide-card:not([style*="background: #fff"]):not([style*="background:#fff"]) .cta-link,
+    article[data-guide-category]:not([style*="background: #fff"]):not([style*="background:#fff"]) .cta-link {
+      color: #60a5fa !important;
+    }
   </style>\n"""
         g_html = g_html.replace("</head>", contrast_css + "</head>", 1)
+
+    # Retroactively rewrite inline dark #0f172a card title colors inside dark-themed archive cards
+    def fix_dark_card_inline_colors(m_card):
+        card_blk = m_card.group(0)
+        first_tag = card_blk.split(">", 1)[0].lower()
+        if "background: #fff" in first_tag or "background:#fff" in first_tag:
+            return card_blk
+        card_blk = re.sub(
+            r'(<h[23]\b[^>]*>\s*<a\b[^>]*style=["\'][^"\']*?)color\s*:\s*#0f172a',
+            r'\g<1>color: #f8fafc',
+            card_blk,
+            flags=re.IGNORECASE
+        )
+        card_blk = re.sub(
+            r'(<h[23]\b[^>]*style=["\'][^"\']*?)color\s*:\s*#0f172a',
+            r'\g<1>color: #f8fafc',
+            card_blk,
+            flags=re.IGNORECASE
+        )
+        card_blk = re.sub(
+            r'(<p\b[^>]*style=["\'][^"\']*?)color\s*:\s*#64748b',
+            r'\g<1>color: #cbd5e1',
+            card_blk,
+            flags=re.IGNORECASE
+        )
+        return card_blk
+
+    g_html = re.sub(
+        r'<(?:article|a)\b[^>]*(?:guide-card|data-guide-category)[^>]*>[\s\S]*?</(?:article|a)>',
+        fix_dark_card_inline_colors,
+        g_html,
+        flags=re.IGNORECASE
+    )
 
     def map_data_cat(cat_name):
         cl = cat_name.lower()
@@ -1382,9 +2126,9 @@ def sync_single_guides_file(g_path, all_articles):
           <span class="badge-category guide-badge" style="font-size: 0.75rem; font-weight: 700; color: #1e40af; background: #dbeafe; padding: 0.25rem 0.55rem; border-radius: 4px; text-transform: uppercase;">{html_lib.escape(m['category'])}</span>
           <span class="guide-date" style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">{m['date']}</span>
         </div>
-        <h2 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; line-height: 1.4;"><a href="{m['rel_url']}" style="color: #0f172a; text-decoration: none;">{html_lib.escape(m['title'])}</a></h2>
-        <p style="color: #64748b; font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.15rem 0;">{html_lib.escape(m['desc'])}</p>
-        <a href="{m['rel_url']}" class="cta-link guide-read-link" style="color: #2563eb; font-weight: 700; font-size: 0.9rem; text-decoration: none;">{cta_txt}</a>
+        <h2 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; line-height: 1.4;"><a href="{m['rel_url']}" style="color: #f8fafc; text-decoration: none;">{html_lib.escape(m['title'])}</a></h2>
+        <p style="color: #cbd5e1; font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.15rem 0;">{html_lib.escape(m['desc'])}</p>
+        <a href="{m['rel_url']}" class="cta-link guide-read-link" style="color: #60a5fa; font-weight: 700; font-size: 0.9rem; text-decoration: none;">{cta_txt}</a>
       </article>""")
             else:
                 cards_to_prepend.append(f"""      <a href="{m['rel_url']}" class="{card_class}" data-category="{map_data_cat(m['category'])}" data-guide-category="featured {map_data_cat(m['category'])}">
@@ -1393,10 +2137,10 @@ def sync_single_guides_file(g_path, all_articles):
             <span class="badge-category" style="font-size: 0.75rem; font-weight: 700; color: #1e40af; background: #dbeafe; padding: 0.25rem 0.55rem; border-radius: 4px; text-transform: uppercase;">{html_lib.escape(m['category'])}</span>
             <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">{m['date']}</span>
           </div>
-          <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; line-height: 1.4; color: #0f172a;">{html_lib.escape(m['title'])}</h3>
-          <p style="color: #64748b; font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.25rem 0;">{html_lib.escape(m['desc'])}</p>
+          <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; line-height: 1.4; color: #f8fafc;">{html_lib.escape(m['title'])}</h3>
+          <p style="color: #cbd5e1; font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.25rem 0;">{html_lib.escape(m['desc'])}</p>
         </div>
-        <span class="cta-link" style="color: #2563eb; font-weight: 700; font-size: 0.9rem;">{cta_txt}</span>
+        <span class="cta-link" style="color: #60a5fa; font-weight: 700; font-size: 0.9rem;">{cta_txt}</span>
       </a>""")
 
         g_html = g_html[:insert_pos] + "\n".join(cards_to_prepend) + "\n" + g_html[insert_pos:]
@@ -1523,6 +2267,91 @@ def repair_calculator_benchmarks_and_baselines(date_str, short_date, long_date):
                 print(f"[REPAIR] Updated benchmark dates & material alignment in {fn}.")
         except Exception as e:
             print(f"[REPAIR] Non-fatal skip on {fn}: {e}")
+
+
+
+def repair_sitemap_and_robots_and_canonicals(all_articles, today_str):
+    """Rebuilds a clean, canonical UTF-8 sitemap.xml + robots.txt and ensures canonical tags exist for Google Search Console."""
+    base_url = "https://thebuyersmath.com"
+    entries = []
+    seen_locs = set()
+
+    def add_url(loc, lastmod, changefreq, priority):
+        if loc not in seen_locs:
+            seen_locs.add(loc)
+            entries.append((loc, lastmod, changefreq, priority))
+
+    add_url(f"{base_url}/", today_str, "daily", "1.0")
+    add_url(f"{base_url}/guides", today_str, "daily", "0.9")
+
+    # Include all calculator & core static pages at root
+    skip_root = {"index.html", "guides.html", "404.html", "google", "bing"}
+    for fn in sorted(os.listdir(".")):
+        if not fn.endswith(".html") or fn in skip_root or fn.startswith("google"):
+            continue
+        clean_slug = fn[:-5] if fn.endswith(".html") else fn
+        # Calculators & static pages work cleanly via extensionless or .html; prefer canonical path matching live links
+        is_calc = fn.endswith("-calculator.html") or fn.endswith("-estimator.html") or fn == "pool.html"
+        loc = f"{base_url}/{clean_slug}" if is_calc and clean_slug != "pool" else f"{base_url}/{fn}"
+        if fn == "ditra-heat-cost-guide.html":
+            loc = f"{base_url}/ditra-heat-cost-guide"
+        add_url(loc, today_str if is_calc else "2026-12-01", "weekly" if is_calc else "monthly", "0.85" if is_calc else "0.5")
+
+    # Include all published articles sorted newest-first + ensure self-referencing canonical link & no noindex
+    for art in all_articles:
+        art_loc = f"{base_url}/articles/{art['filename']}"
+        add_url(art_loc, art["date"], "monthly", "0.8")
+        fpath = os.path.join("articles", art["filename"])
+        if os.path.exists(fpath):
+            try:
+                with open(fpath, "r", encoding="utf-8", errors="ignore") as af:
+                    atxt = af.read()
+                orig_atxt = atxt
+                # Strip any accidental noindex meta tag
+                atxt = re.sub(r'<meta\b[^>]*content=["\'][^"\']*noindex[^"\']*["\'][^>]*>\s*', "", atxt, flags=re.IGNORECASE)
+                if 'rel="canonical"' not in atxt.lower() and "</head>" in atxt:
+                    atxt = atxt.replace("</head>", f'  <link rel="canonical" href="{art_loc}">\n</head>', 1)
+                if atxt != orig_atxt:
+                    with open(fpath, "w", encoding="utf-8") as af:
+                        af.write(atxt)
+            except Exception:
+                pass
+
+    xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, lastmod, freq, prio in entries:
+        xml_lines.append("  <url>")
+        xml_lines.append(f"    <loc>{html_lib.escape(loc)}</loc>")
+        xml_lines.append(f"    <lastmod>{lastmod}</lastmod>")
+        xml_lines.append(f"    <changefreq>{freq}</changefreq>")
+        xml_lines.append(f"    <priority>{prio}</priority>")
+        xml_lines.append("  </url>")
+    xml_lines.append("</urlset>\n")
+    new_sitemap = "\n".join(xml_lines)
+
+    old_sitemap = ""
+    if os.path.exists("sitemap.xml"):
+        try:
+            with open("sitemap.xml", "r", encoding="utf-8", errors="ignore") as sf:
+                old_sitemap = sf.read()
+        except Exception:
+            pass
+    if new_sitemap != old_sitemap:
+        with open("sitemap.xml", "w", encoding="utf-8") as sf:
+            sf.write(new_sitemap)
+        print(f"[REPAIR] Rebuilt clean canonical sitemap.xml with {len(entries)} indexable URLs.")
+
+    robots_expected = "User-agent: *\nAllow: /\n\nSitemap: https://thebuyersmath.com/sitemap.xml\n"
+    old_robots = ""
+    if os.path.exists("robots.txt"):
+        try:
+            with open("robots.txt", "r", encoding="utf-8", errors="ignore") as rf:
+                old_robots = rf.read()
+        except Exception:
+            pass
+    if "Sitemap: https://thebuyersmath.com/sitemap.xml" not in old_robots or "Disallow: /\n" in old_robots:
+        with open("robots.txt", "w", encoding="utf-8") as rf:
+            rf.write(robots_expected)
+        print("[REPAIR] Verified clean robots.txt with Sitemap directive.")
 
 
 def repair_cta_links_and_sync_scripts():
@@ -1656,6 +2485,8 @@ def repair_cta_links_and_sync_scripts():
     # Sync BOTH guides.html and guides/index.html so Cloudflare/GitHub Pages /guides route always updates
     for g_candidate in ["guides.html", "guides/index.html"]:
         sync_single_guides_file(g_candidate, all_articles)
+
+    repair_sitemap_and_robots_and_canonicals(all_articles, date_str)
 
 
 def fetch_custom_topic(published_set, existing_today_headline=None):
@@ -2013,6 +2844,7 @@ def main():
   <meta property="og:title" content="{esc(title)} | The Buyer&#39;s Math">
   <meta property="og:description" content="{desc_meta}">
   <meta property="og:image" content="https://thebuyersmath.com/images/latest-scorecard.png">
+  <link rel="canonical" href="{article_full_url}">
   <link rel="stylesheet" href="/styles.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>
 </head>
