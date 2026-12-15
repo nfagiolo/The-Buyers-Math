@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-14",
-  "headline": "Glass Meal-Prep Containers + Sunday Batch Cooking ($2.85/Meal) vs. $16.80 Weekday Fast-Casual Lunches",
-  "category": "Grocery & Workday Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-14-glass-meal-prep-containers-sunday-batch-cooking-285meal-vs-1680-weekday.html",
+  "date": "2026-12-15",
+  "headline": "$34 Cordless Trunk Tire Inflator vs. Driving 6 PSI Low All Winter: MPG Penalty & Tread Wear Math",
+  "category": "Auto & Ownership Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-15-34-cordless-trunk-tire-inflator-vs-driving-6-psi-low-all-winter-mpg-pena.html",
   "scorecard": {
-    "option_a": "Sunday Batch Prep (3x/wk)",
-    "option_b": "$16.80 Fast-Casual Bowls",
-    "cost_per_use_a": "$2.85 / hot glass-packed meal",
-    "cost_per_use_b": "$16.80 / desk lunch w/ tax",
-    "breakeven": "Lunch #3 (Week 1 Friday)",
-    "yr1_savings": "$2,050/yr (Just 3 Days/Wk)",
-    "verdict": "Skip All-or-Nothing; 3 Prepped Lunches/Wk Wins"
+    "option_a": "$34 Cordless Trunk Inflator",
+    "option_b": "Driving 6 PSI Low + $2 Air",
+    "cost_per_use_a": "Exact Cold PSI in 90 Secs",
+    "cost_per_use_b": "$178/yr (MPG + Tread Loss)",
+    "breakeven": "1 Winter Season (~10 Weeks)",
+    "yr1_savings": "$144 Net Fuel & Tire Life",
+    "verdict": "Pays for Itself Before Spring Pothole Season"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
