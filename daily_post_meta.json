@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-16",
-  "headline": "Open-Filter HEPA Air Purifier ($160) vs. Cheap $69 Purifier With $45 Proprietary Filter Cartridges",
-  "category": "Home & Health Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-16-open-filter-hepa-air-purifier-160-vs-cheap-69-purifier-with-45-proprieta.html",
+  "date": "2026-12-17",
+  "headline": "2-Quart Home Cold Brew Pitcher + Insulated Tumbler ($0.58/Cup) vs. $5.75 Afternoon Iced Coffee Runs",
+  "category": "Beverage & Kitchen Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-17-2-quart-home-cold-brew-pitcher-insulated-tumbler-058cup-vs-575-afternoon.html",
   "scorecard": {
-    "option_a": "Coway Mighty + Generic HEPA",
-    "option_b": "$69 Purifier + $45 Drums",
-    "cost_per_use_a": "$205 Total 3-Yr Ownership",
-    "cost_per_use_b": "$474 Total 3-Yr Ownership",
-    "breakeven": "Filter Swap #3 (Month 12)",
-    "yr1_savings": "$269 Saved Over 3 Years",
-    "verdict": "Always Check Replacement Filter Math Before Buying"
+    "option_a": "$28 Cold Brew Pitcher + Mug",
+    "option_b": "$5.75 Cafe Iced Coffee",
+    "cost_per_use_a": "$0.58 / 12-oz concentrate",
+    "cost_per_use_b": "$5.75 / drive-thru cup",
+    "breakeven": "Cup #11 (~2.5 Weeks)",
+    "yr1_savings": "$1,018/yr (4x/Week Habit)",
+    "verdict": "Easiest 1,700% Annual Return in Your Fridge"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
