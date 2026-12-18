@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-17",
-  "headline": "2-Quart Home Cold Brew Pitcher + Insulated Tumbler ($0.58/Cup) vs. $5.75 Afternoon Iced Coffee Runs",
-  "category": "Beverage & Kitchen Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-17-2-quart-home-cold-brew-pitcher-insulated-tumbler-058cup-vs-575-afternoon.html",
+  "date": "2026-12-18",
+  "headline": "Reusable Microfiber Spray Mop ($29) vs. Swiffer WetJet Pads & Proprietary Solution Bottles: 3-Year Math",
+  "category": "Household Consumables",
+  "url": "https://thebuyersmath.com/articles/2026-12-18-reusable-microfiber-spray-mop-29-vs-swiffer-wetjet-pads-proprietary-solu.html",
   "scorecard": {
-    "option_a": "$28 Cold Brew Pitcher + Mug",
-    "option_b": "$5.75 Cafe Iced Coffee",
-    "cost_per_use_a": "$0.58 / 12-oz concentrate",
-    "cost_per_use_b": "$5.75 / drive-thru cup",
-    "breakeven": "Cup #11 (~2.5 Weeks)",
-    "yr1_savings": "$1,018/yr (4x/Week Habit)",
-    "verdict": "Easiest 1,700% Annual Return in Your Fridge"
+    "option_a": "Refillable Microfiber Mop",
+    "option_b": "WetJet Pads + Locked Jugs",
+    "cost_per_use_a": "$0.03 / floor mop (washable)",
+    "cost_per_use_b": "$1.85 / mop (2 pads + fluid)",
+    "breakeven": "Week 16 of Weekly Mopping",
+    "yr1_savings": "$242 Saved Over 3 Years",
+    "verdict": "Never Buy a Mop With a Glued-Shut Fluid Cap"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
