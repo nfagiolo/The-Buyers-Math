@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-18",
-  "headline": "Reusable Microfiber Spray Mop ($29) vs. Swiffer WetJet Pads & Proprietary Solution Bottles: 3-Year Math",
-  "category": "Household Consumables",
-  "url": "https://thebuyersmath.com/articles/2026-12-18-reusable-microfiber-spray-mop-29-vs-swiffer-wetjet-pads-proprietary-solu.html",
+  "date": "2026-12-19",
+  "headline": "$45 Home Hair Clipper Kit for Kids & Neck Cleanups vs. $38 Barbershop Visits + Tip Every 4 Weeks",
+  "category": "Personal Care Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-19-45-home-hair-clipper-kit-for-kids-neck-cleanups-vs-38-barbershop-visits.html",
   "scorecard": {
-    "option_a": "Refillable Microfiber Mop",
-    "option_b": "WetJet Pads + Locked Jugs",
-    "cost_per_use_a": "$0.03 / floor mop (washable)",
-    "cost_per_use_b": "$1.85 / mop (2 pads + fluid)",
-    "breakeven": "Week 16 of Weekly Mopping",
-    "yr1_savings": "$242 Saved Over 3 Years",
-    "verdict": "Never Buy a Mop With a Glued-Shut Fluid Cap"
+    "option_a": "$45 Wahl Kit (Cleanup/Kids)",
+    "option_b": "$45 Post-Tip Shop Every 4 Wk",
+    "cost_per_use_a": "Paid Off on Very First Cut",
+    "cost_per_use_b": "$585/yr Solo | $1,400 Family",
+    "breakeven": "Haircut #1 (Day 1 Payback)",
+    "yr1_savings": "$198/yr Cleanup | $850 Kids",
+    "verdict": "Pays Back in 15 Minutes on Neck Cleanups Alone"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
