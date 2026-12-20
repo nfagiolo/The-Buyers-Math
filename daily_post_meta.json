@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-19",
-  "headline": "$45 Home Hair Clipper Kit for Kids & Neck Cleanups vs. $38 Barbershop Visits + Tip Every 4 Weeks",
-  "category": "Personal Care Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-19-45-home-hair-clipper-kit-for-kids-neck-cleanups-vs-38-barbershop-visits.html",
+  "date": "2026-12-20",
+  "headline": "$18 DIY Engine & Cabin Air Filter Swap vs. $135 Dealership Service Add-On: 5-Minute Hourly Wage Math",
+  "category": "Auto & Ownership Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-20-18-diy-engine-cabin-air-filter-swap-vs-135-dealership-service-add-on-5-m.html",
   "scorecard": {
-    "option_a": "$45 Wahl Kit (Cleanup/Kids)",
-    "option_b": "$45 Post-Tip Shop Every 4 Wk",
-    "cost_per_use_a": "Paid Off on Very First Cut",
-    "cost_per_use_b": "$585/yr Solo | $1,400 Family",
-    "breakeven": "Haircut #1 (Day 1 Payback)",
-    "yr1_savings": "$198/yr Cleanup | $850 Kids",
-    "verdict": "Pays Back in 15 Minutes on Neck Cleanups Alone"
+    "option_a": "DIY Engine + Cabin Filters ($18)",
+    "option_b": "Dealer Service Add-On ($135)",
+    "cost_per_use_a": "$18 total (5 mins, zero tools)",
+    "cost_per_use_b": "$135 ($117 labor markup)",
+    "breakeven": "Immediate (Swap #1)",
+    "yr1_savings": "$117 Saved in 5 Minutes",
+    "verdict": "Easiest $1,404/Hr Tax-Free Wage in Car Care"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
