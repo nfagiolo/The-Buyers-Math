@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-20",
-  "headline": "$18 DIY Engine & Cabin Air Filter Swap vs. $135 Dealership Service Add-On: 5-Minute Hourly Wage Math",
-  "category": "Auto & Ownership Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-20-18-diy-engine-cabin-air-filter-swap-vs-135-dealership-service-add-on-5-m.html",
+  "date": "2026-12-21",
+  "headline": "$85 Instant Pot Pressure Cooker + Dried Beans & Bone-In Cuts vs. Canned Beans & Pre-Cooked Entrees",
+  "category": "Kitchen & Grocery Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-21-85-instant-pot-pressure-cooker-dried-beans-bone-in-cuts-vs-canned-beans.html",
   "scorecard": {
-    "option_a": "DIY Engine + Cabin Filters ($18)",
-    "option_b": "Dealer Service Add-On ($135)",
-    "cost_per_use_a": "$18 total (5 mins, zero tools)",
-    "cost_per_use_b": "$135 ($117 labor markup)",
-    "breakeven": "Immediate (Swap #1)",
-    "yr1_savings": "$117 Saved in 5 Minutes",
-    "verdict": "Easiest $1,404/Hr Tax-Free Wage in Car Care"
+    "option_a": "Instant Pot + Dried Bulk ($85)",
+    "option_b": "Canned Beans & Braised Trays",
+    "cost_per_use_a": "$0.25 / can equiv + $0.06 kWh",
+    "cost_per_use_b": "$1.39 / can + $8.99/lb entrees",
+    "breakeven": "14 Batch Cooks (~7 Weeks)",
+    "yr1_savings": "$390/yr Grocery Meat & Pantry",
+    "verdict": "Pressure Cooking Pays Off Before Month 2"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
