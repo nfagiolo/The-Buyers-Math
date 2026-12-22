@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-21",
-  "headline": "$85 Instant Pot Pressure Cooker + Dried Beans & Bone-In Cuts vs. Canned Beans & Pre-Cooked Entrees",
-  "category": "Kitchen & Grocery Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-21-85-instant-pot-pressure-cooker-dried-beans-bone-in-cuts-vs-canned-beans.html",
+  "date": "2026-12-22",
+  "headline": "$12 Silicone Door Sweep & EPDM Weatherstripping vs. A 1/8-Inch Exterior Door Gap: Winter Heating Loss Math",
+  "category": "Winter Energy Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-22-12-silicone-door-sweep-epdm-weatherstripping-vs-a-18-inch-exterior-door.html",
   "scorecard": {
-    "option_a": "Instant Pot + Dried Bulk ($85)",
-    "option_b": "Canned Beans & Braised Trays",
-    "cost_per_use_a": "$0.25 / can equiv + $0.06 kWh",
-    "cost_per_use_b": "$1.39 / can + $8.99/lb entrees",
-    "breakeven": "14 Batch Cooks (~7 Weeks)",
-    "yr1_savings": "$390/yr Grocery Meat & Pantry",
-    "verdict": "Pressure Cooking Pays Off Before Month 2"
+    "option_a": "$21 Sweep + EPDM Jamb Seal",
+    "option_b": "Unsealed 1/8-In Door Gap",
+    "cost_per_use_a": "5-Yr Seal ($4.20/winter)",
+    "cost_per_use_b": "$45-$75/winter Heat Loss",
+    "breakeven": "24 Cold Winter Days",
+    "yr1_savings": "$54 Net Saved First Winter",
+    "verdict": "Highest-ROI 15 Minutes in Winterization"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
