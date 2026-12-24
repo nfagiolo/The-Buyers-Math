@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-23",
-  "headline": "$130 Brother Monochrome Laser Printer vs. $59 Inkjet Printer With $48 Ink Cartridges: 5-Year Page Cost",
-  "category": "Tech & Printer Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-23-130-brother-monochrome-laser-printer-vs-59-inkjet-printer-with-48-ink-ca.html",
+  "date": "2026-12-24",
+  "headline": "Swedish Dishcloths & Bar Mop Towels ($16) vs. $28 Bulk Paper Towel Packs: 12-Month Kitchen Spill Math",
+  "category": "Household Consumables",
+  "url": "https://thebuyersmath.com/articles/2026-12-24-swedish-dishcloths-bar-mop-towels-16-vs-28-bulk-paper-towel-packs-12-mon.html",
   "scorecard": {
-    "option_a": "Monochrome Laser ($130)",
-    "option_b": "$59 Inkjet + $48 Ink Packs",
-    "cost_per_use_a": "$0.015-$0.02 / page (0 clogs)",
-    "cost_per_use_b": "$0.22 / page w/ head cleanings",
-    "breakeven": "Ink Refill #2 (~360 Pages)",
-    "yr1_savings": "$285 Saved Over 5 Years",
-    "verdict": "Dry Toner Crushes Clogged Inkjets Forever"
+    "option_a": "10-Pk Swedish Dishcloths ($16)",
+    "option_b": "2.5 Paper Towel Rolls / Week",
+    "cost_per_use_a": "200 washes/cloth ($0.008/wipe)",
+    "cost_per_use_b": "$1.12 / roll ($145/year)",
+    "breakeven": "Week 6 (14 Saved Rolls)",
+    "yr1_savings": "$100/yr Net Pulp Savings",
+    "verdict": "Keep 1 Roll for Grease; Cloth Everything Else"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
