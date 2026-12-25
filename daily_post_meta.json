@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-24",
-  "headline": "Swedish Dishcloths & Bar Mop Towels ($16) vs. $28 Bulk Paper Towel Packs: 12-Month Kitchen Spill Math",
-  "category": "Household Consumables",
-  "url": "https://thebuyersmath.com/articles/2026-12-24-swedish-dishcloths-bar-mop-towels-16-vs-28-bulk-paper-towel-packs-12-mon.html",
+  "date": "2026-12-25",
+  "headline": "$24 WaterSense 1.75 GPM High-Pressure Showerhead vs. Standard 2.5 GPM Head: Annual Hot Water & Gas Payback",
+  "category": "Home & Water Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-25-24-watersense-175-gpm-high-pressure-showerhead-vs-standard-25-gpm-head-a.html",
   "scorecard": {
-    "option_a": "10-Pk Swedish Dishcloths ($16)",
-    "option_b": "2.5 Paper Towel Rolls / Week",
-    "cost_per_use_a": "200 washes/cloth ($0.008/wipe)",
-    "cost_per_use_b": "$1.12 / roll ($145/year)",
-    "breakeven": "Week 6 (14 Saved Rolls)",
-    "yr1_savings": "$100/yr Net Pulp Savings",
-    "verdict": "Keep 1 Roll for Grease; Cloth Everything Else"
+    "option_a": "1.75 GPM Nozzle Head ($24)",
+    "option_b": "Standard 2.5 GPM Showerhead",
+    "cost_per_use_a": "17.5 gal / 10-min hot shower",
+    "cost_per_use_b": "25.0 gal / 10-min hot shower",
+    "breakeven": "43 Days (3-Person Home)",
+    "yr1_savings": "$205/yr (Water + Tank Energy)",
+    "verdict": "Pays Back 8x in Year 1 With Zero Cold Showers"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
