@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-26",
-  "headline": "$75 Portable Lithium Jump Starter in Your Glovebox vs. One Tow Truck Call or $110 Roadside Plan",
-  "category": "Auto & Battery Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-26-75-portable-lithium-jump-starter-in-your-glovebox-vs-one-tow-truck-call.html",
+  "date": "2026-12-27",
+  "headline": "Whole-Bean Specialty Coffee + $99 Conical Burr Grinder vs. K-Cup Pods: Cost Per Gram of Actual Coffee",
+  "category": "Kitchen & Coffee Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-27-whole-bean-specialty-coffee-99-conical-burr-grinder-vs-k-cup-pods-cost-p.html",
   "scorecard": {
-    "option_a": "Glovebox Lithium Jump Box",
-    "option_b": "Out-of-Pocket Tow / Roadside",
-    "cost_per_use_a": "$15/yr (5-yr pack life)",
-    "cost_per_use_b": "$125 single jump | $110/yr club",
-    "breakeven": "Dead Battery #1 (90 Seconds)",
-    "yr1_savings": "$50+ Money + 75 Mins Saved",
-    "verdict": "Mandatory Winter Trunk Insurance Under $80"
+    "option_a": "Whole Beans + Burr Grinder",
+    "option_b": "Brand-Name K-Cup Pods",
+    "cost_per_use_a": "$0.55 / 18g cup ($14/lb)",
+    "cost_per_use_b": "$0.72 / thin 10g pod ($32.65/lb)",
+    "breakeven": "9.5 Months (At 2x Coffee Strength)",
+    "yr1_savings": "$124/yr (2-Cup/Day Household)",
+    "verdict": "Stop Paying $32/Lb for Plastic-Wrapped Dust"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
