@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-27",
-  "headline": "Whole-Bean Specialty Coffee + $99 Conical Burr Grinder vs. K-Cup Pods: Cost Per Gram of Actual Coffee",
-  "category": "Kitchen & Coffee Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-27-whole-bean-specialty-coffee-99-conical-burr-grinder-vs-k-cup-pods-cost-p.html",
+  "date": "2026-12-28",
+  "headline": "Indoor Folding Drying Rack for Athletic Wear & Denim ($38) vs. Electric Dryer Heat + Spandex Replacement",
+  "category": "Home & Laundry Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-28-indoor-folding-drying-rack-for-athletic-wear-denim-38-vs-electric-dryer.html",
   "scorecard": {
-    "option_a": "Whole Beans + Burr Grinder",
-    "option_b": "Brand-Name K-Cup Pods",
-    "cost_per_use_a": "$0.55 / 18g cup ($14/lb)",
-    "cost_per_use_b": "$0.72 / thin 10g pod ($32.65/lb)",
-    "breakeven": "9.5 Months (At 2x Coffee Strength)",
-    "yr1_savings": "$124/yr (2-Cup/Day Household)",
-    "verdict": "Stop Paying $32/Lb for Plastic-Wrapped Dust"
+    "option_a": "$38 Gullwing Air-Dry Rack",
+    "option_b": "3.2 kWh Electric Dryer Heat",
+    "cost_per_use_a": "$0.00 / load + 2.5x garment life",
+    "cost_per_use_b": "$0.55 kWh + cooked elastic",
+    "breakeven": "1 Saved Pair of Leggings/Jeans",
+    "yr1_savings": "$257/yr (kWh + Clothing Life)",
+    "verdict": "Dryer Lint Screens Are Literally Shredded Money"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
