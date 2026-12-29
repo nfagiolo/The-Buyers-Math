@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-28",
-  "headline": "Indoor Folding Drying Rack for Athletic Wear & Denim ($38) vs. Electric Dryer Heat + Spandex Replacement",
-  "category": "Home & Laundry Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-28-indoor-folding-drying-rack-for-athletic-wear-denim-38-vs-electric-dryer.html",
+  "date": "2026-12-29",
+  "headline": "$320 Adjustable Dumbbells + Foldable Bench at Home vs. $59/Month Commercial Gym Membership: 2-Year Cost Per Workout",
+  "category": "Fitness & Subscription Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-29-320-adjustable-dumbbells-foldable-bench-at-home-vs-59month-commercial-gy.html",
   "scorecard": {
-    "option_a": "$38 Gullwing Air-Dry Rack",
-    "option_b": "3.2 kWh Electric Dryer Heat",
-    "cost_per_use_a": "$0.00 / load + 2.5x garment life",
-    "cost_per_use_b": "$0.55 kWh + cooked elastic",
-    "breakeven": "1 Saved Pair of Leggings/Jeans",
-    "yr1_savings": "$257/yr (kWh + Clothing Life)",
-    "verdict": "Dryer Lint Screens Are Literally Shredded Money"
+    "option_a": "Home Dumbbells + Bench ($420)",
+    "option_b": "$59/Mo Gym + Annual Fee",
+    "cost_per_use_a": "$1.35 / workout (2-yr, 3x/wk)",
+    "cost_per_use_b": "$4.85 / workout + 22m drive",
+    "breakeven": "Month 7 (Zero Commute Excuse)",
+    "yr1_savings": "$1,094 Saved Over 24 Months",
+    "verdict": "Zero Drive Time Beats Unused Gym Keytags"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
