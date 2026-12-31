@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-30",
-  "headline": "$18 Instant-Read Digital Meat Thermometer vs. Overcooked $16/Lb Ribeyes & Dry Chicken Breast: Dinner Waste Math",
-  "category": "Kitchen & Produce Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-30-18-instant-read-digital-meat-thermometer-vs-overcooked-16lb-ribeyes-dry.html",
+  "date": "2026-12-31",
+  "headline": "$28 Refrigerator Condenser Coil Brush & 15-Minute Vacuum vs. 12% Dust-Clogged Compressor Energy Penalty",
+  "category": "Home & Maintenance Math",
+  "url": "https://thebuyersmath.com/articles/2026-12-31-28-refrigerator-condenser-coil-brush-15-minute-vacuum-vs-12-dust-clogged.html",
   "scorecard": {
-    "option_a": "1-Sec Digital Probe ($19)",
-    "option_b": "Eyeballing $16/Lb Cuts",
-    "cost_per_use_a": "Exact 132F Steak / 160F Bird",
-    "cost_per_use_b": "1 ruined roast = $34+ lost",
-    "breakeven": "First Grill Night (1 Ribeye)",
-    "yr1_savings": "$90+/yr Avoided Overcooked Meat",
-    "verdict": "Best $19 Insurance Policy in Any Kitchen"
+    "option_a": "$10 Coil Brush (15 Mins/Yr)",
+    "option_b": "Dust-Choked Fridge Coils",
+    "cost_per_use_a": "Restores factory heat rejection",
+    "cost_per_use_b": "+15% kWh + early relay/comp fail",
+    "breakeven": "4 Months of Fridge Runtime",
+    "yr1_savings": "$32/yr kWh + +4 Yrs Fridge Life",
+    "verdict": "Vacuuming Under the Fridge Pays $120/Hr"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
