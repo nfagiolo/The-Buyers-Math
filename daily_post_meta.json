@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-31",
-  "headline": "$28 Refrigerator Condenser Coil Brush & 15-Minute Vacuum vs. 12% Dust-Clogged Compressor Energy Penalty",
-  "category": "Home & Maintenance Math",
-  "url": "https://thebuyersmath.com/articles/2026-12-31-28-refrigerator-condenser-coil-brush-15-minute-vacuum-vs-12-dust-clogged.html",
+  "date": "2027-01-01",
+  "headline": "Buying an Unlocked $799 Phone Outright + $25/Mo MVNO Plan vs. \"Free\" Carrier Phone on a $90/Mo Unlimited Contract",
+  "category": "Tech & Mobile Math",
+  "url": "https://thebuyersmath.com/articles/2027-01-01-buying-an-unlocked-799-phone-outright-25mo-mvno-plan-vs-free-carrier-pho.html",
   "scorecard": {
-    "option_a": "$10 Coil Brush (15 Mins/Yr)",
-    "option_b": "Dust-Choked Fridge Coils",
-    "cost_per_use_a": "Restores factory heat rejection",
-    "cost_per_use_b": "+15% kWh + early relay/comp fail",
-    "breakeven": "4 Months of Fridge Runtime",
-    "yr1_savings": "$32/yr kWh + +4 Yrs Fridge Life",
-    "verdict": "Vacuuming Under the Fridge Pays $120/Hr"
+    "option_a": "$799 Cash Phone + $25/Mo MVNO",
+    "option_b": "\"Free\" Phone + $90/Mo Postpaid",
+    "cost_per_use_a": "$1,699 Total Over 36 Months",
+    "cost_per_use_b": "$3,240 Total Over 36 Months",
+    "breakeven": "Month 13 of 36-Mo Cycle",
+    "yr1_savings": "$1,541 Saved Per Line (3 Yrs)",
+    "verdict": "That \"Free\" Carrier Phone Costs You $1,541"
   },
   "image_png": "images/latest-scorecard.png",
   "image_svg": "images/latest-scorecard.svg"
